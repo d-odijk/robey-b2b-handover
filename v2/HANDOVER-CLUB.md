@@ -38,7 +38,7 @@ Every item has the same shape.
 - **Build the club portal on the dealer portal, version 2.** Where a screen has no item here, it is the same as in
   the dealer portal. Where the club prototype is behind on a detail of version 2, the dealer portal wins; the items say so.
 - **The dealer's side of a club order** is in `HANDOVER-V2`, chapter "Club orders in the dealer's account" (CLUB-1 to
-  CLUB-12). It is built with the dealer portal and switched on when the club portal goes live. The club and the
+  CLUB-13). It is built with the dealer portal and switched on when the club portal goes live. The club and the
   dealer look at the same order: dates and amounts must match on both sides, and status names too until the dealer approves (C-ORD-1).
 - **Adopt** values, structure, behaviour and copy. **Do not adopt** the prototype's code or its example data; see
   "Prototype only: do not adopt".
