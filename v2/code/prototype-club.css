@@ -1,4 +1,4 @@
-/* The complete stylesheet of the prototype of the club portal, for reading.
+/* The complete stylesheet of the prototype of the Clublogin portal, for reading.
    Design code, not production code. Classes are named rb-<component>__<part>; a later rule wins over an earlier one. */
 :root {
   --robey-color-white: #FFFFFF;

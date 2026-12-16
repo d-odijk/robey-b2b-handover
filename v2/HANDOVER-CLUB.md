@@ -1,24 +1,20 @@
-# Robey clublogin (club portal): handover
+# Robey Clublogin portal: handover
 
-The club portal is the B2B dealer portal in club mode. The board of an amateur club logs in, sees its club
+The Clublogin portal is the B2B portal in club mode. The board of an amateur club logs in, sees its club
 collection, orders on behalf of the club at its linked dealer, and the dealer approves or rejects the order. This
-document describes the end state of the club portal, and only where it differs from the dealer portal.
+document describes the end state of the Clublogin portal, and only where it differs from the B2B portal.
 
 ## What is authoritative
 
-1. **The club prototype**: <https://d-odijk.github.io/robey-b2b-clublogin/voorraad.html>. One file, every screen at
+1. **[The prototype of the Clublogin portal](https://d-odijk.github.io/robey-b2b-clublogin/voorraad.html)**. One file, every screen at
    every width. The prototype as it opens is the design; code in the file that never shows is not part of it. Each item below names its screen.
    On the site every screen name is a link that opens that screen. It is the source for sizes, colours, spacing, copy and behaviour.
-2. **This document**: per screen what differs from the dealer portal, with the exact copy and a check per item.
-3. **The handover of the dealer portal, version 2** (`HANDOVER-V2`), and below it the handover of 21 September 2026
+2. **This document**: per screen what differs from the B2B portal, with the exact copy and a check per item.
+3. **The handover of the B2B portal** (`HANDOVER-B2B`), and below it the handover of 21 September 2026
    (<https://d-odijk.github.io/robey-b2b-handover/>): everything this document does not mention.
 
 If the prototype and this document disagree, the prototype wins for look and copy and this document for rules and
 behaviour. Tell us, so we can correct the one that is wrong.
-
-**The club discount is inside every price.** The items below describe that. Only if prices per club are not possible on
-the platform, the fallback applies: the retail price everywhere and the discount as an amount in the cost summary,
-<https://d-odijk.github.io/robey-b2b-clublogin/voorraad-advies.html>.
 
 ## How to read an item
 
@@ -26,27 +22,27 @@ Every item has the same shape.
 
 - **Kind**:
   - **Different from B2B**: the same screen or component with other content or behaviour.
-  - **Club only**: does not exist in the dealer portal.
-  - **Same as B2B**: no difference; the item only points to the one in `HANDOVER-V2`.
-  - **Not in the club portal**: an element of the dealer portal that a club does not get.
-- **B2B** is what the dealer portal (version 2) has, with the ID of its item in `HANDOVER-V2` where there is one.
-- **Club** is the end state in the club portal. **Copy** is the on-screen text, exact and Dutch. **Done when** is the check.
-- **Data** only appears when an item needs a field or source the dealer portal does not have.
+  - **Club only**: does not exist in the B2B portal.
+  - **Same as B2B**: no difference; the item only points to the one in `HANDOVER-B2B`.
+  - **Not in the Clublogin portal**: an element of the B2B portal that a club does not get.
+- **B2B** is what the B2B portal has, with the ID of its item in `HANDOVER-B2B` where there is one.
+- **Club** is the end state in the Clublogin portal. **Copy** is the on-screen text, exact and Dutch. **Done when** is the check.
+- **Data** only appears when an item needs a field or source the B2B portal does not have.
 
 ## Starting point
 
-- **Build the club portal on the dealer portal, version 2.** Where a screen has no item here, it is the same as in
-  the dealer portal. Where the club prototype is behind on a detail of version 2, the dealer portal wins; the items say so.
-- **The dealer's side of a club order** is in `HANDOVER-V2`, chapter "Club orders in the dealer's account" (CLUB-1 to
-  CLUB-13). It is built with the dealer portal and switched on when the club portal goes live. The club and the
+- **Build the Clublogin portal on the B2B portal.** Where a screen has no item here, it is the same as in
+  the B2B portal. Where the prototype of the Clublogin portal is behind on a detail, the B2B portal wins; the items say so.
+- **The dealer's side of a club order** is in `HANDOVER-B2B`, chapter "Club orders in the dealer's account" (CLUB-1 to
+  CLUB-13). It is built with the B2B portal and switched on when the Clublogin portal goes live. The club and the
   dealer look at the same order: dates and amounts must match on both sides, and status names too until the dealer approves (C-ORD-1).
 - **Adopt** values, structure, behaviour and copy. **Do not adopt** the prototype's code or its example data; see
   "Prototype only: do not adopt".
-- Breakpoints are those of the dealer portal: 768, 900, 1200 and 1340 px.
+- Breakpoints are those of the B2B portal: 768, 900, 1200 and 1340 px.
 
 ## Throughout, header, home, catalogue and product page
 
-**In short.** The club sees one price everywhere: its own club price incl. btw, with the retail price struck through. Next to the full catalogue it has a page of its own with its club articles, the Clubcollectie. There is no black bar; the header shows the saldo of the club and the button Account. The home page, the footer and the account panel name the linked dealer. Downloads, shipments, invoices and everything for sales agents are not in the club portal.
+**In short.** The club sees one price everywhere: its own club price incl. btw, with the retail price struck through. Next to the full catalogue it has a page of its own with its club articles, the Clubcollectie. There is no black bar; the header shows the saldo of the club and the button Account. The home page, the footer and the account panel name the linked dealer. Downloads, shipments, invoices and everything for sales agents are not in the Clublogin portal.
 
 Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name of the linked dealer, `<first name>` the first name of the person who is logged in. Fixed strings are literal.
 
@@ -63,7 +59,7 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 #### C-GEN-2 One price everywhere: the club price incl. btw
 - **Kind:** Different from B2B
 - **B2B:** The purchase price is the price; the retail price stands beside it as `Adviesprijs € …` on tiles and as its own row on the product page.
-- **Club:** Every price is the club price: the retail price (adviesprijs) incl. btw minus the discount percentage of this club, rounded to cents per piece. Behind it stands the retail price, struck through, gray-6 `#5C5C5C`: product tiles, search suggestions, the product page specification row, the colour rows of the size matrix, and the cart (there gray-5 `#898989`, C-CART-7). Amounts are the quantity times the rounded price per piece. No purchase price exists anywhere in the club portal and the words `Clubkorting` and `Adviesprijs` appear on no tile, product page or cart. An article without club discount shows one price and nothing struck through.
+- **Club:** Every price is the club price: the retail price (adviesprijs) incl. btw minus the discount percentage of this club, rounded to cents per piece. Behind it stands the retail price, struck through, gray-6 `#5C5C5C`: product tiles, search suggestions, the product page specification row, the colour rows of the size matrix, and the cart (there gray-5 `#898989`, C-CART-7). Amounts are the quantity times the rounded price per piece. No purchase price exists anywhere in the Clublogin portal and the words `Clubkorting` and `Adviesprijs` appear on no tile, product page or cart. An article without club discount shows one price and nothing struck through.
 - **Copy:** `Clubprijs`, sample `€ 38,47` with `€ 54,95` struck through
 - **Data:** Per variant the retail price incl. btw and the club price. On the platform: a price list per discount percentage, with the retail price as compare-at price.
 - **Done when:** No screen shows `Stukprijs` or a purchase price. A tile, the product page, the search panel and the cart show the same club price for the same article: € 54,95 at 30% is € 38,47 everywhere.
@@ -77,11 +73,11 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 - **Done when:** An outlet tile of an article of € 28,95 with 60% off shows € 11,58 in red for every club, whatever its discount percentage.
 
 #### C-GEN-4 No "Prijzen verbergen"
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A switch in the account panel and the mobile menu hides purchase prices (PRICE-1, PRICE-2, PRICE-3).
 - **Club:** The switch does not exist, in neither place, and there is no hidden-prices state.
 - **Copy:** None.
-- **Done when:** `Prijzen verbergen` appears nowhere in the club portal.
+- **Done when:** `Prijzen verbergen` appears nowhere in the Clublogin portal.
 
 #### C-GEN-5 Names: Clubcollectie, Clubgegevens, Account
 - **Kind:** Different from B2B
@@ -107,32 +103,32 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 - **Done when:** All five places show the same dealer name, taken from the club's link to its dealer.
 
 #### C-GEN-9 No Downloads
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** Downloads has its own screens (`downloads`, `dlfoto`, `dllogo`, `dlcampagne`), a link in the black bar (HDR-3), a row in the mobile menu and a footer column.
 - **Club:** None of these exist: no screens, no link in the header, no row in the mobile menu, no footer column.
 - **Copy:** None.
-- **Done when:** `Downloads` appears nowhere in the club portal and the download URLs are not reachable for a club.
+- **Done when:** `Downloads` appears nowhere in the Clublogin portal and the download URLs are not reachable for a club.
 
 #### C-GEN-10 No Open orderregels, Zendingen, Facturen, Creditnota's
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** Open orderregels and Facturen (with the credit notes in it) are pages with links in the account panel (PANEL-2), the footer (FOOT-1) and the account side menu; home block 2 links to open orderregels (HOME-2). Zendingen and Creditnota's are no pages there either (ZEN-1, CN-1).
 - **Club:** The pages and all links to them do not exist. The club's account links are, in this order: `Orders`, `Conceptorders`, `Clubgegevens`.
 - **Copy:** `Orders`, `Conceptorders`, `Clubgegevens`
 - **Done when:** The account panel, the footer column Account and the account side menu each list exactly these three links.
 
 #### C-GEN-11 Nothing for sales agents
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A sales agent has `Mijn klanten` and `Wisselen` (PANEL-3, SALES-1 to SALES-8, SALES-13).
 - **Club:** None of it exists.
 - **Copy:** None.
-- **Done when:** `Mijn klanten` and `Wisselen` appear nowhere in the club portal.
+- **Done when:** `Mijn klanten` and `Wisselen` appear nowhere in the Clublogin portal.
 
 Everything else as in the B2B: tokens, order-type labels, status labels, hover rules, the comma as separator, focus rings.
 
 ### Header (prototype screen: all)
 
 #### C-HDR-1 No black top bar
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A 36 px black bar above the header with the delivery text and the links `Downloads` and `Klantenservice` (HDR-3).
 - **Club:** The bar does not exist at any width. The page starts with the white header row (86 px high from 900 px, 76 px below). `Klantenservice` and `Retourneren` remain reachable in the footer and the mobile menu.
 - **Copy:** None.
@@ -194,7 +190,7 @@ Everything else as in the B2B: the logo, the search field and its panel (SEARCH-
 - **Done when:** The column matches the account panel (C-HDR-5).
 
 #### C-FOOT-3 No Downloads column, no social icons
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A fourth column `Downloads` with four links, and a row of social icons.
 - **Club:** Neither exists. On mobile the accordion has two items: `Account`, `Service`. From 1200 px the language choice `Nederlands` stands alone, right-aligned, in the row where the social icons were; below 1200 px it sits in the bottom row as in the B2B.
 - **Copy:** `Nederlands`
@@ -249,7 +245,7 @@ Everything else as in the B2B.
 - **Done when:** The block itself is not clickable; phone and e-mail are. A long e-mail address does not break the layout between 900 and 1250 px.
 
 #### C-HOME-5 No Collecties and no Categorieën
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** The sections `Collecties` and `Categorieën` on the home page.
 - **Club:** Both sections do not exist. `Meest besteld door jou` is the last section and gets the bottom padding of the last section (90 px from 1200 px).
 - **Copy:** None.
@@ -322,7 +318,7 @@ Everything else as in the B2B: Catalogus and Outlet pages, filters, sorting, lab
 - **Done when:** The breadcrumb of a club article names `Clubcollectie`.
 
 #### C-PDP-4 No "Vaak samen besteld"
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A row of tiles `Vaak samen besteld` under the size matrix.
 - **Club:** The section does not exist on any product page. The page uses the bottom padding of a product page without that section: 40 px, and 112 px from 1200 px.
 - **Copy:** None.
@@ -330,19 +326,19 @@ Everything else as in the B2B: Catalogus and Outlet pages, filters, sorting, lab
 
 #### C-PDP-5 Explanation under Voorraad
 - **Kind:** Same as B2B
-- **Club:** As B1 in `HANDOVER-V2`. The text under the switch for Voorraad, on two lines.
+- **Club:** As B1 in `HANDOVER-B2B`. The text under the switch for Voorraad, on two lines.
 
 #### C-PDP-6 Explanation under Productie
 - **Kind:** Same as B2B
-- **Club:** As B1 in `HANDOVER-V2`. The text under the switch for Productie.
+- **Club:** As B1 in `HANDOVER-B2B`. The text under the switch for Productie.
 
 #### C-PDP-7 Club article without stock: Productie only
 - **Kind:** Same as B2B
-- **Club:** As B1-PROD in `HANDOVER-V2`. In the club portal `Bekijk winkelwagen` opens the Productie cart of the club. A catalogue article is Voorraad only and has no switch.
+- **Club:** As B1-PROD in `HANDOVER-B2B`. In the Clublogin portal `Bekijk winkelwagen` opens the Productie cart of the club. A catalogue article is Voorraad only and has no switch.
 
 #### C-PDP-8 The colour of a clicked swatch lights up in the matrix
 - **Kind:** Same as B2B
-- **Club:** As PDP-2 in `HANDOVER-V2`.
+- **Club:** As PDP-2 in `HANDOVER-B2B`.
 
 Everything else as in the B2B: the order-type switch and its heading `Ordertype` (B1), the backorder line per colour (B5), the Productie minimum line (B5-MIN), the silent reset to the maximum, no outlet sentence (PDP-1), photos, product text.
 
@@ -350,7 +346,7 @@ Everything else as in the B2B: the order-type switch and its heading `Ordertype`
 
 #### C-CELL-1 Productie cell without stock line
 - **Kind:** Same as B2B
-- **Club:** As K10 and F1 in `HANDOVER-V2`: the head holds the size and the info symbol and there is no stock line. The head is as high as the field below it, 44 px and 45 px from 1340 px, with size and info symbol at the top, at the same place as in a cell with a stock line, so the cell is 88 px high, 90 px from 1340 px. This holds for every size cell without a stock or status line, also the read-only ones on an order and a draft order (C-OD-9). The size panel of a Productie cell has a heading and two rows: `Levertijd` with `ongeveer 12 tot 14 weken` in bold, and `EAN` with `Kopieer`. On an order and a draft order the panel shows the `EAN` only (C-OD-9).
+- **Club:** As K10 and F1 in `HANDOVER-B2B`: the head holds the size and the info symbol and there is no stock line. The head is as high as the field below it, 44 px and 45 px from 1340 px, with size and info symbol at the top, at the same place as in a cell with a stock line, so the cell is 88 px high, 90 px from 1340 px. This holds for every size cell without a stock or status line, also the read-only ones on an order and a draft order (C-OD-9). The size panel of a Productie cell has a heading and two rows: `Levertijd` with `ongeveer 12 tot 14 weken` in bold, and `EAN` with `Kopieer`. On an order and a draft order the panel shows the `EAN` only (C-OD-9).
 
 #### C-CELL-2 Sold-out size that does not come back: gray cell with its own size panel row
 - **Kind:** Different from B2B
@@ -371,7 +367,7 @@ Everything else as in the B2B: green and orange cells, `nalevering` (B3), orderi
 The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) and a fourth stage, the checkout. The two carts Voorraad and Productie exist as in the B2B; each has its own steps, print choices and cost summary.
 
 #### C-CART-1 No breadcrumb above the title
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** The cart shows the breadcrumb "Home / Winkelwagen" above the title.
 - **Club:** No breadcrumb on the cart; the step line (C-CART-3) takes its place. The page starts with the title row. Top padding of the cart page: 24 px below 768 px, 32 px from 768 px, 40 px from 1200 px.
 - **Copy:** none
@@ -420,7 +416,7 @@ The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) an
 - **Done when:** Steps 1 to 3 show "Acties" on the step row with exactly two entries. Emptying the Voorraad cart from step 2 leaves the Productie cart and its print choices untouched.
 
 #### C-CART-6 No search, no Weergave menu, no image download in the cart
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** The cart toolbar has the search field "Zoek in winkelwagen" (CART-4), the menu "Weergave" (CART-5) and the button "Download afbeeldingen" (CART-6).
 - **Club:** None of the three exists. Hiding empty colours stays available per article in the three-dot menu of the card ("Toon alle kleuren" / "Verberg lege kleuren"), as in the B2B.
 - **Copy:** none
@@ -431,7 +427,7 @@ The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) an
 - **B2B:** The article number, and under it `Stukprijs € 7,48 – € 7,98` and `Adviesprijs € 19,95 – € 20,95` (K22-CART); all amounts are the dealer's purchase amounts excl. btw.
 - **Club:** Under the article name two lines: the article number (12 px, gray-6), and below it the club price (12 px, weight 700, black) with the retail price struck through behind it (gray-5 `#898989`), with a range when the sizes differ. No comma and no word between them. The price under the colour name has the same build. The amount per colour row and the amount in the card head are pieces times club price (15 pieces of € 38,47: € 577,05); no struck amount there. The club never sees a purchase price. Card build, three-dot menu, colour rows, size cells, stock line, ⓘ, backorder colours, Productie cells and the Productie minimum line are those of the B2B.
 - **Copy:** `CM78508` / `€ 38,47` with `€ 54,95` struck through; `RS1016` / `€ 13,97 – € 14,67` with `€ 19,95 – € 20,95` struck through
-- **Data:** club price and retail price incl. btw per variant; the dealer's purchase prices must not reach the club portal.
+- **Data:** club price and retail price incl. btw per variant; the dealer's purchase prices must not reach the Clublogin portal.
 - **Done when:** No card in the club cart shows "stukprijs", "adviesprijs" or a purchase amount. The amount in a card head equals pieces times club price.
 
 Everything else as in the B2B.
@@ -509,7 +505,7 @@ Everything else as in the B2B.
 #### C-PRINT-7 Print prices per club and what print costs
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** The dealer sets nine prices per piece: Clublogo, Naam, Rugnummer, Nummer, Initialen, and for Sponsor één kleur and Sponsor multicolor one for a small and one for a large position. He sets them once as `Standaard` for all his clubs, and per club only the prices that differ (card Bedrukkingsprijzen on the page Clubinstellingen in version 2, CLUB-13). The price a club sees is its own price; without one the default; without that there is no price. Without a price (for a sponsor: for that size) the club can still choose the kind: everywhere the price or amount would stand it reads "Prijs in overleg", and it does not count in any total. A price of € 0,00 is free and shows as € 0,00. Clublogo and both sponsor kinds are on every piece of the card: pieces of that colour times the price. Naam, Rugnummer, Nummer and Initialen are per piece: only pieces where that field is filled count (C-PRINT-9). The sum of all cards of this cart is the amount "Bedrukking" in the cost summary, updated at once. A changed price applies to new orders only. As every amount in the club portal it is incl. btw (see "Open decisions" for the btw on print prices). Club discount does not apply to print; saldo does not pay print.
+- **Club:** The dealer sets nine prices per piece: Clublogo, Naam, Rugnummer, Nummer, Initialen, and for Sponsor één kleur and Sponsor multicolor one for a small and one for a large position. He sets them once as `Standaard` for all his clubs, and per club only the prices that differ (card Bedrukkingsprijzen on the page Clubinstellingen of the B2B portal, CLUB-13). The price a club sees is its own price; without one the default; without that there is no price. Without a price (for a sponsor: for that size) the club can still choose the kind: everywhere the price or amount would stand it reads "Prijs in overleg", and it does not count in any total. A price of € 0,00 is free and shows as € 0,00. Clublogo and both sponsor kinds are on every piece of the card: pieces of that colour times the price. Naam, Rugnummer, Nummer and Initialen are per piece: only pieces where that field is filled count (C-PRINT-9). The sum of all cards of this cart is the amount "Bedrukking" in the cost summary, updated at once. A changed price applies to new orders only. As every amount in the Clublogin portal it is incl. btw (see "Open decisions" for the btw on print prices). Club discount does not apply to print; saldo does not pay print.
 - **Copy:** `Prijs in overleg`
 - **Data:** per dealer nine default prices and per club the prices that differ, set by the dealer and stored server-side; the club receives only the resulting nine. On the order line: per position the kind, the price per piece and the number of pieces.
 - **Done when:** 15 pieces with Clublogo (€ 2,50) and a large one-colour sponsor (€ 5,00) give € 112,50. Adding Naam (€ 3,50) and Rugnummer (€ 3,00) with two pieces filled in each gives € 125,50. "Sponsor multicolor", which has no price in the prototype, can be chosen and leaves every total as it was.
@@ -608,7 +604,7 @@ Everything else as in the B2B.
   - at least these are in it: the use of saldo (C-SALDO-3), the reference, the desired delivery date, the club and a remark. Which other fields there are, and how all of them look, follows later;
   - the amounts of the cost summary (C-COST-1), print and service costs included;
   - the button "Bestelling versturen".
-  After sending: stock for a Voorraad order is held for 72 hours; weekends and public holidays count. The number of hours is a setting. If the dealer does not accept within that time the order expires, and the club can put it back in the cart from Orders with one click. The order appears in the club's Orders with the status "Ter goedkeuring" and at the dealer as a club order waiting for approval (HANDOVER-V2 CLUB-1 to CLUB-12; `Vervalt op` there is the same moment).
+  After sending: stock for a Voorraad order is held for 72 hours; weekends and public holidays count. The number of hours is a setting. If the dealer does not accept within that time the order expires, and the club can put it back in the cart from Orders with one click. The order appears in the club's Orders with the status "Ter goedkeuring" and at the dealer as a club order waiting for approval (HANDOVER-B2B CLUB-1 to CLUB-12; `Vervalt op` there is the same moment).
   The prototype has no checkout: it shows a placeholder (a dashed box, at most 640 px wide) with this content as a list and the link "Terug naar het overzicht"; cards, cost summary and Acties are hidden there. Do not build the placeholder.
 - **Copy:** `Bestelling versturen`
 - **Data:** the order is created as a draft order that is completed when the dealer approves; stock reservation until 72 hours after sending; the linked dealer of the club (name, address) as fixed delivery address; the reference, desired delivery date and remark stored with the order, and the person who was logged in (CLUB-6); print per line as information (C-PRINT-5, C-PRINT-7, C-PRINT-10); the print total and the service costs of the order, so every total shows what the club pays. The order the dealer places with Robey on approval holds the articles only; how the platform keeps the two apart is for the agency to work out (see "To verify on the platform").
@@ -743,7 +739,7 @@ Status labels use the label component of the B2B (K13): 24 px high, padding 0 9 
 - **Done when:** Tab row, side navigation, account panel and footer show exactly these three links in this order. No other account page can be reached by a club user, also not by URL.
 
 #### C-ACC-2 Pages the club does not get
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** Open orderregels (OR-1), Facturen (FAC-1 to FAC-3) with the credit notes (CN-1, CN-2), Mijn gegevens (MG-1 to MG-4), Mijn klanten for sales agents (SALES-4), and the Downloads pages.
 - **Club:** None of these pages exists for a club user. The club is not a debtor of Robey: the dealer invoices and delivers. Clubgegevens takes the place of Mijn gegevens (C-DATA-1). There is no Wisselen and no role other than club.
 - **Copy:** none
@@ -883,7 +879,7 @@ Everything else as in the B2B.
 - **Done when:** An order placed on Wednesday 2 dec at 15:00 shows `Vervalt op 5 dec, 15:00`, and the dealer sees the same moment. Exactly one decision row shows per order.
 
 #### C-OD-7 No Zendingen and no Facturen
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** Blocks `Zendingen` and `Facturen` on shipped orders, with track and trace and invoice pdf (OD-4, OD-5).
 - **Club:** Neither block exists, on any status. The page has no shipment, track and trace, invoice or payment status.
 - **Copy:** none
@@ -892,7 +888,7 @@ Everything else as in the B2B.
 #### C-OD-8 Article cards: one per article and colour
 - **Kind:** Different from B2B
 - **B2B:** One card per article with the article number and under it `Stukprijs` and `Adviesprijs` (K22-CART), a colour row per colour with row totals, and below 768 px collapsed colour rows with size chips (K1-ORDER, OD-9).
-- **Club:** Under the heading `Artikelen (Voorraad)` or `Artikelen (Productie)`, without a label and without the piece count (as OD-6 of `HANDOVER-V2`, 12 px between heading and first card; a portal without order types shows `Artikelen`) one card per article and colour, 20 px apart. Card: background `#F3F3F3`; below 768 px padding 16 px, radius 10 px; from 768 px padding `16px 18px`, border 1 px `#E4E4E4`, radius 5 px; from 900 px padding `18px 24px`. Head: photo 44 × 55 px, product name (15 px 700; 17 px from 768 px), under it `CM78500-100, Groen/Wit` (article number, colour code, colour name; 12 px `#5C5C5C`), and on the right the amount of this colour at club price incl. btw (15 px 800; 18 px from 768 px, 20 px from 900 px). No piece price, no purchase price and no piece count in the head. Under the head a white panel (border 1 px `#E4E4E4`, radius 5 px, 14 px above it, 16 px from 768 px) with rows separated by a 1 px `#E4E4E4` line. A row: label (13 px `#5C5C5C`) and content (14 px); below 768 px label above content, padding 16 px; from 768 px a fixed 96 px label column, 16 px gap, padding `18px 20px`, baseline-aligned. Rows in this order: `Aantal` (C-OD-9), `Bedrukking` and the names row (C-OD-10). The same card at every width; nothing collapses on mobile.
+- **Club:** Under the heading `Artikelen (Voorraad)` or `Artikelen (Productie)`, without a label and without the piece count (as OD-6 of `HANDOVER-B2B`, 12 px between heading and first card; a portal without order types shows `Artikelen`) one card per article and colour, 20 px apart. Card: background `#F3F3F3`; below 768 px padding 16 px, radius 10 px; from 768 px padding `16px 18px`, border 1 px `#E4E4E4`, radius 5 px; from 900 px padding `18px 24px`. Head: photo 44 × 55 px, product name (15 px 700; 17 px from 768 px), under it `CM78500-100, Groen/Wit` (article number, colour code, colour name; 12 px `#5C5C5C`), and on the right the amount of this colour at club price incl. btw (15 px 800; 18 px from 768 px, 20 px from 900 px). No piece price, no purchase price and no piece count in the head. Under the head a white panel (border 1 px `#E4E4E4`, radius 5 px, 14 px above it, 16 px from 768 px) with rows separated by a 1 px `#E4E4E4` line. A row: label (13 px `#5C5C5C`) and content (14 px); below 768 px label above content, padding 16 px; from 768 px a fixed 96 px label column, 16 px gap, padding `18px 20px`, baseline-aligned. Rows in this order: `Aantal` (C-OD-9), `Bedrukking` and the names row (C-OD-10). The same card at every width; nothing collapses on mobile.
 - **Copy:** `Artikelen (Voorraad)`, `Artikelen (Productie)`, `BSC 68 Home LS`, `CM78500-100, Groen/Wit`, `Aantal`
 - **Done when:** An article ordered in two colours shows two cards, each with its own amount. The amounts of all cards add up to `Subtotaal`.
 
@@ -970,7 +966,7 @@ Everything else as in the B2B.
 - **Done when:** Deleting the last draft shows this line and no toolbar.
 
 #### C-CONCEPT-4 No proposals from sales, no Mailen dialog
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** A draft made by sales is a proposal with `(Robey)` and the label `Voorstel van sales` (CONCEPT-7); `Mailen` opens a dialog that sends the draft as pdf (CONCEPT-12); `Download afbeeldingen` on the detail page (CONCEPT-13).
 - **Club:** Only the club makes drafts. There is no proposal, no `(Robey)`, no label `Voorstel van sales`, no dialog `Conceptorder mailen` and no `Download afbeeldingen`. Every draft of the cart's order type can be overwritten from the save dialog.
 - **Copy:** none
@@ -1065,7 +1061,7 @@ Everything else as in the B2B.
 - **Club:** Card `Club`, last on the page, with four rows: `Clubnaam`; `Adres` (street and town each on a line); `Bestelt via` (the name of the linked dealer); `Toegang`: the people with a login, each on a line, the name in black and 10 px behind it the e-mail address in gray `#5C5C5C` (below the name when it does not fit), 4 px between people. No main contact, no label, no explanation, no link. The club cannot edit any value.
 - **Copy:** `Club`, `Clubnaam`, `Adres`, `Bestelt via`, `Toegang`
 - **Data:** per club, from Salesforce: name, address, linked dealer, and the contacts that have access (name, e-mail address).
-- **Done when:** The card shows these four rows; `Wijziging aanvragen` appears nowhere in the club portal.
+- **Done when:** The card shows these four rows; `Wijziging aanvragen` appears nowhere in the Clublogin portal.
 
 #### C-DATA-6 Access: one login per person, set in Salesforce
 - **Kind:** Club only
@@ -1076,7 +1072,7 @@ Everything else as in the B2B.
 - **Done when:** Two people of one club who log in with their own address see the same orders and the same cart. Clearing `B2B access` on one of them ends that person's access and removes the line from the card.
 
 #### C-DATA-4 Not on Clubgegevens
-- **Kind:** Not in the club portal
+- **Kind:** Not in the Clublogin portal
 - **B2B:** Cards `Adressen` and `Accountmanager`, and the rows Klantnummer, Telefoon, Btw-nummer and Betaalconditie (MG-1 to MG-4).
 - **Club:** None of these. The club's own address is a read-only row (C-DATA-3); there is no delivery address, no account manager, no customer number, no btw number, no payment term, no language setting (language is in the footer only).
 - **Copy:** none
@@ -1086,7 +1082,7 @@ Everything else as in the B2B.
 
 ## Prototype only: do not adopt
 
-The chapter with this name in `HANDOVER-V2` applies to the club prototype wherever it has the same element: one file without URLs, images inside the file, the width indicator, the five product pages that every tile opens, invented stock, deliveries and EAN, header search from a fixed list, catalogue filters and paging, downloads that do nothing, and header and footer links without a destination. The list below is what is specific to the club prototype. None of the values named here is a specification.
+The chapter with this name in `HANDOVER-B2B` applies to the club prototype wherever it has the same element: one file without URLs, images inside the file, the width indicator, the five product pages that every tile opens, invented stock, deliveries and EAN, header search from a fixed list, catalogue filters and paging, downloads that do nothing, and header and footer links without a destination. The list below is what is specific to the club prototype. None of the values named here is a specification.
 
 **Prototype tooling**
 
@@ -1128,9 +1124,9 @@ The chapter with this name in `HANDOVER-V2` applies to the club prototype wherev
 - **Download pdf, Download csv.** Do nothing. Real: they deliver the file.
 - **Search, Status, Periode, pager.** Work on the 38 example rows in the page. Real: they query all orders of the club.
 
-## Data the club portal needs
+## Data the Clublogin portal needs
 
-Fields and sources the dealer portal does not have. One line each: what, and where it shows.
+Fields and sources the B2B portal does not have. One line each: what, and where it shows.
 
 - **Club as a customer type.** A company in club mode with a name. Shows: account panel, home banner, Clubgegevens, the dealer's club order (CLUB-6).
 - **Linked dealer of the club.** Name, address lines, phone, e-mail address. Shows: home banner and block `Levering via`, footer column `Leveringen via`, account panel and mobile menu (`via <dealer>`), `Levering via` on order and draft order, `Bestelt via` on Clubgegevens, every message that names the dealer.
