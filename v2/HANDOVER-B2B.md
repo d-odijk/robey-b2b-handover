@@ -6,7 +6,7 @@ like and do. Everything this document does not mention stays as in that handover
 
 ## What is authoritative
 
-1. **[The prototype of the B2B portal](https://d-odijk.github.io/robey-b2b-fase1-v2/)**. One file, every screen at every
+1. **[The improved prototype](https://d-odijk.github.io/robey-b2b-fase1-v2/)**. One file, every screen at every
    width. The prototype as it opens is the design. Each item below names its screen. On the site every
    screen name is a link that opens that screen. It is the source for sizes, colours, spacing, copy and behaviour.
 2. **This document**: per screen what changes, with the exact copy and a check per item.
