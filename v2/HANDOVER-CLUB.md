@@ -89,9 +89,9 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 #### C-GEN-6 What a club can see: its own club articles, the catalogue and the outlet
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** A club sees three catalogues. `Clubcollectie` holds the club's own club articles (article codes starting with CM) plus a small selection of catalogue articles the club uses or reorders often. `Catalogus` and `Outlet` show the full range in all colours, as in the B2B. A club never sees the club articles of another club: not in Clubcollectie, not in search, not in "Meest besteld", not by URL. Club articles carry the club's design in their own product photos; no club logo is laid over photos of catalogue articles anywhere before the cart.
+- **Club:** A club sees three catalogues. `Clubcollectie` holds the club's own club articles (article codes starting with CM) plus a small selection of catalogue articles, each in a chosen colour, that the club uses or reorders often. `Catalogus` and `Outlet` show the full range in all colours, as in the B2B. A club never sees the club articles of another club: not in Clubcollectie, not in search, not in "Meest besteld", not by URL. Club articles carry the club's design in their own product photos; no club logo is laid over photos of catalogue articles anywhere before the cart.
 - **Copy:** None.
-- **Data:** Per club: the list of products that form its Clubcollectie and its club colours (colour codes). Robey fills and changes the list per club in Shopify.
+- **Data:** Per club: the list that forms its Clubcollectie. An entry is a club article, or a catalogue article with one colour code. Robey fills and changes the list per club in Shopify.
 - **Done when:** Searching the article code of another club's article gives no result. Opening that article's URL as this club gives no product page.
 
 #### C-GEN-7 The linked dealer is named in five fixed places
@@ -256,7 +256,7 @@ Everything else as in the B2B.
 #### C-HOME-6 "Meest besteld door jou" from the club's own orders
 - **Kind:** Different from B2B
 - **B2B:** The dealer's most ordered articles; tiles with purchase price and `Adviesprijs € …`.
-- **Club:** The club's most ordered articles: its own club articles with catalogue articles in between. Tiles as C-CAT-1, swatches as C-CAT-3.
+- **Club:** The club's most ordered articles: its own club articles with catalogue articles in between. Tiles as C-CAT-1 and C-CAT-3, so one tile per colour ordered.
 - **Copy:** `Meest besteld`, `door jou`
 - **Done when:** The row only holds articles this club has ordered, and no club article of another club.
 
@@ -286,18 +286,24 @@ Everything else as in the B2B: the greeting, the links `Orders` and `Conceptorde
 #### C-CAT-2 Clubcollectie page
 - **Kind:** Different from B2B
 - **B2B:** `Custom Made` lists the club articles of the dealer's clubs, with a filter group `Clubs`, a preset chip for the chosen club and the link `Alle N clubs`.
-- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page lists this club's collection in this order: the club's own club articles, then the selected catalogue articles, then accessories. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page.
-- **Copy:** `Clubcollectie`, sample `Clubcollectie (19)`
+- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page lists this club's collection in this order: the club's own club articles, then the selected catalogue articles, then accessories. The colours of one article stand next to each other. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page. `N`, the counts in the filters and the number under `Toon meer` count tiles, so an article in two colours counts twice. The filter `Kleur` offers only colours that occur in the collection and shows the tiles of that colour; a club article with two colours shows under both.
+- **Copy:** `Clubcollectie`, sample `Clubcollectie (22)`
 - **Data:** The club's Clubcollectie list (C-GEN-6).
-- **Done when:** The page shows only products from the club's list. The filter column starts with `Categorie`.
+- **Done when:** The page shows only tiles from the club's list, and `N` equals the number of entries in that list. The filter column starts with `Categorie`. With `Green` chosen, only green tiles remain and the title counts them.
 
-#### C-CAT-3 Clubcollectie tiles show only the club colours, white and black
+#### C-CAT-3 Clubcollectie: one tile per colour, without swatches
 - **Kind:** Club only
-- **B2B:** Does not exist.
-- **Club:** On the Clubcollectie page and in `Meest besteld door jou` on the home page, a tile of a catalogue article shows swatches only for the club colours plus white (colour code 100) and black (900), as far as the article exists in those colours. An accessory shows only black. The tile photo shows one of those colours; in the sample an article that exists in the club's own colour shows that colour, otherwise white. On Catalogus, Outlet, search and the product page all colours show, as in the B2B.
-- **Copy:** None.
-- **Data:** The club colours (C-GEN-6).
-- **Done when:** For a club with green and white, a shirt that exists in nine colours including green shows three swatches on Clubcollectie (white, green, black) and nine on Catalogus. Its tile photo on Clubcollectie is never a colour without a swatch.
+- **B2B:** Does not exist. A catalogue tile is one article with its colours as swatches.
+- **Club:** On the Clubcollectie page and in the row on the home page (C-HOME-6, C-HOME-7) a tile is one colour of an article. Two colours of one shirt are two tiles.
+  - The tile shows the photo of that colour. There are no swatches, also not on the tile of a club article.
+  - The line under the name holds the article number with the colour code, a comma and the colour name, in the style of the article number on every tile. A club article shows only its article number; it is always one tile.
+  - The price is that of the colour on the tile, with a range when its sizes differ (C-CAT-1).
+  - A click opens the product page of the article with that colour selected. All colours stay available there.
+  - Which colours are in the collection is decided per article in the club's list (C-GEN-6). No colour is added automatically.
+  - On Catalogus, Outlet and in search a tile is one article with all its colours as swatches, as in the B2B.
+- **Copy:** samples `RS1016-502, Green`, `RS1016-100, White`, `CM78500`
+- **Data:** The club's Clubcollectie list (C-GEN-6); per colour the photo, the colour name and the prices.
+- **Done when:** With the Crossbar Shirt in the list in green and white, Clubcollectie shows two tiles of that shirt without swatches, and Catalogus shows one tile with nine swatches. A click on the tile `RS1030-900, Black` opens the product page with Black selected.
 
 #### C-CAT-4 Search finds only this club's club articles
 - **Kind:** Different from B2B
@@ -1152,8 +1158,7 @@ Fields and sources the B2B portal does not have. One line each: what, and where 
 - **Club price and retail price, incl. btw.** The club never sees a purchase price. Shows: catalogue, product page, cart, orders, draft orders.
 - **Club discount percentage.** Shows: in every price; in the conversion of the saldo (C-DATA-2); in `Clubprijs` on the dealer's club order (CLUB-8). Not applied to outlet articles.
 - **Saldo.** Sponsor credit and kickback fee, both at retail price incl. btw, and the valid-until date. The sponsor credit comes from Salesforce and is added on 1 July; the kickback fee is a percentage of the product turnover of the club's Ledenshop and is added on 1 January and 1 July. What is left of both expires on 30 June. A club without a running contract has € 0,00, not an error; the portal then shows nothing about the saldo (C-SALDO-1). Shows: saldo button and panel in the header, mobile menu, card `Saldo` on Clubgegevens; the part used on an order: order detail (C-OD-13), card `Totalen` (C-DATA-5), the dealer's club order (CLUB-8).
-- **Club collection.** The products of this club: its own club articles plus a small selection of catalogue articles and accessories the club uses or reorders often. Shows: page Clubcollectie, search, `Meest besteld` on the home page.
-- **Club colours.** Shows: the swatches on tiles of the Clubcollectie.
+- **Club collection.** The list of this club: its own club articles plus a small selection of catalogue articles and accessories, each with one colour code, that the club uses or reorders often. Shows: page Clubcollectie, search, `Meest besteld` on the home page.
 - **Print template per article.** Set by Robey: the positions (letter, front or back, small or large) and what may be printed on each. Shows: the drawing and the choice lists in step 2 of the cart.
 - **Print prices per club.** Set by the dealer: nine default prices for all his clubs (logo, name, back number, number, initials, and a sponsor in one colour and multicolor per size), and per club the ones that differ. A kind without a price can be chosen and is `Prijs in overleg` (C-PRINT-7). Shows: step 2 and 3 of the cart, order and draft order (C-OD-10), the dealer's club order (CLUB-7).
 - **Print on an order line.** Per article and colour: the chosen option per position, the sponsor text, and per piece the name, number or initials. Print is paid to the dealer, not to Robey: it counts in the total of the club and not in the purchase order of the dealer. Shows: order, draft order, dealer's club order, pdf.
@@ -1173,6 +1178,7 @@ To verify on the platform, by the agency:
 - Holding stock until a moment (`reserveInventoryUntil`) ; whether cancelling without deleting the draft order releases the held stock at once.
 - That store credit cannot be used on a draft order, and what that means for the saldo.
 - Club discount as a price list with a percentage decrease: one list per percentage or one per club, with the retail price as compare-at price and with outlet articles left out of the percentage.
+- The Clubcollectie as a list of article plus colour per club: an article is one product with the options colour and size, so a tile per colour needs its own list, and the counts and filters of C-CAT-2 count tiles, not products. Where the list is kept and how many entries it can hold.
 - The order number of a waiting order: a draft order has a number of its own, and the number the club sees when sending has to stay the same after approval.
 - Print prices as an object per dealer and per club that only the backend can read and write.
 - Print per colour on the order against one order line per size.
@@ -1184,7 +1190,6 @@ Build what the items say; these points can change them.
 
 - **Btw on print prices.** Whether the dealer sets print prices excl. or incl. btw. Build: incl. btw, on both sides (CLUB-7, CLUB-13). Only the cost summary of the dealer's club order shows print excl. btw, like the rest of that bar (CLUB-8). Both pages of one order end at the same total incl. btw.
 - **Club discount.** One percentage per club or a price per product. The items assume one percentage; the saldo at club price and `Saldo op adviesprijs` (C-DATA-2, C-SALDO-2) only work with that.
-- **Colours in the Clubcollectie.** One tile per article or one per colour. Build: one tile per article in every catalogue, also in the Clubcollectie, with only the club colours, white and black as swatches (C-CAT-3).
 - **Saldo in exceptional cases.** The last contract year; an order that is cancelled after approval; an order that is waiting on 30 June; returned articles.
 - **Finishing the order.** Which fields the checkout has besides saldo, reference, desired delivery date, club and remark (C-SEND-5); and whether it is the checkout (prototype default) or the portal, with a draft order that the backend completes on approval.
 - **Service costs.** The amount and the threshold. The threshold counts the subtotal after club discount, the amount the club sees.
