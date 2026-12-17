@@ -355,7 +355,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 
 ## Home, catalogue and product page
 
-**In short.** The homepage leads to the open order lines and to the last order. On the product page the size cells are calmer, and a Productie cell has no stock line. Ordering more than is in stock is possible: the cell turns orange and a line under the colour says how many pieces follow later. A sold-out size that is coming back can be ordered too.
+**In short.** The homepage leads to the open order lines and to the last order. The filters Kleur and Maat have the colours and sizes of the webshop's filters. On the product page the size cells are calmer, and a Productie cell has no stock line. Ordering more than is in stock is possible: the cell turns orange and a line under the colour says how many pieces follow later. A sold-out size that is coming back can be ordered too.
 
 ### Home page (prototype screen: `home`)
 
@@ -424,7 +424,35 @@ Also on this page: the first block follows K22 (`45 stuks in je winkelwagen`, `â
 
 ### Catalogue, Custom Made, Outlet, search results (prototype screens: `plp`, `custom`, `outlet`, `zoek`)
 
-No changes to layout, tiles, filters, sorting or pagination. What applies: PRICE-2 (tiles), GLOB-1 (hover of Filters, Sorteren and the black buttons), SEARCH-2 and SEARCH-4 (results page), T4 and B2 (colours).
+Layout, tiles, sorting, pagination and the other filters stay as they are. What applies: CAT-1 (filter Kleur), CAT-2 (filter Maat), PRICE-2 (tiles), GLOB-1 (hover of Filters, Sorteren and the black buttons), SEARCH-2 and SEARCH-4 (results page), T4 and B2 (colours).
+
+#### CAT-1 The filter Kleur has a fixed list of filter colours
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** One dot for every colour name of the articles, so Sky Blue and Artic blue each had their own.
+- **Becomes:** The filter `Kleur` has a fixed list of filter colours, the same as in the webshop, in the order under Copy.
+  - Only filter colours that occur in the list on screen are shown, each as one dot.
+  - Every article colour belongs to one or more filter colours: Royal Blue to `Blauw`; Sky Blue and Artic blue to `Lichtblauw`; Green and Spring Bouquet to `Groen`; Black/Gold to `Zwart` and to `Goud`.
+  - A filter colour shows all articles with a colour in that group. The tile shows the photo in that colour; with several matching colours the first one with stock, as in the September handover.
+  - Each dot has the name of its filter colour as accessible label and as tooltip.
+  - The swatches on the tiles and on the product page keep the exact colour and its own name.
+- **Copy:** `Wit`, `Zwart`, `Grijs`, `Navy`, `Blauw`, `Lichtblauw`, `Groen`, `Geel`, `Oranje`, `Rood`, `Roze`, `Paars`, `Goud`
+- **Data:** The webshop keeps the filter colour in the product metafield `custom.filter_kleur`: a list of references to the metaobject `filter_kleur` (fields `kleur` and `hexcode`, 13 entries), with one product per colour. In the B2B portal a colour is an option within one product, so the filter colour has to be kept per colour. A new colour without a filter colour does not get a dot of its own.
+- **Done when:** Artic blue and Sky Blue together give one dot, `Lichtblauw`. A Black/Gold article is found under `Zwart` and under `Goud`. No filter colour has two dots.
+
+#### CAT-2 The filter Maat has the sizes of the webshop
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** The filter Maat had twelve sizes: 116 to 164 and S to 4XL.
+- **Becomes:** The filter `Maat` shows the same sizes as the webshop, in the order under Copy, as one list without subheadings.
+  - Only sizes that occur in the list on screen are shown.
+  - Sizes are not merged: every button is one size.
+  - Robey decides which sizes are left out, such as 92, 104, Mini, Kids, Senior+, 36/40, O/S and Ball 5. In Shopify they are in a filter group named `hidden`; the portal never shows that group.
+  - The sizes that are left out stay on the product page and can be ordered as usual.
+  - Form and size of the buttons stay as in the September handover.
+- **Copy:** `116`, `128`, `140`, `152`, `164`, `XS`, `S`, `M`, `L`, `XL`, `2XL`, `3XL`, `4XL`, `5XL`, `Junior`, `Senior`
+- **Data:** The filter on the option Maat from the Search & Discovery app, in the order set in the app. In the webshop its values include one group with the label `hidden` (the value is a `gid://shopify/FilterSettingGroup/...` id). If the portal receives that group, it skips it.
+- **Done when:** No button `hidden` is shown at any width. A size that Robey moves into that group disappears from the filter without a change in the code. `XS`, `5XL`, `Junior` and `Senior` are there when articles with those sizes are in the list.
 
 ### Product page (prototype screens: `pdp`, `pdpsok`, `pdpcm`, `pdpcmprod`, `pdpuit`)
 
@@ -1743,7 +1771,7 @@ specification.
 - **Account lists.** Search and the filters hide and show the example rows in the page; the period limits are fixed dates. Real: they query all rows of the customer.
 - **Mijn klanten.** Search only looks through the 35 example rows. Real: through all customers of the sales agent.
 - **Paging.** The account lists page through rows that are all in the page; catalogue paging does nothing. Real: the server loads a page, and search and filters run over all rows, not only those on screen.
-- **Catalogue filters.** Only the colour filter filters, and it drops every tile that has no photo in that colour; the other groups only add a chip, and `Sorteren` does nothing. Real: every filter and the sort order work on the whole catalogue.
+- **Catalogue filters.** The dots under `Kleur` are separate colour names; the list of CAT-1 applies. The twelve sizes under `Maat` are fixed text; the list of CAT-2 applies. Only the colour filter filters, and it drops every tile that has no photo in that colour; the other groups only add a chip, and `Sorteren` does nothing. Real: every filter and the sort order work on the whole catalogue.
 - **Header search.** Suggestions come from a fixed list of about forty articles and nine collections hidden in the page; the results page filters fixed tiles and starts with the term "crossbar". Real: the search service.
 - **Downloads search.** Filters fixed rows. Real: searches the files.
 
@@ -1776,6 +1804,8 @@ The agency checks these points in Shopify and tells Robey when something is not 
 - **Number of a waiting club order.** Whether an order that waits for approval (a draft order in Shopify) already has its final number, and keeps it after approval (ORD-1, CLUB-12).
 - **Two prefixes in one shop.** Whether order numbers can start with `B2B` and with `VO` in the same shop, depending on the order type (ORD-1).
 - **Addresses.** The two points under Data in MG-4.
+- **Filter colours.** How the values of the option Kleur are grouped for the filter: in the Search & Discovery app, or with a filter colour per colour in the data. And whether one option value can be in two groups, for two-colour articles (CAT-1).
+- **Filter settings.** Whether the B2B portal gets the filter settings of the webshop or has its own, for colour and for size (CAT-1, CAT-2). And whether the Storefront API returns the group `hidden` as a value (CAT-2).
 
 ## Not designed
 

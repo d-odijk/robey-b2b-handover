@@ -290,10 +290,10 @@ Everything else as in the B2B: the greeting, the links `Orders` and `Conceptorde
 #### C-CAT-2 Clubcollectie page
 - **Kind:** Different from B2B
 - **B2B:** `Custom Made` lists the club articles of the dealer's clubs, with a filter group `Clubs`, a preset chip for the chosen club and the link `Alle N clubs`.
-- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page shows this club's list in the order of that list (C-GEN-6). Robey keeps the order: the club's own club articles, then the selected catalogue articles with the colours of one article next to each other, then accessories. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page. `N`, the counts in the filters and the number under `Toon meer` count tiles, so an article in two colours counts twice. The filter `Kleur` offers only colours that occur in the collection and shows the tiles of that colour; a club article with two colours shows under both.
+- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page shows this club's list in the order of that list (C-GEN-6). Robey keeps the order: the club's own club articles, then the selected catalogue articles with the colours of one article next to each other, then accessories. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page. `N`, the counts in the filters and the number under `Toon meer` count tiles, so an article in two colours counts twice. The filter `Kleur` has the filter colours of CAT-1 in `HANDOVER-B2B`, only those that occur in the collection, and shows the tiles of that filter colour; a club article with two colours shows under both.
 - **Copy:** `Clubcollectie`, sample `Clubcollectie (22)`
 - **Data:** The club's Clubcollectie list (C-GEN-6).
-- **Done when:** The page shows only tiles from the club's list, and `N` equals the number of entries in that list that the club may order. The filter column starts with `Categorie`. With `Green` chosen, only green tiles remain and the title counts them.
+- **Done when:** The page shows only tiles from the club's list, and `N` equals the number of entries in that list that the club may order. The filter column starts with `Categorie`. With the filter colour `Groen` chosen, only green tiles remain, whatever the exact green, and the title counts them.
 
 #### C-CAT-3 Clubcollectie: one tile per colour, without swatches
 - **Kind:** Club only
