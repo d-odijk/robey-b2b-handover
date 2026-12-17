@@ -90,9 +90,13 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 - **Kind:** Club only
 - **B2B:** Does not exist.
 - **Club:** A club sees three catalogues. `Clubcollectie` holds the club's own club articles (article codes starting with CM) plus a small selection of catalogue articles, each in a chosen colour, that the club uses or reorders often. `Catalogus` and `Outlet` show the full range in all colours, as in the B2B. A club never sees the club articles of another club: not in Clubcollectie, not in search, not in "Meest besteld", not by URL. Club articles carry the club's design in their own product photos; no club logo is laid over photos of catalogue articles anywhere before the cart.
+  - How the portal knows which articles to show: the person who logs in belongs to a club, and in Shopify that club is a company. The company has a field with the list of its Clubcollectie. The page reads the list of the logged-in club and makes one tile of every entry, in the order of the list. It is one page for all clubs; only the list differs.
+  - An entry is a club article (`CM78500`) or a catalogue article with a colour (`RS1016-502`). Photo, name, colour name, stock and price are not in the list; they come from the product. Example for BSC 68: `CM78500` becomes the tile BSC 68 Home LS, `RS1016-502` the Crossbar Shirt in green, `RS1016-100` the same shirt in white.
+  - The list decides what stands on the Clubcollectie page. What the club may see, open and order, and at which price, is decided by the B2B catalogue of that club in Shopify. A new club article has to be in both. An entry that the club may not order shows no tile.
+  - Robey fills the list by hand in the Shopify admin. The field is set up so that it can later be filled automatically, from Salesforce or from a file with article codes.
 - **Copy:** None.
-- **Data:** Per club: the list that forms its Clubcollectie. An entry is a club article, or a catalogue article with one colour code. Robey fills and changes the list per club in Shopify.
-- **Done when:** Searching the article code of another club's article gives no result. Opening that article's URL as this club gives no product page.
+- **Data:** Per club: the list that forms its Clubcollectie, as a field on the company in Shopify (a metafield). A Shopify collection is not enough, because it holds whole products and not one colour. Robey fills and changes the list.
+- **Done when:** Two clubs open the same page and each sees its own list. Adding `RS1016-100` to the list of one club adds one tile for that club and nothing for the other; removing it takes the tile away. Searching the article code of another club's article gives no result. Opening that article's URL as this club gives no product page.
 
 #### C-GEN-7 The linked dealer is named in five fixed places
 - **Kind:** Club only
@@ -286,10 +290,10 @@ Everything else as in the B2B: the greeting, the links `Orders` and `Conceptorde
 #### C-CAT-2 Clubcollectie page
 - **Kind:** Different from B2B
 - **B2B:** `Custom Made` lists the club articles of the dealer's clubs, with a filter group `Clubs`, a preset chip for the chosen club and the link `Alle N clubs`.
-- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page lists this club's collection in this order: the club's own club articles, then the selected catalogue articles, then accessories. The colours of one article stand next to each other. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page. `N`, the counts in the filters and the number under `Toon meer` count tiles, so an article in two colours counts twice. The filter `Kleur` offers only colours that occur in the collection and shows the tiles of that colour; a club article with two colours shows under both.
+- **Club:** Breadcrumb `Home / Clubcollectie`, title `Clubcollectie (N)`. The page shows this club's list in the order of that list (C-GEN-6). Robey keeps the order: the club's own club articles, then the selected catalogue articles with the colours of one article next to each other, then accessories. No filter group `Clubs`, no preset filter chips, no link to other clubs. The other filter groups, sorting and the grid as on the Catalogus page. `N`, the counts in the filters and the number under `Toon meer` count tiles, so an article in two colours counts twice. The filter `Kleur` offers only colours that occur in the collection and shows the tiles of that colour; a club article with two colours shows under both.
 - **Copy:** `Clubcollectie`, sample `Clubcollectie (22)`
 - **Data:** The club's Clubcollectie list (C-GEN-6).
-- **Done when:** The page shows only tiles from the club's list, and `N` equals the number of entries in that list. The filter column starts with `Categorie`. With `Green` chosen, only green tiles remain and the title counts them.
+- **Done when:** The page shows only tiles from the club's list, and `N` equals the number of entries in that list that the club may order. The filter column starts with `Categorie`. With `Green` chosen, only green tiles remain and the title counts them.
 
 #### C-CAT-3 Clubcollectie: one tile per colour, without swatches
 - **Kind:** Club only
@@ -1178,7 +1182,8 @@ To verify on the platform, by the agency:
 - Holding stock until a moment (`reserveInventoryUntil`) ; whether cancelling without deleting the draft order releases the held stock at once.
 - That store credit cannot be used on a draft order, and what that means for the saldo.
 - Club discount as a price list with a percentage decrease: one list per percentage or one per club, with the retail price as compare-at price and with outlet articles left out of the percentage.
-- The Clubcollectie as a list of article plus colour per club: an article is one product with the options colour and size, so a tile per colour needs its own list, and the counts and filters of C-CAT-2 count tiles, not products. Where the list is kept and how many entries it can hold.
+- The Clubcollectie as a field on the company with a list of articles per colour (C-GEN-6). An article is one product with the options colour and size, so an entry has to point to one colour, for example through one variant of that colour; a deleted variant must not silently remove the tile. How many entries the field can hold. The counts and filters of C-CAT-2 count tiles, not products, so the page does that itself.
+- Adding a new club article to the list and to the B2B catalogue of the club in one step.
 - The order number of a waiting order: a draft order has a number of its own, and the number the club sees when sending has to stay the same after approval.
 - Print prices as an object per dealer and per club that only the backend can read and write.
 - Print per colour on the order against one order line per size.
