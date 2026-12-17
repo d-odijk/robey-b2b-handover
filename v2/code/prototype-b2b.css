@@ -1436,6 +1436,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-opnieuwmelding--ok .rb-opnieuwmelding__dicht { margin-top:-6px; margin-bottom:-6px; }
 .rb-wagen .rb-opnieuwmelding { margin:12px 0 8px; }
 #rb-conceptorders .rb-opnieuwmelding { margin-top:4px; }
+@media (max-width:1339px) { #rb-cluborder .rb-opnieuwmelding { margin-top:22px; } }
 .rb-cleeg { margin:8px 0 0; font-size:var(--robey-text-14); line-height:1.6; color:var(--robey-color-gray-6); }
 .rb-order__knoppen .rb-tb--hoofd { background:var(--robey-color-black); border-color:var(--robey-color-black); color:var(--robey-color-white); font-weight:600; }
 .rb-order__knoppen .rb-tb--hoofd:hover { background:#33373A; border-color:#33373A; }
@@ -1478,6 +1479,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-ostrip__kies:focus-visible { outline:2px solid var(--robey-color-black); outline-offset:2px; }
 .rb-order__herkomst { margin-left:7px; }
 [data-orderstaat][hidden] { display:none !important; }
+.rb-opnieuwmelding + .rb-omelding[data-orderstaat="goed"] { display:none; }
 .rb-omelding b { display:block; font-weight:600; }
 .rb-omelding:not(.rb-omelding--info) { margin-bottom:16px; }
 .rb-order__beslis { display:contents; }
@@ -1593,8 +1595,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 }
 .rb-cmail .rb-legen__kop { padding-right:36px; }
 .rb-cmail .rb-legen__tekst { margin-bottom:14px; }
-.rb-goedkeur .rb-legen__tekst { margin-bottom:12px; }
-.rb-goedkeur__vw { margin:0 0 20px; font-size:var(--robey-text-12); color:var(--robey-color-gray-6); line-height:1.5; }
+.rb-goedkeur__vw { margin:16px 0 0; text-align:center; text-wrap:balance; font-size:var(--robey-text-12); color:var(--robey-color-gray-6); line-height:1.5; }
 .rb-cmail .rb-bewaar__veld + .rb-bewaar__veld { margin-top:14px; }
 .rb-cmail .rb-legen__knoppen { margin-top:20px; }
 textarea.rb-bewaar__naam { height:auto; min-height:88px; padding:10px 12px; line-height:1.5; resize:vertical; display:block; }

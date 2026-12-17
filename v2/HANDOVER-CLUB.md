@@ -175,7 +175,7 @@ Everything else as in the B2B: tokens, order-type labels, status labels, hover r
 - **Copy:** `Mijn account`, `Klantenservice`, `Retourneren`, `via <retailer>`, sample `Saldo € 2.744,00`
 - **Done when:** The mobile menu has six rows and the gray block; tapping the saldo opens Clubgegevens.
 
-Everything else as in the B2B: the logo, the search field and its panel (SEARCH-1 to SEARCH-4), the cart button with its badge (K19), the way panels open and close.
+Everything else as in the B2B: the logo, the search field and its panel (SEARCH-1 to SEARCH-4 and SEARCH-6), the cart button with its badge (K19), the way panels open and close.
 
 ### Footer (prototype screen: all)
 
@@ -312,9 +312,9 @@ Everything else as in the B2B: the greeting, the links `Orders` and `Conceptorde
 #### C-CAT-4 Search finds only this club's club articles
 - **Kind:** Different from B2B
 - **B2B:** Search covers the catalogue, the outlet and the Custom Made articles the dealer may order.
-- **Club:** The search panel and the search results page cover the catalogue, the outlet, accessories and this club's own club articles. Club articles of other clubs never match, by name or by article code. Matching rules, order, limits and the empty text as in the B2B (SEARCH-1 to SEARCH-4). Prices as C-GEN-2 and C-GEN-3.
+- **Club:** The search panel and the search results page cover the catalogue, the outlet, accessories and this club's own club articles. Club articles of other clubs never match, by name or by article code. Matching rules, order, limits and the empty text as in the B2B (SEARCH-1 to SEARCH-4); an article number with a colour code finds the article in that colour (SEARCH-6), also for a club article. Prices as C-GEN-2 and C-GEN-3.
 - **Copy:** None new.
-- **Done when:** A search on the shared first letters of club article codes returns only this club's articles.
+- **Done when:** A search on the shared first letters of club article codes returns only this club's articles. `RS1016-502` returns Crossbar Shirt in green and a click opens it with that colour selected.
 
 Everything else as in the B2B: Catalogus and Outlet pages, filters, sorting, labels, the search results page.
 
@@ -722,8 +722,8 @@ Everything else as in the B2B.
 #### C-MINI-1 Amounts at club prices, own subtitle
 - **Kind:** Different from B2B
 - **B2B:** One row per cart with its piece count and the subtotal at the dealer's list prices; subtitle "Voorraad- en productieorders reken je apart af" (K11).
-- **Club:** The same card and rows. The amount per cart is its Subtotaal at club prices, incl. btw (without print and service costs): Voorraad 120 pieces "€ 2.841,90", Productie 30 pieces "€ 765,60". The subtitle, shown only when both carts hold pieces, reads "Voorraad- en productieorders rond je apart af". A row opens that cart, at the step that cart was in. An empty cart next to a filled one is not shown; with both empty both rows stand there with "Nog leeg" and cannot be opened, as in the B2B.
-- **Copy:** `Mijn winkelwagens`, `Voorraad- en productieorders rond je apart af`, `Voorraad`, `Productie`, `Nog leeg`
+- **Club:** The same card and rows. The amount per cart is its Subtotaal at club prices, incl. btw (without print and service costs): Voorraad 120 pieces "€ 2.841,90", Productie 30 pieces "€ 765,60". The subtitle, shown only when both carts hold pieces, reads "Voorraad- en productieorders rond je apart af". The heading follows K11: `Mijn winkelwagen` when one cart is filled, `Mijn winkelwagens` when both are filled or both are empty. A row opens that cart in step 1 (C-CART-4). An empty cart next to a filled one is not shown; with both empty both rows stand there with "Nog leeg" and cannot be opened, as in the B2B.
+- **Copy:** `Mijn winkelwagen`, `Mijn winkelwagens`, `Voorraad- en productieorders rond je apart af`, `Voorraad`, `Productie`, `Nog leeg`
 - **Done when:** With both carts filled the minicart shows two rows whose amounts equal the Subtotaal of each cart, and the subtitle with "rond je apart af".
 
 Everything else as in the B2B.
@@ -1150,6 +1150,7 @@ The chapter with this name in `HANDOVER-B2B` applies to the club prototype where
 - **Annuleren.** Switches elements on the open page and the label of the Orders row; nothing is sent to the dealer, no stock is released, and after a reload the order waits again. Real: C-OD-11.
 - **Delen.** Is shown by a width rule (below 768 px) instead of a check for a share sheet, so it never shows in the row menu of Conceptorders, and it shares only the page title. Real: C-ACC-4.
 - **Download pdf, Download csv.** Do nothing. Real: they deliver the file.
+- **Club article with a colour code.** `CM78508-900` finds nothing, because the tile of a club article has no colour code in the file. Real: it is found (C-CAT-4).
 - **Search, Status, Periode, pager.** Work on the 38 example rows in the page. Real: they query all orders of the club.
 
 ## Data the Clublogin portal needs

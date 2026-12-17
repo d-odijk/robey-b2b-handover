@@ -171,7 +171,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Group:** Launch
 - **Was:** A gold button with the cart icon, the number of pieces in brackets and an arrow.
 - **Becomes:** An icon button 44 px wide (height unchanged: 40 px, 48 px from 900) with a transparent background and no border; the cart icon is black. Hover and while the minicart is open: background gray-1. No brackets, no arrow. The total number of pieces of both carts sits in a badge: positioned 3 px from the top and starting 6 px right of the button's centre, height 18 px, min-width 18 px, padding 0 5 px, radius 6 px, black background, white text 11 px weight 700 with tabular figures, and a 2 px ring in the colour behind it (white, gray-1 on hover or open). Up to 899 px the button has 14 px margin on the right. Gold is not used in the header. The button's accessible name includes the count.
-- **Copy:** `Winkelwagens, 45 stuks` (aria-label; `1 stuk` for one)
+- **Copy:** `Winkelwagens, 45 stuks` (aria-label; `1 stuk` for one; `Winkelwagen` when one cart is filled, as the heading in K11)
 - **Done when:** No gold is left in the header. The badge shows the total pieces and updates on every change. Between 768 and 899 px the badge does not overlap the menu icon.
 
 #### HDR-2 A click on the cart button does not close a minicart that hover opened
@@ -247,7 +247,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A match was any substring of name plus article number, so "o" matched "Socks".
-- **Becomes:** Name and query are lower-cased and every character that is not a letter or digit counts as a space (so "Half-Zip" and "2.0" are separate words). An article matches when every word of the query is the beginning of a word in its name ("cross sh" finds Crossbar Shirt and Crossbar Short; "o" does not find Socks), or when its article number starts with the query, or, if the query contains a digit, when the query occurs anywhere in the article number ("1016" finds RS1016). Order of the suggestions: first articles whose name starts with the first query word or whose article number starts with the query, then other word-start matches, then digit matches inside the article number. Collections match on their name by the same word-start rule. The search results page uses the same rule, so its count equals the count in the panel. Other fields the September prototype searched on are unchanged.
+- **Becomes:** Name and query are lower-cased and every character that is not a letter or digit counts as a space (so "Half-Zip" and "2.0" are separate words). An article matches when every word of the query is the beginning of a word in its name ("cross sh" finds Crossbar Shirt and Crossbar Short; "o" does not find Socks), or when its article number starts with the query, or, if the query contains a digit, when the query occurs anywhere in the article number ("1016" finds RS1016). An article number with a colour code matches too (SEARCH-6). Order of the suggestions: first articles whose name starts with the first query word, whose article number starts with the query or whose article number with colour code matches, then other word-start matches, then digit matches inside the article number. Collections match on their name by the same word-start rule. The search results page uses the same rule, so its count equals the count in the panel. Other fields the September prototype searched on are unchanged.
 - **Done when:** "cross sh" returns both Crossbar articles. "o" returns no socks. "1016" returns RS1016. The count in the panel equals the count on the results page for the same query.
 
 #### SEARCH-5 An article number finds the article
@@ -256,6 +256,19 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Was:** On the dev site "crossbar" returns five articles, but "RS1016" and "1016" return "Geen artikelen gevonden voor RS1016. Probeer een artikelnummer.", in the panel and on the results page.
 - **Becomes:** The article number is searched as SEARCH-2 describes, in the panel and on the results page.
 - **Done when:** "RS1016" and "1016" both return Crossbar Shirt.
+
+#### SEARCH-6 An article number with a colour code finds the article in that colour
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** "RS1030-900" gave no result; only the article number without a colour code was searched.
+- **Becomes:** An article matches when the query is its article number followed by a colour code it has, such as `RS1030-900`. This holds in the panel and on the results page.
+  - The letters may be left out and a space may stand in place of the hyphen: `1030-900`, `rs1030 900`.
+  - While typing, a part of the colour code is enough: `RS1030-` and `RS1030-9` keep the article in the panel.
+  - As soon as one colour is left, the suggestion shows the photo of that colour and the article number with the colour code, and opens the product page with that colour selected. On the results page the tile shows that colour with its swatch marked and opens the product page in it; the number on the tile stays without the code.
+  - A colour code the article does not have gives no result. A colour code on its own (`900`) finds nothing.
+- **Copy:** `RS1030-900` (under the article name), `1 artikel` (count on the results page, plural `artikelen`)
+- **Data:** The colour codes of each article in the search index, with the photo per colour.
+- **Done when:** "RS1030-900" returns Performance 2.0 Shirt with the black photo, and a click opens it with `900 Black` selected. "RS1030-302" returns nothing. After a new search for "RS1030" the tile is back in its first colour.
 
 #### SEARCH-3 At most four articles and two collections
 - **Kind:** Change
@@ -637,9 +650,9 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** A search field in the toolbar ("Zoek") without behaviour.
-- **Becomes:** A real `input type="search"` with placeholder and `aria-label` "Zoek in winkelwagen". Filters the article cards of the cart in view while typing, case-insensitive substring match on article name, article number, colour name and colour code. A card with a match stays complete, with all its colours; cards without a match are hidden. Quantities, title count and cost summary do not change. No match: the line "Geen artikelen gevonden voor “<zoekterm>”." (14 px, `#5C5C5C`, margin 18 px 0) in place of the cards. Emptying the field shows everything again. Focus: outline 2 px `#121212`, offset 2 px, on the field container. Emptying the cart clears the field.
+- **Becomes:** A real `input type="search"` with placeholder and `aria-label` "Zoek in winkelwagen". Filters the article cards of the cart in view while typing, case-insensitive substring match on article name, article number, colour name and colour code. An article number with a colour code (`RS1016-900`) matches as in SEARCH-6, on the colours in the card. A card with a match stays complete, with all its colours; cards without a match are hidden. Quantities, title count and cost summary do not change. No match: the line "Geen artikelen gevonden voor “<zoekterm>”." (14 px, `#5C5C5C`, margin 18 px 0) in place of the cards. Emptying the field shows everything again. Focus: outline 2 px `#121212`, offset 2 px, on the field container. Emptying the cart clears the field.
 - **Copy:** `Zoek in winkelwagen`, `Geen artikelen gevonden voor “<zoekterm>”.`
-- **Done when:** "navy" leaves only the cards that have a Navy colour. The totals in the cost summary stay the same while searching.
+- **Done when:** "navy" leaves only the cards that have a Navy colour. "RS1016-300" leaves only Crossbar Shirt. The totals in the cost summary stay the same while searching.
 
 #### CART-5 Weergave shows which options are on
 - **Kind:** Fix
@@ -828,14 +841,14 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Per cart a card with "Winkelwagen", a gray line with pieces and amount separated by a middle dot, and the order-type label on the right; subtitle "Twee winkelwagens, elk apart af te rekenen"; both cards always shown.
-- **Becomes:** Panel 360 px wide (max. the viewport) below 900 px, 380 px from 900 px. Heading "Mijn winkelwagens" 16 px / 700, at every state.
+- **Becomes:** Panel 360 px wide (max. the viewport) below 900 px, 380 px from 900 px. Heading 16 px / 700: "Mijn winkelwagen" when one cart is filled, "Mijn winkelwagens" when two rows are shown (both filled or both empty).
   - Subtitle "Voorraad- en productieorders reken je apart af", 13 px `#5C5C5C`, 6 px under the heading, only when both carts are filled. Otherwise no subtitle.
   - One row per filled cart (white, border 1 px `#E4E4E4`, radius 5 px, padding 12 px 14 px, min-height 56 px, hover `#FAFAFA` with border `#C4C4C4`): the name of the order type ("Voorraad" or "Productie") 14 px / 700 on the left, no label; then the number of pieces as a badge (background `#33373A`, white, 11 px / 700, padding 4 px 7 px, radius 6 px, tabular figures; the word "stuks" for screen readers only); then the subtotal of that cart at list prices, 14 px / 700, right-aligned (min-width 5.5em); then a chevron. The row opens the cart page on that cart.
   - An empty cart is not shown next to a filled one.
   - Both carts empty: both rows are shown with "Nog leeg" (14 px `#5C5C5C`) in place of badge and amount, no chevron, no hover, not clickable (`aria-disabled="true"`, out of the tab order).
   - No checkout button and no separate one-cart layout.
-- **Copy:** `Mijn winkelwagens`, `Voorraad- en productieorders reken je apart af`, `Voorraad`, `Productie`, `Nog leeg`, screen-reader only: `stuks`
-- **Done when:** With only Voorraad filled the panel shows one row "Voorraad", badge 28, € 199,30 and no subtitle. With both empty neither row can be clicked.
+- **Copy:** `Mijn winkelwagen`, `Mijn winkelwagens`, `Voorraad- en productieorders reken je apart af`, `Voorraad`, `Productie`, `Nog leeg`, screen-reader only: `stuks`
+- **Done when:** With only Voorraad filled the panel has the heading "Mijn winkelwagen" and shows one row "Voorraad", badge 28, € 199,30 and no subtitle. When one of two filled carts is emptied, the heading changes at once. With both empty neither row can be clicked.
 
 #### K15-MINI Panel closes when the mouse leaves the card
 - **Kind:** Fix
@@ -1586,7 +1599,7 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** No such line.
-- **Becomes:** One line directly under the header, above the gray block: an info icon (16 px) and text, 14 px `#5C5C5C`, no background, `role="status"`. While waiting it names the club and the deadline (day, month, time); a sales agent, who does not decide, sees a text of his own. After approval it is replaced by the approval line, which stays as long as the order is `In behandeling` or `In productie`. After a rejection the block with the reason takes its place (CLUB-11). An expired order says so, with the number of hours of the setting (CLUB-6). An order that the club cancelled while it waited says that the club did it. With the status `Deels verzonden` or `Verzonden`, and on an order that was cancelled after approval, there is no message line.
+- **Becomes:** One line directly under the header, above the gray block: an info icon (16 px) and text, 14 px `#5C5C5C`, no background, `role="status"`. While waiting it names the club and the deadline (day, month, time); a sales agent, who does not decide, sees a text of his own. After approval it is replaced by the approval line (right after approving first by a green message, CLUB-11), which stays as long as the order is `In behandeling` or `In productie`. After a rejection the block with the reason takes its place (CLUB-11). An expired order says so, with the number of hours of the setting (CLUB-6). An order that the club cancelled while it waited says that the club did it. With the status `Deels verzonden` or `Verzonden`, and on an order that was cancelled after approval, there is no message line.
 - **Copy:** `BSC 68 wacht op je beslissing. Beslis vóór 14 sep, 15:00.`, for a sales agent `BSC 68 wacht op goedkeuring. De order vervalt op 14 sep, 15:00.`, `Goedgekeurd. BSC 68 heeft bericht gekregen.`, `Verlopen. Je hebt niet binnen 72 uur beslist.`, `BSC 68 heeft deze bestelling geannuleerd.`
 - **Done when:** A waiting order shows the first line with the same date and time as `Vervalt op`. An approved order in behandeling shows the second line, an expired order the third, an order cancelled by the club the fourth. A shipped order, and one cancelled after approval, shows no line.
 
@@ -1638,9 +1651,9 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** Not present.
-- **Becomes:** `Goedkeuren` opens a dialog (`<dialog>`, focus trapped, Esc and a click next to the card close it; backdrop `rgba(18,18,18,.45)`; white card 420 px wide, at most the viewport minus 32 px, radius 10 px). Heading 18 px 800 with the order number; text 14 px `#5C5C5C` in two paragraphs with 12 px between them: the purchase amount (`Jouw inkoop excl. btw` from CLUB-8) in bold, and what the club is told; under them, 12 px `#5C5C5C`, one line with a link to the terms and conditions of Robey, which opens in a new tab so the dialog stays; no checkbox; two equal-width buttons: `Terug` (outline, has focus on opening) and `Ja, goedkeuren` (black). Confirming approves the whole order: it becomes a purchase order with Robey and the club is notified. Only a user of the dealer can approve. A sales agent sees the club order but has no buttons, and the server refuses his approval. There is no partial approval, no editing and no message field. The dialog closes and the page shows the approved state (CLUB-11).
-- **Copy:** `Order B2B98912 goedkeuren?`, `Je bestelt hiermee voor € 760,31 excl. btw bij Robey.`, `BSC 68 krijgt bericht dat de bestelling is goedgekeurd.`, `Voor deze order gelden de algemene voorwaarden van Robey.`, `Terug`, `Ja, goedkeuren`
-- **Done when:** The dialog shows the same amount as under the title. The link opens the terms and the dialog is still open. `Terug` and Esc change nothing. `Ja, goedkeuren` sets the status to `In behandeling` and the club receives a notification. A sales agent who opens the same waiting order sees no `Goedkeuren`.
+- **Becomes:** `Goedkeuren` opens a dialog (`<dialog>`, focus trapped, Esc and a click next to the card close it; backdrop `rgba(18,18,18,.45)`; white card 420 px wide, at most the viewport minus 32 px, radius 10 px). Heading 18 px 800 with the order number; one sentence in 14 px `#5C5C5C` with the purchase amount (`Jouw inkoop excl. btw` from CLUB-8) in bold. Two equal-width buttons: `Terug` (outline, has focus on opening) and `Goedkeuren` (black). 16 px under the buttons, centred, 12 px `#5C5C5C`: a line with a link to the terms and conditions of Robey, which opens in a new tab so the dialog stays; no checkbox. A screen reader reads that line with the button `Goedkeuren` (`aria-describedby`). Confirming approves the whole order: it becomes a purchase order with Robey and the club is notified. Only a user of the dealer can approve. A sales agent sees the club order but has no buttons, and the server refuses his approval. There is no partial approval, no editing and no message field. The dialog closes and the page shows the approved state (CLUB-11).
+- **Copy:** `Order B2B98912 goedkeuren?`, `Je bestelt hiermee voor € 760,31 excl. btw bij Robey.`, `Terug`, `Goedkeuren`, `Voor deze order gelden de algemene voorwaarden van Robey.`
+- **Done when:** The dialog shows the same amount as under the title. The link opens the terms and the dialog is still open. `Terug` and Esc change nothing. `Goedkeuren` in the dialog sets the status to `In behandeling` and the club receives a notification. A sales agent who opens the same waiting order sees no `Goedkeuren`.
 
 #### CLUB-10 Afwijzen with a required reason
 - **Kind:** Change
@@ -1656,13 +1669,13 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Group:** With clublogin
 - **Was:** Not present.
 - **Becomes:** The same page shows the result at once, without leaving it.
-  Approved: the status label becomes `In behandeling` (purple: background `#E7E0F4`, text `#3A2768`); the buttons `Afwijzen` and `Goedkeuren` disappear and `Acties` stays; the message line becomes the approval line; in `Ordergegevens` the row `Vervalt op` is replaced by `Goedgekeurd` with the date.
+  Approved: the status label becomes `In behandeling` (purple: background `#E7E0F4`, text `#3A2768`); the buttons `Afwijzen` and `Goedkeuren` disappear and `Acties` stays; in place of the message line the green message of CONCEPT-2 appears, at the same spot (22 px above it below 1340 px, 20 px below it), with its close button. When it is closed, or when the page is opened again later, the approval line of CLUB-5 stands there. In `Ordergegevens` the row `Vervalt op` is replaced by `Goedgekeurd` with the date.
   Rejected: the status label becomes `Afgekeurd` (red: background `#FBE1E1`, text `#8A0B0B`); the buttons disappear; the message line is replaced by a gray block (background `#F3F3F3`, radius 3 px, padding `14px 16px`, 14 px, 16 px below it) with a heading in 600 naming the club and under it the reason between curly quotes; in `Ordergegevens` the row `Vervalt op` is replaced by `Afgekeurd` with the date.
   Expired: when the moment of `Vervalt op` passes without a decision, the status becomes `Verlopen` (gray: background `#DCDCDC`, text `#333333`); the buttons `Afwijzen` and `Goedkeuren` are gone and `Acties` stays; the message line is the one for expired (CLUB-5); the row `Vervalt op` becomes `Verlopen` with the same date and time; no blocks Zendingen and Facturen; the line in the size cells is gray `#C4C4C4`. The dealer can no longer approve it; the club can order again.
   Cancelled by the club while it waited: the same, with the status `Geannuleerd` (same gray), the message line for cancelled and the row `Geannuleerd` with the date. An order that expires or is cancelled while the dealer has the page open cannot be approved or rejected any more: the server refuses and the page shows the new state.
   A decision cannot be undone from this page. The Orders list and the count in the line above it reflect the decision.
-- **Copy:** `In behandeling`, `Goedgekeurd. BSC 68 heeft bericht gekregen.`, `Goedgekeurd`, `12 sep 2026`, `Afgekeurd`, `Jouw reden voor BSC 68`, `“De maten 140 zijn niet meer leverbaar.”` (pattern: the reason between `“` and `”`)
-- **Done when:** After approval the page shows `In behandeling`, no decision buttons and the row `Goedgekeurd`. After rejection it shows `Afgekeurd`, the reason block and the row `Afgekeurd`. An expired order shows `Verlopen` and one cancelled by the club `Geannuleerd`, both without decision buttons and with gray size lines. In every case the row in Orders has the new status.
+- **Copy:** `In behandeling`, `Goedgekeurd. Robey neemt de order in behandeling.` (green message), `Goedgekeurd. BSC 68 heeft bericht gekregen.` (approval line), `Melding sluiten`, `Goedgekeurd`, `12 sep 2026`, `Afgekeurd`, `Jouw reden voor BSC 68`, `“De maten 140 zijn niet meer leverbaar.”` (pattern: the reason between `“` and `”`)
+- **Done when:** After approval the page shows `In behandeling`, the green message, no decision buttons and the row `Goedgekeurd`. After closing the message, or after leaving the page and coming back, the approval line is there instead; the two are never shown together. After rejection it shows `Afgekeurd`, the reason block and the row `Afgekeurd`. An expired order shows `Verlopen` and one cancelled by the club `Geannuleerd`, both without decision buttons and with gray size lines. In every case the row in Orders has the new status.
 
 #### CLUB-12 An approved club order continues as a normal order
 - **Kind:** Change
