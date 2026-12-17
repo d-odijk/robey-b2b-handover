@@ -1627,7 +1627,7 @@ textarea.rb-bewaar__naam { height:auto; min-height:88px; padding:10px 12px; line
 .rb-account .rb-otab__rij.is-afweg, .rb-account .rb-okaart.is-afweg, .rb-account .rb-otab__rij.is-anderepagina, .rb-account .rb-okaart.is-later { display:none; }
 .rb-apager .rb-tb { font-family:inherit; cursor:pointer; }
 .rb-apager .rb-tb--uit { cursor:default; }
-body:not(.is-sales) [data-sales], body.is-zonderclub [data-clubdeel] { display:none !important; }
+body:not(.is-sales) [data-sales], body.is-zonderclub [data-clubdeel], body:not(.is-zonderclub) [data-zonderclub] { display:none !important; }
 .rb-pbalk { position:fixed; left:12px; right:12px; bottom:12px; z-index:99; display:flex; flex-direction:column; align-items:flex-start; gap:6px; pointer-events:none; }
 .rb-pbalk > * { pointer-events:auto; }
 .rb-pbalk .rb-proto { position:static; transform:none; max-width:100%; }
