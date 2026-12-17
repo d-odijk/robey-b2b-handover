@@ -51,7 +51,7 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 #### C-GEN-1 The user is a club with one linked dealer
 - **Kind:** Different from B2B
 - **B2B:** The user is a dealer (company with `Klantnr.`, HDR-1, PANEL-1); a sales agent can switch between customers (PANEL-3).
-- **Club:** The logged-in company is a club. A club is linked to exactly one dealer, who delivers and approves its orders. There is no switching between companies and no customer number on screen. The club's name is shown in the account panel, the mobile menu and the home banner; the first name of the logged-in person only in the home greeting.
+- **Club:** The logged-in customer is a club. In Shopify an amateur club is a location under the company of its dealer. A club is linked to exactly one dealer, who delivers and approves its orders. A person of the club has access to the location of that club only, not to the dealer or to another club. There is no switching between companies or locations and no customer number on screen. The club's name is shown in the account panel, the mobile menu and the home banner; the first name of the logged-in person only in the home greeting.
 - **Copy:** `Welkom terug,` followed by `<first name>`
 - **Data:** The first name of the logged-in person (C-DATA-6). Per club: name and the linked dealer (name, address, phone, e-mail).
 - **Done when:** A club login shows the club's name in the account panel and never a `Klantnr.`. No control anywhere switches to another company.
@@ -90,12 +90,12 @@ Placeholders in Copy lines: `<club>` is the club's name, `<retailer>` the name o
 - **Kind:** Club only
 - **B2B:** Does not exist.
 - **Club:** A club sees three catalogues. `Clubcollectie` holds the club's own club articles (article codes starting with CM) plus a small selection of catalogue articles, each in a chosen colour, that the club uses or reorders often. `Catalogus` and `Outlet` show the full range in all colours, as in the B2B. A club never sees the club articles of another club: not in Clubcollectie, not in search, not in "Meest besteld", not by URL. Club articles carry the club's design in their own product photos; no club logo is laid over photos of catalogue articles anywhere before the cart.
-  - How the portal knows which articles to show: the person who logs in belongs to a club, and in Shopify that club is a company. The company has a field with the list of its Clubcollectie. The page reads the list of the logged-in club and makes one tile of every entry, in the order of the list. It is one page for all clubs; only the list differs.
+  - How the portal knows which articles to show: the person who logs in is linked in Shopify to the location of the club. That location has a field with the list of its Clubcollectie. The page reads the list of the logged-in club and makes one tile of every entry, in the order of the list. It is one page for all clubs; only the list differs.
   - An entry is a club article (`CM78500`) or a catalogue article with a colour (`RS1016-502`). Photo, name, colour name, stock and price are not in the list; they come from the product. Example for BSC 68: `CM78500` becomes the tile BSC 68 Home LS, `RS1016-502` the Crossbar Shirt in green, `RS1016-100` the same shirt in white.
-  - The list decides what stands on the Clubcollectie page. What the club may see, open and order, and at which price, is decided by the B2B catalogue of that club in Shopify. A new club article has to be in both. An entry that the club may not order shows no tile.
+  - The list decides what stands on the Clubcollectie page. What the club may see, open and order, and at which price, is decided by the B2B catalogue that is assigned to the location of that club in Shopify. A new club article has to be in both. An entry that the club may not order shows no tile.
   - Robey fills the list by hand in the Shopify admin. The field is set up so that it can later be filled automatically, from Salesforce or from a file with article codes.
 - **Copy:** None.
-- **Data:** Per club: the list that forms its Clubcollectie, as a field on the company in Shopify (a metafield). A Shopify collection is not enough, because it holds whole products and not one colour. Robey fills and changes the list.
+- **Data:** Per club: the list that forms its Clubcollectie, as a field on the company location in Shopify (a metafield). A Shopify collection is not enough, because it holds whole products and not one colour. Robey fills and changes the list.
 - **Done when:** Two clubs open the same page and each sees its own list. Adding `RS1016-100` to the list of one club adds one tile for that club and nothing for the other; removing it takes the tile away. Searching the article code of another club's article gives no result. Opening that article's URL as this club gives no product page.
 
 #### C-GEN-7 The linked dealer is named in five fixed places
@@ -1156,7 +1156,7 @@ The chapter with this name in `HANDOVER-B2B` applies to the club prototype where
 
 Fields and sources the B2B portal does not have. One line each: what, and where it shows.
 
-- **Club as a customer type.** A company in club mode with a name. Shows: account panel, home banner, Clubgegevens, the dealer's club order (CLUB-6).
+- **Club as a customer type.** A company location that is marked as a club, with a name, under the company of the dealer. Shows: account panel, home banner, Clubgegevens, the dealer's club order (CLUB-6).
 - **Linked dealer of the club.** Name, address lines, phone, e-mail address. Shows: home banner and block `Levering via`, footer column `Leveringen via`, account panel and mobile menu (`via <dealer>`), `Levering via` on order and draft order, `Bestelt via` on Clubgegevens, every message that names the dealer.
 - **Address of the club and its contacts.** From Salesforce: the club's address, and per contact the name, e-mail address and the checkbox `B2B access`. Shows: Clubgegevens; name and e-mail address of the person who ordered on the dealer's club order (CLUB-6).
 - **Club price and retail price, incl. btw.** The club never sees a purchase price. Shows: catalogue, product page, cart, orders, draft orders.
@@ -1182,7 +1182,8 @@ To verify on the platform, by the agency:
 - Holding stock until a moment (`reserveInventoryUntil`) ; whether cancelling without deleting the draft order releases the held stock at once.
 - That store credit cannot be used on a draft order, and what that means for the saldo.
 - Club discount as a price list with a percentage decrease: one list per percentage or one per club, with the retail price as compare-at price and with outlet articles left out of the percentage.
-- The Clubcollectie as a field on the company with a list of articles per colour (C-GEN-6). An article is one product with the options colour and size, so an entry has to point to one colour, for example through one variant of that colour; a deleted variant must not silently remove the tile. How many entries the field can hold. The counts and filters of C-CAT-2 count tiles, not products, so the page does that itself.
+- A club as a location under the company of the dealer: a person of the club sees only that location, its orders, its draft orders and its catalogue; the portal can tell a club from an ordinary branch of the dealer, so that a club gets the Clublogin portal.
+- The Clubcollectie as a field on the company location with a list of articles per colour (C-GEN-6). An article is one product with the options colour and size, so an entry has to point to one colour, for example through one variant of that colour; a deleted variant must not silently remove the tile. How many entries the field can hold. The counts and filters of C-CAT-2 count tiles, not products, so the page does that itself.
 - Adding a new club article to the list and to the B2B catalogue of the club in one step.
 - The order number of a waiting order: a draft order has a number of its own, and the number the club sees when sending has to stay the same after approval.
 - Print prices as an object per dealer and per club that only the backend can read and write.
