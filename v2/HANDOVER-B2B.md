@@ -162,9 +162,9 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A white button with a gray-2 border showing the person icon, the user's first name and an arrow.
-- **Becomes:** The button shows the name of the company (shop) the user is ordering for. No border and a transparent background; on hover, while pressed and while the account panel is open: background gray-1, still no border. Text 13 px weight 600 (14 px from 900), at most 170 px wide, cut off with an ellipsis; the full name is in the account panel. Up to 767 px only the icon is visible and the name stays in the markup for screen readers. The arrow shows from 900 px as before. The gap between the header buttons is 4 px at every width. For a sales agent it is the agent's own name after logging in and the name of the customer after choosing one (SALES-3). The first name stays in the home page greeting only.
+- **Becomes:** The button shows the name of the company (shop) the user is ordering for. No border and a transparent background; on hover, while pressed and while the account panel is open: background gray-1, still no border. Text 13 px weight 600 (14 px from 900), at most 170 px wide, cut off with an ellipsis; the full name is in the account panel. Up to 767 px only the icon is visible and the name stays in the markup for screen readers. The person icon draws smaller within its box than the cart icon, so its box is larger and its stroke thinner, to look as large and as heavy as the cart next to it: 22 px with stroke-width 1.36 (cart 20 px, 1.5), from 900 px 24 px with stroke-width 1.375 (cart 22 px, 1.5). Both strokes then draw equally thick. The arrow shows from 900 px as before. The gap between the header buttons is 4 px at every width. For a sales agent it is the agent's own name after logging in and the name of the customer after choosing one (SALES-3). The first name stays in the home page greeting only.
 - **Copy:** `Voetbalshop Amersfoort` (example of a company name)
-- **Done when:** The button shows the company name, not the first name. At 375 px only the icon shows. A long name ends in an ellipsis at 170 px.
+- **Done when:** The button shows the company name, not the first name. At 375 px only the icon shows. At every width the person looks as large as the cart next to it. A long name ends in an ellipsis at 170 px.
 
 #### K19 Cart button is an icon with a black badge
 - **Kind:** Change
@@ -291,9 +291,9 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** The panel started with the user's full name and had a gray block near the bottom with the shop name, "Accountnr." and a link Wisselen.
-- **Becomes:** Top of the card: the company name (16 px weight 700, one line, ellipsis, 4 px below it), then `Klantnr. <number>` in 13 px gray-6 with 12 px padding below, a 1 px gray-2 line under it and 8 px margin to the links. No person name. No gray block, no shop name at the bottom and no Wisselen link in the panel. No bold marking of the current page. Then, as before: the links, a line, Prijzen verbergen with its switch, a line, Uitloggen. Card width stays 300 px.
-- **Copy:** `Klantnr. 10428`, `Prijzen verbergen`, `Uitloggen`
-- **Done when:** The panel shows company and customer number first and has no gray block and no Wisselen link.
+- **Becomes:** Top of the card: the company name (16 px weight 700, one line, ellipsis, 4 px below it), then `Klantnr. <number>` in 13 px gray-6 with 12 px padding below, a 1 px gray-2 line under it and 8 px margin to the links. No person name. No gray block, no shop name at the bottom and no Wisselen link in the panel. No bold marking of the current page. Then the links, with `Log uit` as the last one, in the same style as the other links and without an icon; then a line and Prijzen verbergen with its switch, which ends the card. There is no line and no row under Prijzen verbergen. Card width stays 300 px.
+- **Copy:** `Klantnr. 10428`, `Log uit`, `Prijzen verbergen`
+- **Done when:** The panel shows company and customer number first and has no gray block and no Wisselen link. `Log uit` is the last link, above the line, styled as the others; nothing follows Prijzen verbergen.
 
 #### PANEL-2 Links and their order
 - **Kind:** Change
@@ -317,10 +317,11 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 #### MENU-1 Lower part of the menu
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** Below the main links: Mijn account, Klantenservice, Retourneren, Downloads, Prijzen verbergen (switch without behaviour), a language row, and a gray block with shop name, "Accountnr." and Wisselen.
+- **Was:** Below the main links: Mijn account, Klantenservice, Retourneren, Downloads, Prijzen verbergen (switch without behaviour), a language row, and a gray block with shop name, "Accountnr." and Wisselen. Mijn account did not open. On the dev site it already opens, with the old account links and `Uitloggen`.
 - **Becomes:** Mijn account, Klantenservice, Downloads, Prijzen verbergen (working switch, see PRICE-1), then the gray block with the company name (14 px weight 600), `Klantnr. <number>` (12 px gray-6) and, for a sales agent only, the link Wisselen on the right. No language row.
-- **Copy:** `Mijn account`, `Klantenservice`, `Downloads`, `Prijzen verbergen`, `Klantnr. 10428`, `Wisselen`
-- **Done when:** The menu has no language row; the switch works; a dealer sees no Wisselen.
+  - `Mijn account` is a button (`aria-expanded`) with a down arrow that turns up while open. It opens and closes, under it, the links of PANEL-2 in the same order and with the same rules for Clubinstellingen and Mijn klanten, then `Log uit` as the last link, in the same style and without an icon. Links 15 px gray-6, 32 px from the left, 7 px above and below each, 10 px under the last. A link opens its page and closes the menu.
+- **Copy:** `Mijn account`, `Orders`, `Conceptorders`, `Open orderregels`, `Facturen`, `Mijn gegevens`, `Clubinstellingen`, `Mijn klanten`, `Log uit`, `Klantenservice`, `Downloads`, `Prijzen verbergen`, `Klantnr. 10428`, `Wisselen`
+- **Done when:** The menu has no language row; the switch works; a dealer sees no Wisselen. `Mijn account` opens and shows the same links as the account panel, `Log uit` last, as in the panel.
 
 ### Prijzen verbergen (prototype screen: all)
 
@@ -361,10 +362,10 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 #### FOOT-1 Account column
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** Orders en facturen, Conceptorders, Zendingen, Creditnota's, Mijn gegevens.
-- **Becomes:** The column Account lists the links of PANEL-2 in the same order; `Clubinstellingen` only with a linked club and not for a sales agent (CLUB-13), `Mijn klanten` only for a sales agent (PANEL-3). The company line at the bottom uses commas (K22). The language choice stays in the footer and is now the only one (HDR-3).
+- **Was:** Orders en facturen, Conceptorders, Zendingen, Creditnota's, Mijn gegevens. Below 768 px the rows did not open; on the dev site they already do.
+- **Becomes:** The column Account lists the links of PANEL-2 in the same order; `Clubinstellingen` only with a linked club and not for a sales agent (CLUB-13), `Mijn klanten` only for a sales agent (PANEL-3). The company line at the bottom uses commas (K22). The language choice stays in the footer and is now the only one (HDR-3). Below 768 px the columns Account, Service and Downloads are rows that open and close (a button with `aria-expanded`, the arrow turns up while open), each with the links of its column.
 - **Copy:** `Account`, `Orders`, `Conceptorders`, `Open orderregels`, `Facturen`, `Mijn gegevens`, `Clubinstellingen`, `Mijn klanten`
-- **Done when:** The column matches the account panel.
+- **Done when:** The column matches the account panel. At 375 px each of the three rows opens and closes and shows the links of its column.
 
 ## Home, catalogue and product page
 
@@ -514,6 +515,14 @@ Layout, tiles, sorting, pagination and the other filters stay as they are. What 
 - **Was:** From 768 px the matrix block had a 1 px border with square corners.
 - **Becomes:** From 768 px the matrix block has radius 5 px (the cell radius token), so the gray surface and the white cells in it share the same corners; the gray body of a row follows with the radius minus 1 px at its lower corners.
 - **Done when:** The outer corners of the matrix are rounded from 768 px.
+
+
+#### PDP-3 White behind the size cells below 768 px
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** Below 768 px an opened colour row had a gray-1 surface behind the size cells, almost the colour of the cell heads (`#F0F0F0`).
+- **Becomes:** The surface behind the size cells is white, as from 768 px. The 1 px gray-2 line between the colour header and the cells stays.
+- **Done when:** At 375 px an opened colour row shows its cells on white, and the cell heads stand out from it.
 
 ### Size cell (component, shown on the product page screens)
 
@@ -727,6 +736,13 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Becomes:** "15 stuks", "1 stuk" at one. 12 px / 700, `#121212`. The same in the collapsed mobile colour row ("1 stuk", "10 stuks") and in the article cards of the draft order detail.
 - **Copy:** `15 stuks`, `1 stuk`
 - **Done when:** No card header shows "Aantal:". A card with one piece reads "1 stuk".
+
+#### CART-12 Count and amount at the right of the card header
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** Below 768 px the header of an article card spread name, count with amount, and the menu button evenly, so count and amount stood in the middle with white space on their right.
+- **Becomes:** Count and amount stand on the right, directly before the menu button (14 px between them), as from 768 px. The name keeps the rest of the width.
+- **Done when:** At 375 px count and amount of every card sit next to the menu button, under each other right-aligned.
 
 #### K6 Filled colours on top
 - **Kind:** Change
@@ -1059,8 +1075,8 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** From 1340 px a 220 px column with 32 px gap; links with a 2 px left border (black on the active page) and 12 px left padding; below the list a block with shop name, account number, user name and the small buttons Wisselen and Uitloggen.
-- **Becomes:** From 1340 px the column is 168 px wide with a 40 px gap to the content (the content gains 44 px). Links: 14 px, colour #5C5C5C, line-height 1.6, padding 5px 0, no left border and no left padding, so the link text starts on the same vertical line as the breadcrumb. Active page: black (#121212), weight 600. Hover: black. The block with shop name, number, Wisselen and Uitloggen below the list is removed; those live in the account panel in the header. Below 1340 px nothing changes: a horizontally scrolling tab row under the breadcrumb (14 px, gap 22 px, active black 600 with a 2 px black underline). Detail pages (order, credit note) have no tab row, only the back link; from 1340 px they show the side navigation with the parent page active.
-- **Done when:** At 1440 px the navigation column measures 168 px and has no stripe. No shop name, customer number, Wisselen or Uitloggen under the list.
+- **Becomes:** From 1340 px the column is 168 px wide with a 40 px gap to the content (the content gains 44 px). Links: 14 px, colour #5C5C5C, line-height 1.6, padding 5px 0, no left border and no left padding, so the link text starts on the same vertical line as the breadcrumb. Active page: black (#121212), weight 600. Hover: black. The block with shop name, number, Wisselen and the logout link below the list is removed; those live in the account panel in the header. Below 1340 px nothing changes: a horizontally scrolling tab row under the breadcrumb (14 px, gap 22 px, active black 600 with a 2 px black underline). Detail pages (order, credit note) have no tab row, only the back link; from 1340 px they show the side navigation with the parent page active.
+- **Done when:** At 1440 px the navigation column measures 168 px and has no stripe. No shop name, customer number, Wisselen or logout link under the list.
 
 #### ACC-4 Toolbar above a list: compact
 - **Kind:** Change
@@ -1441,7 +1457,7 @@ registered in the portal: they are created in Salesforce, which sends them to Sh
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A link `Wisselen` in the gray block of the account panel, in the mobile menu and in the account side menu, meant for sales staff, with no page behind it.
-- **Becomes:** The link `Mijn klanten` is the last item, after `Mijn gegevens`, in four places: the account panel in the header, the account side menu (from 1340 px), the account tabs (below 1340 px) and the footer column Account. The mobile menu keeps its closing block (gray-1 `#F3F3F3`: customer name 14 px 600, below it `Klantnr. 10428` 12 px `#5C5C5C`) and shows the link `Wisselen` (13 px 600, underlined) on the right of that block. All five links open Mijn klanten. All five are rendered only when the logged-in user has the role sales agent; the prototype marks them with the attribute `data-sales` and hides them with `body:not(.is-sales) [data-sales] { display:none }`. The page Mijn klanten itself is also refused for a dealer (redirect to Orders). The account panel no longer has a gray block with `Wisselen`, and the side menu no longer has a block with shop, number, `Wisselen` and `Uitloggen`.
+- **Becomes:** The link `Mijn klanten` is the last item, after `Mijn gegevens`, in four places: the account panel in the header, the account side menu (from 1340 px), the account tabs (below 1340 px) and the footer column Account. The mobile menu keeps its closing block (gray-1 `#F3F3F3`: customer name 14 px 600, below it `Klantnr. 10428` 12 px `#5C5C5C`) and shows the link `Wisselen` (13 px 600, underlined) on the right of that block. All five links open Mijn klanten. All five are rendered only when the logged-in user has the role sales agent; the prototype marks them with the attribute `data-sales` and hides them with `body:not(.is-sales) [data-sales] { display:none }`. The page Mijn klanten itself is also refused for a dealer (redirect to Orders). The account panel no longer has a gray block with `Wisselen`, and the side menu no longer has a block with shop, number, `Wisselen` and the logout link.
 - **Copy:** `Mijn klanten`, `Wisselen`, `Klantnr. 10428`
 - **Data:** the role of the logged-in user (dealer or sales agent).
 - **Done when:** A dealer sees none of the five links and cannot open the page by URL. A sales agent sees `Mijn klanten` as the last account link in panel, side menu, tabs and footer, and `Wisselen` in the mobile menu.
@@ -1800,7 +1816,7 @@ specification.
 - **Approving or rejecting a club order.** Changes only the open detail page: the row in Orders, the count above it and the block on the homepage stay as they were, nothing is sent to the club, and after a reload the order waits again. Real: CLUB-9 to CLUB-11.
 - **Terms and conditions.** The link in the dialog of Goedkeuren does nothing. Real: opens Robey's terms for dealers; Robey supplies the page.
 - **Size panel.** `Kopieer` next to the EAN does nothing. Real: copies the EAN.
-- **Header and footer.** `Uitloggen`, the language choice, the newsletter button, the social icons and the service links do nothing.
+- **Header and footer.** `Log uit`, the language choice, the newsletter button, the social icons and the service links do nothing.
 
 ## Open decisions at Robey
 

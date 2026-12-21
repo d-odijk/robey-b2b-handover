@@ -148,7 +148,7 @@ Everything else as in the B2B: tokens, order-type labels, status labels, hover r
 #### C-HDR-3 Saldo button left of the Account button
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** Order of the buttons on the right: saldo, Account, cart, with 4 px between them. The saldo button is a link to Clubgegevens: a coin-stack icon with a euro sign (21 px from 900 px, 18 px below) and the saldo without decimals, 14 px (13 px below 900 px), weight 700, colour `#387B2E`. No border, transparent background; background gray-1 `#F3F3F3` on hover, on tap and while its panel is open; focus ring 2 px black, offset 2 px. Padding 0 10 px and 6 px between icon and amount from 768 px; below 768 px padding 0 11 px 0 9 px. From 1200 px hover opens the saldo panel; below 1200 px there is no panel. A click or tap always opens Clubgegevens (C-SALDO-1). The panel itself is described with the saldo.
+- **Club:** Order of the buttons on the right: saldo, Account, cart, with 4 px between them. The saldo button is a link to Clubgegevens: a coin-stack icon with a euro sign: 21 px with stroke-width 1.43 (the euro coin 2.1), from 900 px 22 px with stroke-width 1.5 (the euro coin 2.2). It draws as high as the person icon and with the line of the cart icon next to it (HDR-1) and the saldo without decimals, 14 px (13 px below 900 px), weight 700, colour `#387B2E`. No border, transparent background; background gray-1 `#F3F3F3` on hover, on tap and while its panel is open; focus ring 2 px black, offset 2 px. Padding 0 10 px and 6 px between icon and amount from 768 px; below 768 px padding 0 11 px 0 9 px. From 1200 px hover opens the saldo panel; below 1200 px there is no panel. A click or tap always opens Clubgegevens (C-SALDO-1). The panel itself is described with the saldo.
 - **Copy:** sample `€ 2.744`; `aria-label` `Saldo € 2.744,00, naar Clubgegevens`
 - **Data:** The club's saldo (see the saldo section).
 - **Done when:** A club without saldo has no button (C-SALDO-1). The amount in the button equals the saldo on Clubgegevens, rounded display without decimals. A click or tap goes to Clubgegevens at every width.
@@ -156,24 +156,24 @@ Everything else as in the B2B: tokens, order-type labels, status labels, hover r
 #### C-HDR-4 Account button reads "Account"
 - **Kind:** Different from B2B
 - **B2B:** The button shows the company name, at most 170 px wide, and only the icon below 768 px (HDR-1).
-- **Club:** The label is the fixed word `Account`. Padding 0 10 px and 6 px between icon and label from 768 px; the arrow from 900 px as in the B2B. The label is hidden below 480 px, where only the icon remains. `aria-label` `Account`. Border, background, hover and focus as the saldo button (C-HDR-3).
+- **Club:** The label is the fixed word `Account`. Padding 0 10 px and 6 px between icon and label from 768 px; the arrow from 900 px as in the B2B. The label is hidden below 480 px, where only the icon remains. The person icon as in HDR-1. `aria-label` `Account`. Border, background, hover and focus as the saldo button (C-HDR-3).
 - **Copy:** `Account`
 - **Done when:** The button has the same width for every club. At 375 px only the icon shows; at 480 px the word shows.
 
 #### C-HDR-5 Account panel: club, dealer, three links
 - **Kind:** Different from B2B
-- **B2B:** Company name with `Klantnr.` (PANEL-1), five links (PANEL-2), the `Prijzen verbergen` switch and `Uitloggen`.
-- **Club:** The card stays 300 px wide. Top block, padding 18 px 20 px 4 px: `<club>` 16 px weight 700, below it `via <retailer>` 13 px gray-6, line-height 1.5, 14 px space under it. Then a block with a 1 px gray-2 line on top, padding 10 px 20 px 14 px, with the links `Orders`, `Conceptorders`, `Clubgegevens` (14 px, gray-6, line-height 29 px, none bold). Then the row `Uitloggen` (1 px gray-2 line on top, 14 px weight 600). No customer number, no person's name, no saldo, no switch.
-- **Copy:** `via <retailer>`, `Orders`, `Conceptorders`, `Clubgegevens`, `Uitloggen`
-- **Done when:** The panel shows exactly: club name, `via <retailer>`, three links, `Uitloggen`.
+- **B2B:** Company name with `Klantnr.` (PANEL-1), five links (PANEL-2) with `Log uit` as the last link, and the `Prijzen verbergen` switch.
+- **Club:** The card stays 300 px wide. Top block, padding 18 px 20 px 4 px: `<club>` 16 px weight 700, below it `via <retailer>` 13 px gray-6, line-height 1.5, 14 px space under it. Then a block with a 1 px gray-2 line on top, padding 10 px 20 px 14 px, with the links `Orders`, `Conceptorders`, `Clubgegevens` (14 px, gray-6, line-height 29 px, none bold). `Log uit` is the last link, in the same style and without an icon (PANEL-1); nothing follows it. No customer number, no person's name, no saldo, no switch.
+- **Copy:** `via <retailer>`, `Orders`, `Conceptorders`, `Clubgegevens`, `Log uit`
+- **Done when:** The panel shows exactly: club name, `via <retailer>`, three links and `Log uit`.
 
 #### C-HDR-6 Mobile menu: lower part for a club
 - **Kind:** Different from B2B
 - **B2B:** Below the navigation: account and service links including `Downloads`, the `Prijzen verbergen` switch, and a gray block with the company and `Klantnr.` (MENU-1).
-- **Club:** Below `Clubcollectie`, `Catalogus`, `Outlet` come `Mijn account`, `Klantenservice`, `Retourneren`. No `Downloads`, no `Prijzen verbergen`, no language row. The gray block (gray-1, padding 18 px 16 px 22 px) shows left `<club>` (14 px weight 600) with `via <retailer>` below it (12 px gray-6), and right a link to Clubgegevens: `Saldo` 13 px gray-6 followed by the saldo with decimals in weight 700, colour `#3A7F30`.
+- **Club:** Below `Clubcollectie`, `Catalogus`, `Outlet` come `Mijn account`, `Klantenservice`, `Retourneren`. No `Downloads`, no `Prijzen verbergen`, no language row. `Mijn account` opens and closes as in MENU-1, with `Orders`, `Conceptorders`, `Clubgegevens` and `Log uit`. The gray block (gray-1, padding 18 px 16 px 22 px) shows left `<club>` (14 px weight 600) with `via <retailer>` below it (12 px gray-6), and right a link to Clubgegevens: `Saldo` 13 px gray-6 followed by the saldo with decimals in weight 700, colour `#3A7F30`.
   Without saldo the right side is empty (C-SALDO-1).
-- **Copy:** `Mijn account`, `Klantenservice`, `Retourneren`, `via <retailer>`, sample `Saldo € 2.744,00`
-- **Done when:** The mobile menu has six rows and the gray block; tapping the saldo opens Clubgegevens.
+- **Copy:** `Mijn account`, `Orders`, `Conceptorders`, `Clubgegevens`, `Log uit`, `Klantenservice`, `Retourneren`, `via <retailer>`, sample `Saldo € 2.744,00`
+- **Done when:** The mobile menu has six rows and the gray block; `Mijn account` opens and shows the same links as the account panel; tapping the saldo opens Clubgegevens.
 
 Everything else as in the B2B: the logo, the search field and its panel (SEARCH-1 to SEARCH-4 and SEARCH-6), the cart button with its badge (K19), the way panels open and close.
 
@@ -197,7 +197,7 @@ Everything else as in the B2B: the logo, the search field and its panel (SEARCH-
 #### C-FOOT-3 No Downloads column, no social icons
 - **Kind:** Not in the Clublogin portal
 - **B2B:** A fourth column `Downloads` with four links, and a row of social icons.
-- **Club:** Neither exists. On mobile the accordion has two items: `Account`, `Service`. From 1200 px the language choice `Nederlands` stands alone, right-aligned, in the row where the social icons were; below 1200 px it sits in the bottom row as in the B2B.
+- **Club:** Neither exists. Below 768 px there are two rows that open and close as in FOOT-1: `Account`, `Service`. From 1200 px the language choice `Nederlands` stands alone, right-aligned, in the row where the social icons were; below 1200 px it sits in the bottom row as in the B2B.
 - **Copy:** `Nederlands`
 - **Done when:** The footer has three columns from 768 px and no social icons at any width.
 
@@ -380,7 +380,7 @@ Everything else as in the B2B: the order-type switch and its heading `Ordertype`
 - **Data:** Per size: "sold out and no delivery coming", as distinct from "sold out, delivery coming".
 - **Done when:** A size with no stock and no incoming delivery cannot be filled in, and its panel says it does not come back and lists no delivery dates.
 
-Everything else as in the B2B: green and orange cells, `nalevering` (B3), ordering above stock (B4), the info symbol outside the tab order (T5), the size panel for sizes in stock or in backorder.
+Everything else as in the B2B: green and orange cells, `nalevering` (B3), ordering above stock (B4), the info symbol outside the tab order (T5), the size panel for sizes in stock or in backorder, white behind the cells below 768 px (PDP-3).
 
 ## Cart, print, saldo and cost summary
 

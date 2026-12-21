@@ -1709,3 +1709,14 @@ body.rb-balk-weg .rb-rol { display:none; }
 .rb-acckies__huidig { background:var(--robey-color-white); color:var(--robey-color-black); box-shadow:inset 0 0 0 1px var(--robey-color-black); }
 .rb-otab td.rb-acckies__pc { white-space:nowrap; }
 @media (min-width:768px) and (max-width:1023px) { .rb-otab .rb-acckies__laatst { display:none; } }
+.rb-voet__rij { width:100%; text-align:left; }
+.rb-voet__rij svg, .rb-menu__klein[aria-expanded] svg { transition:transform .2s; }
+.rb-voet__rij[aria-expanded="true"] svg, .rb-menu__klein[aria-expanded="true"] svg { transform:rotate(180deg); }
+.rb-voet__accbody { padding:2px 0 14px; }
+.rb-menu__klein[aria-expanded] { width:100%; text-align:left; }
+.rb-menu__accountlinks { padding:0 16px 10px 32px; }
+.rb-menu__sublink { display:block; padding:7px 0; font-size:var(--robey-text-15); color:var(--robey-color-gray-6); }
+header .rb-pil--account svg:first-child { width:22px; height:22px; stroke-width:1.36; }
+@media (min-width:900px) { header .rb-pil--account svg:first-child { width:24px; height:24px; stroke-width:1.375; } }
+.rb-mx__body { background:var(--robey-color-white); }
+.rb-wk__rechts { margin-left:auto; }
