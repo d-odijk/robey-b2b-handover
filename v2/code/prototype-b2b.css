@@ -1659,8 +1659,7 @@ body.rb-balk-weg .rb-rol { display:none; }
 .rb-zonderprijs .rb-tegel__prijs, .rb-zonderprijs .rb-spec--inkoop, .rb-zonderprijs .rb-mx__prijs, .rb-zonderprijs .rb-mx__oud, .rb-zonderprijs .rb-mx__voetrij--prijs { display:none; }
 .rb-zonderprijs .rb-cart .rb-wk__inkoop, .rb-zonderprijs .rb-cart .rb-wk__prijs, .rb-zonderprijs .rb-cart .rb-wk__bedrag, .rb-zonderprijs .rb-cart .rb-wk__rijbedrag, .rb-zonderprijs .rb-cart .rb-ko__kop, .rb-zonderprijs .rb-cart .rb-ko__som, .rb-zonderprijs .rb-mc__prijs { display:none; }
 .rb-zonderprijs .rb-cart .rb-ko__knop { margin-left:auto; }
-.rb-hb-zonder, .rb-zonderprijs .rb-hb-geld, .rb-zonderprijs .rb-zrij__prijs { display:none; }
-.rb-zonderprijs .rb-hb-zonder { display:inline; }
+.rb-zonderprijs .rb-zrij__prijs { display:none; }
 .rb-zonderprijs .rb-tegel .robey-rrp { display:block; font-size:var(--robey-text-13); color:var(--robey-color-black); }
 @media (min-width:1200px) { .rb-zonderprijs .rb-tegel .robey-rrp { margin-top:9px; font-size:var(--robey-text-15); line-height:1.35; } }
 .rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:120px minmax(0,1fr); gap:6px 24px; }

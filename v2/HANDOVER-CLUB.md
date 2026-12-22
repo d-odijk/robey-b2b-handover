@@ -226,25 +226,26 @@ Everything else as in the B2B.
 - **Copy:** `<club> Clublogin`, `Levering via <retailer>`, `Naar Clubcollectie`
 - **Done when:** Two clubs see the same image with their own name and dealer. The button opens Clubcollectie.
 
-#### C-HOME-2 Block 1: the amount at club prices
+#### C-HOME-2 Block 1: orders waiting for approval, otherwise the last order
 - **Kind:** Different from B2B
-- **B2B:** `N stuks in je winkelwagen` with the cart amount at purchase price and `, verder bestellen`.
-- **Club:** Same block and wording, with `1 stuk` for one piece. The amount is the sum of the articles in both carts at club prices (the `Subtotaal` of both carts together); print and other costs are not in it. The block opens the cart; with only Productie filled, that cart. With both carts empty: title `Je winkelwagen is leeg`, below it `Naar de Clubcollectie`, no amount and no thumbnails, and the block opens Clubcollectie.
-- **Copy:** `150 stuks in je winkelwagen`, `1 stuk in je winkelwagen`, `€ 3.607,50, verder bestellen`, `Je winkelwagen is leeg`, `Naar de Clubcollectie`
-- **Done when:** The amount equals the `Subtotaal` of the two carts together. After emptying both carts the block reads `Je winkelwagen is leeg` and opens Clubcollectie.
-
-#### C-HOME-3 Block 2: orders waiting for approval, otherwise the last order
-- **Kind:** Different from B2B
-- **B2B:** `N open orderregels` with `Bekijk de verwachte leverdata` (HOME-2).
+- **B2B:** Block 1 is `Je laatste bestelling` (B7), or the club orders that wait for approval (CLUB-14); the order of the blocks is HOME-6.
 - **Club:** Title `1 bestelling wacht op goedkeuring`, or `2 bestellingen wachten op goedkeuring` with more than one. Below it `Vervalt op <day month>, <time>`, with more than one `Eerste vervalt op <day month>, <time>`: the order that expires first. Thumbnails of the articles in that order, in the B2B thumbnail style. The block links to Orders.
   With no order waiting, the block is `Je laatste bestelling` as in the B2B (B7): below it the date and the status of the club's most recent order (one of the five of C-ORD-1, in lower case), its thumbnails, and it opens that order.
 - **Copy:** `1 bestelling wacht op goedkeuring`, `2 bestellingen wachten op goedkeuring`, sample `Vervalt op 5 dec, 15:00`, sample `Eerste vervalt op 5 dec, 15:00`, `Je laatste bestelling`, sample `28 november, goedgekeurd`
 - **Data:** Orders of the club with status Ter goedkeuring and their expiry moment; date, status and articles of the most recent order (see the orders section).
 - **Done when:** With one order waiting, the block shows its expiry moment and opens Orders. When the dealer approves that order, the block reads `Je laatste bestelling` with `goedgekeurd` and opens that order.
 
+#### C-HOME-3 Block 2: the draft orders
+- **Kind:** Different from B2B
+- **B2B:** The same block, in the third place (HOME-3, HOME-6).
+- **Club:** In the second place, between C-HOME-2 and the dealer. Count, date, images, link and the state without drafts as HOME-3. It counts the club's draft orders in the list Conceptorders (C-CONCEPT-1). There is no cart block on the home page; the cart is in the header.
+- **Copy:** `1 conceptorder`, `3 conceptorders`, sample `Laatst gewijzigd op 11 december`, `Geen conceptorders`, `Bewaar een winkelwagen om later af te maken`
+- **Data:** The club's draft orders, with their changed date and articles, from the same source as the list Conceptorders.
+- **Done when:** At 375 px the block is the second of three. After deleting the last draft it reads `Geen conceptorders` and opens the cart; after saving a cart as a draft it reads `1 conceptorder` with that day's date.
+
 #### C-HOME-4 Block 3: the dealer
 - **Kind:** Different from B2B
-- **B2B:** `Je laatste bestelling`, a link block with date, status and thumbnails (B7).
+- **B2B:** `Conceptorders` (HOME-3).
 - **Club:** Not a link: a `div`, no arrow, no hover change, background stays gray-1. The title `Levering via` (15 px weight 700 from 1200 px, 14 px below) with the dealer name under it (12 px gray-6). Below it, with 6 px above: the phone number and the e-mail address on two lines, as `tel:` and `mailto:` links, 12 px gray-6, line-height 1.5, underlined with 2 px offset, black on hover, `overflow-wrap: anywhere`.
 - **Copy:** `Levering via`
 - **Data:** See C-GEN-1.
@@ -266,17 +267,17 @@ Everything else as in the B2B.
 
 #### C-HOME-7 A club that has not ordered yet
 - **Kind:** Different from B2B
-- **B2B:** The greeting without `terug`, the blocks `Downloads` and `Klantenservice`, and the row `Meest besteld` (HOME-5).
+- **B2B:** The greeting without `terug`, the blocks `Klantenservice`, `Downloads` and `Conceptorders`, and the row `Meest besteld` (HOME-5).
 - **Club:** Until the club has sent its first order:
   - The greeting is `Welkom,` with the first name.
-  - Block 1 as C-HOME-2.
-  - Block 2: title `Nog geen bestellingen`, below it `<retailer> geeft eerst goedkeuring`. Not a link: no arrow, no thumbnails, no hover change, as block 3.
+  - Block 1: title `Nog geen bestellingen`, below it `<retailer> geeft eerst goedkeuring`. Not a link: no arrow, no thumbnails, no hover change, as block 3.
+  - Block 2 as C-HOME-3.
   - Block 3 as C-HOME-4.
   - The row below the blocks has the heading `Clubcollectie` in place of `Meest besteld door jou` and holds the articles of the Clubcollectie, in the order of that page (C-CAT-2).
 - **Copy:** `Welkom,`, `Nog geen bestellingen`, sample `Voetbalshop Amersfoort geeft eerst goedkeuring`, `Clubcollectie`
-- **Done when:** A new club sees these texts and no empty row. After its first order the page shows C-HOME-3 and C-HOME-6.
+- **Done when:** A new club sees these texts and no empty row. After its first order the page shows C-HOME-2 and C-HOME-6.
 
-Everything else as in the B2B: the greeting, the links `Orders` and `Conceptorders` beside it (HOME-1), block layout and thumbnails.
+Everything else as in the B2B: the greeting without links next to it (HOME-1), block layout and thumbnails.
 
 ### Catalogues and search (prototype screens: `custom`, `plp`, `outlet`, `zoek`)
 
@@ -1124,7 +1125,7 @@ The chapter with this name in `HANDOVER-B2B` applies to the club prototype where
 - **Order detail.** There are five examples, one per status. A row opens the example of its status, so all 34 approved rows open order B2B98702, and number, reference, date, pieces and amount of a row differ from the page it opens. Real: each row opens its own order.
 - **Draft order detail.** There is one example. A draft saved in the prototype opens that same page with its own name, date, order type, pieces and amount, but with the articles, print and cost summary of the example. Real: each draft shows its own content.
 - **Home page.** `1 bestelling wacht op goedkeuring` and its expiry line are fixed text and the block opens Orders. Real: counted from the orders.
-- **States of the home page.** A club that has not ordered yet (C-HOME-7) and a club without a waiting order (C-HOME-3) cannot be called up.
+- **States of the home page.** A club that has not ordered yet (C-HOME-7) and a club without a waiting order (C-HOME-2) cannot be called up.
 - **Saldo panel.** The total stands first in the HTML and is moved down with CSS. Real: the markup order of C-SALDO-2.
 - **Mobile menu.** `Klantenservice` and `Retourneren` point to a screen that is not in the file. Real: their own pages.
 

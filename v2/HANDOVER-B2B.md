@@ -91,7 +91,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Was:** A middle dot separated values in running text and meta lines in more than twenty places (home page blocks, minicart, size panel heading, download meta lines, footer company line, notices).
 - **Becomes:** The middle dot is not used as a separator anywhere. Values in one line are separated by a comma and a space. This holds for static copy, copy set by script, and CSS generated content.
   A count of one is singular everywhere: `1 stuk`, `1 order`, `1 document`, `1 orderregel`, `1 klant`, `+1 maat`.
-- **Copy:** `€ 282,27, verder bestellen`, `3 september, in behandeling`, `900 Black, M` (size panel heading), `2 pdf’s, bijgewerkt 4 aug 2026`, `1 bestand, 2,1 MB, bijgewerkt 1 sep 2026`, `9 collecties, 274 artikelen, bijgewerkt 28 aug 2026`, `RS1030, Performance 2.0`, `11 kleuren, 44 beelden, 1,2 GB`, `© 2026 Robey Sportswear BV, KvK 64958736, btw NL855921614B01`
+- **Copy:** `3 september, in behandeling`, `900 Black, M` (size panel heading), `2 pdf’s, bijgewerkt 4 aug 2026`, `1 bestand, 2,1 MB, bijgewerkt 1 sep 2026`, `9 collecties, 274 artikelen, bijgewerkt 28 aug 2026`, `RS1030, Performance 2.0`, `11 kleuren, 44 beelden, 1,2 GB`, `© 2026 Robey Sportswear BV, KvK 64958736, btw NL855921614B01`
 - **Done when:** A search for the middle dot character and for `&middot;` in templates, scripts, styles and translation files returns nothing.
 
 #### GLOB-1 One hover rule for buttons, menu rows and links
@@ -349,13 +349,12 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Copy:** `Stukprijs`, `Adviesprijs`, `Aantal`, `Prijs`
 - **Done when:** With the setting on, the product page shows no purchase price or amount, and quantities can still be entered.
 
-#### PRICE-4 Search suggestions and the cart block on the home page
+#### PRICE-4 Search suggestions
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** No behaviour.
-- **Becomes:** With the setting on, the article rows in the search suggestion panel show no price on the right; photo, name and article number stay. On the home page the first block keeps `45 stuks in je winkelwagen` and its sub line reads `Verder bestellen` instead of the amount followed by "verder bestellen".
-- **Copy:** `Verder bestellen`, `€ 282,27, verder bestellen`
-- **Done when:** With the setting on, typing in the search field shows suggestions without a price, and the home page shows no amount.
+- **Becomes:** With the setting on, the article rows in the search suggestion panel show no price on the right; photo, name and article number stay.
+- **Done when:** With the setting on, typing in the search field shows suggestions without a price.
 
 ### Footer (prototype screen: all)
 
@@ -369,17 +368,29 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 
 ## Home, catalogue and product page
 
-**In short.** The homepage leads to the open order lines and to the last order. The filters Kleur and Maat have the colours and sizes of the B2C webshop's filters. On the product page the size cells are calmer, and a Productie cell has no stock line. Ordering more than is in stock is possible: the cell turns orange and a line under the colour says how many pieces follow later. A sold-out size that is coming back can be ordered too.
+**In short.** The homepage leads to the last order, the open order lines and the draft orders. The filters Kleur and Maat have the colours and sizes of the B2C webshop's filters. On the product page the size cells are calmer, and a Productie cell has no stock line. Ordering more than is in stock is possible: the cell turns orange and a line under the colour says how many pieces follow later. A sold-out size that is coming back can be ordered too.
 
 ### Home page (prototype screen: `home`)
 
-#### HOME-1 The two links next to the greeting
+#### HOME-1 No links next to the greeting
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** The links were "Orders en facturen" and "Zendingen".
-- **Becomes:** The links are `Orders` (opens Orders) and `Conceptorders` (opens Conceptorders), with the same divider between them. The greeting keeps the user's first name.
-- **Copy:** `Welkom terug,` followed by the first name, `Orders`, `Conceptorders`
-- **Done when:** Both links show and open the right page.
+- **Was:** Two links with a divider, "Orders en facturen" and "Zendingen".
+- **Becomes:** The greeting stands alone; the two links and the divider are gone. The greeting keeps the user's first name.
+- **Copy:** `Welkom terug,` followed by the first name
+- **Done when:** Nothing stands next to or under the greeting except the three blocks.
+
+#### HOME-6 The three blocks and their order
+- **Kind:** Change
+- **Group:** Launch
+- **Was:** First the cart, then the open order lines, then the last order.
+- **Becomes:** From left to right, and from top to bottom below 768 px:
+  1. The last order (B7), or the club orders that wait for approval (CLUB-14).
+  2. The open order lines (HOME-2).
+  3. The draft orders (HOME-3).
+  - The block with the cart is gone; the cart is in the header. The form of a block does not change.
+  - The order is the same for every customer and for a sales agent. A customer who has never ordered sees other content in the first two blocks (HOME-5).
+- **Done when:** At 375 px the last order, or the waiting club orders, is the top block and the draft orders are the bottom one. No block on the homepage shows the cart.
 
 #### HOME-2 The second block is "open orderregels"
 - **Kind:** Change
@@ -388,6 +399,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Becomes:** Title `N open orderregels`, where N is the number of open order lines of this customer (one line per size); below it `Bekijk de verwachte leverdata`. The block opens the page Open orderregels. The Nalevering switch on the order list no longer exists.
   - With one line the title is `1 open orderregel`; the line below it stays the same.
   - Without open order lines: title `Geen open orderregels`, below it `Al je bestellingen zijn verzonden`, no images. The arrow stays and the block opens Orders. This replaces `Niets in nalevering`.
+  - The images are the articles of the open order lines, each colour once, in the order of that page: at most three, then `+N`.
   - A customer who has never ordered sees HOME-5 here.
 - **Copy:** `38 open orderregels`, `1 open orderregel`, `Bekijk de verwachte leverdata`, `Geen open orderregels`, `Al je bestellingen zijn verzonden`
 - **Data:** The count of open order lines, from the same source as the page Open orderregels.
@@ -396,21 +408,24 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 #### B7 The block "Je laatste bestelling"
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** The third block showed the date followed by "onderweg", and opened an order with another date and status.
-- **Becomes:** Title `Je laatste bestelling`, unchanged. The block opens the customer's most recent order. An approved club order counts as an order of the dealer; one that waits, or that was never approved (rejected, expired, cancelled by the club), does not. The line under the title is that order's date (day and month written out), a comma, and its status in lower case, exactly as the status label on the order. The small images are the colours of that order's articles, in the order of the detail page: at most three, then `+N` for the rest. While a club order waits for approval, CLUB-14 takes the place of this block; a customer who has never ordered sees HOME-5.
-- **Copy:** `Je laatste bestelling`, `3 september, in behandeling`, `+1`
-- **Done when:** The status in the block equals the status label on the order it opens, and its images are articles of that order.
+- **Was:** The block showed the date followed by "onderweg", and opened an order with another date and status.
+- **Becomes:** Title `Je laatste bestelling`, unchanged. The block opens the customer's most recent order. An approved club order counts as an order of the dealer; one that waits, or that was never approved (rejected, expired, cancelled by the club), does not. The line under the title is that order's date (day and month written out, and the year only when it is not the current year), a comma, and its status in lower case, exactly as the status label on the order. The small images are the colours of that order's articles, in the order of the detail page: at most three, then `+N` for the rest. While a club order waits for approval, CLUB-14 takes the place of this block; a customer who has never ordered sees HOME-5.
+- **Copy:** `Je laatste bestelling`, `3 september, in behandeling`, `12 december 2025, verzonden`, `+1`
+- **Done when:** The status in the block equals the status label on the order it opens, and its images are articles of that order. An order from an earlier year shows its year.
 
-#### HOME-3 Amount and images in the other two blocks
+#### HOME-3 The third block is "conceptorders"
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** Fixed images and amounts that did not match the cart or the open order lines.
-- **Becomes:**
-  - First block: `N stuks in je winkelwagen` counts both carts; the amount is what the two carts cost together, the sum of their `Totaal excl. btw` (after the additional discount, with shipping). The images are the colours that are in the carts (Voorraad first, in cart order): at most three, then `+N`. Count, amount and images follow every change in the cart. With one piece the title is `1 stuk in je winkelwagen`. The block opens the cart; with only Productie filled, that cart.
-  - First block with both carts empty: title `Je winkelwagen is leeg`, below it `Naar de catalogus`, no images and no amount. The arrow stays and the block opens the catalogue.
-  - Second block: the images are the articles of the open order lines, each colour once, in the order of that page: at most three, then `+N`.
-- **Copy:** `45 stuks in je winkelwagen`, `1 stuk in je winkelwagen`, `€ 282,27, verder bestellen`, `Je winkelwagen is leeg`, `Naar de catalogus`, `+3`
-- **Done when:** The amount in the first block equals the two `Totaal excl. btw` amounts in the carts added up. Emptying a colour in the cart removes its image from the block. With only Productie filled a click on the block shows the Productie cart. After emptying both carts the block reads `Je winkelwagen is leeg` and opens the catalogue.
+- **Was:** The first block showed the cart: `243 stuks in je winkelwagen`, with an amount and "verder bestellen".
+- **Becomes:** A block with the draft orders of the customer, in the third place. It counts every draft in the list Conceptorders: the user's own, those of colleagues and proposals from sales (CONCEPT-3, CONCEPT-7). For a sales agent these are the drafts of the chosen customer (SALES-8).
+  - Title `N conceptorders`; with one draft `1 conceptorder`. Below it `Laatst gewijzigd op`, then the changed date of the draft that was changed last, day and month written out. The year follows only when it is not the current year: `12 december 2025`.
+  - Images: the colours of the articles of that draft, in the order of its detail page: at most three, then `+N`.
+  - The block opens the list Conceptorders, also with one draft.
+  - Without drafts: title `Geen conceptorders`, below it `Bewaar een winkelwagen om later af te maken`, no images. The arrow stays and the block opens the cart, where `Bewaar als conceptorder` is; with only Productie filled, that cart.
+  - The block shows no amount. An old draft stays in the count and is not hidden.
+- **Copy:** `4 conceptorders`, `1 conceptorder`, `Laatst gewijzigd op 9 september`, `Laatst gewijzigd op 12 december 2025`, `Geen conceptorders`, `Bewaar een winkelwagen om later af te maken`, `+1`
+- **Data:** The draft orders of the customer, with their changed date and articles, from the same source as the list Conceptorders.
+- **Done when:** The number equals the number of drafts in the list Conceptorders, and date and images are those of the first row. Saving, overwriting or deleting a draft changes the block. After deleting the last draft it reads `Geen conceptorders` and opens the cart.
 
 #### HOME-4 Hover on the banner button
 - **Kind:** Change
@@ -422,19 +437,19 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 #### HOME-5 A customer who has never ordered
 - **Kind:** Change
 - **Group:** Launch
-- **Was:** A reference to the stock list in the third block, and a welcome block `Welkom bij Robey B2B` when everything was empty.
+- **Was:** A reference to the stock list in the block of the last order, and a welcome block `Welkom bij Robey B2B` when everything was empty.
 - **Becomes:** The same page with the same three blocks, so no separate welcome block and no reference to the stock list. This applies until the customer has a first order. An approved club order counts as one; a club order that waits, or that was never approved, does not.
-  - Greeting: `Welkom,` followed by the first name, instead of `Welkom terug,`. The links of HOME-1 stay.
-  - First block: the cart, as in HOME-3.
+  - Greeting: `Welkom,` followed by the first name, instead of `Welkom terug,`.
+  - First block: title `Klantenservice`, below it `Vragen over bestellen of leveren`. It opens the same page as `Klantenservice` in the bar at the top. While a club order waits for approval, CLUB-14 takes its place.
   - Second block: title `Downloads`, below it `Catalogus, Pricat en productfoto’s`. It opens Downloads.
-  - Third block: title `Klantenservice`, below it `Vragen over bestellen of leveren`. It opens the same page as `Klantenservice` in the bar at the top. While a club order waits for approval, CLUB-14 takes its place.
-  - The second and third block have no images; the arrow stays.
+  - Third block: the draft orders, as in HOME-3; without drafts its empty text.
+  - The first and second block have no images; the arrow stays.
   - The row with articles is called `Meest besteld` and shows the articles ordered most by all dealers, as in the September handover.
 - **Copy:** `Welkom,` followed by the first name, `Downloads`, `Catalogus, Pricat en productfoto’s`, `Klantenservice`, `Vragen over bestellen of leveren`, `Meest besteld`
 - **Data:** Whether the customer has an order that counts for B7.
-- **Done when:** A new customer sees `Welkom, Jesper`, the cart, `Downloads` and `Klantenservice`, each opening its own page. After the first order the page shows `Welkom terug,`, the open order lines and `Je laatste bestelling`.
+- **Done when:** A new customer sees `Welkom, Jesper`, then `Klantenservice`, `Downloads` and `Geen conceptorders`, each opening its own page. After the first order the page shows `Welkom terug,`, `Je laatste bestelling` and the open order lines.
 
-Also on this page: the first block follows K22 (`45 stuks in je winkelwagen`, `€ 282,27, verder bestellen`), and the tiles in "Meest besteld door jou" follow PRICE-2. Banner, Collecties and Categorieën are unchanged.
+Also on this page: the tiles in "Meest besteld door jou" follow PRICE-2. Banner, Collecties and Categorieën are unchanged.
 
 ### Catalogue, Custom Made, Outlet, search results (prototype screens: `plp`, `custom`, `outlet`, `zoek`)
 
@@ -708,7 +723,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** Not stated whose cart it is when a customer has more than one user.
-- **Becomes:** Every logged-in user has two carts of his own, Voorraad and Productie. Colleagues of the same customer do not see each other's carts; they share draft orders (CONCEPT-3). A sales agent has two carts of his own for each customer he chooses (SALES-8). The counter in the header, the minicart and the first block on the homepage (HOME-3) count the carts of the logged-in user.
+- **Becomes:** Every logged-in user has two carts of his own, Voorraad and Productie. Colleagues of the same customer do not see each other's carts; they share draft orders (CONCEPT-3). A sales agent has two carts of his own for each customer he chooses (SALES-8). The counter in the header and the minicart count the carts of the logged-in user.
 - **Data:** Cart per user and per customer.
 - **Done when:** Two users of the same customer fill their carts with different articles and each sees only his own. A draft order saved by one is in the list of the other.
 
@@ -1541,7 +1556,7 @@ least one club linked. The following must be absent while the switch is off:
 - on the mobile cards of Orders and Facturen: the club name after the date and the label in front of the reference or the order number (CLUB-3);
 - on a credit note: the row `Club` (CN-2);
 - in the search on Orders and Facturen: matching on the club name (ACC-5);
-- on the homepage: the block with waiting club orders (CLUB-14); the third block then always follows B7 or HOME-5;
+- on the homepage: the block with waiting club orders (CLUB-14); the first block then always follows B7 or HOME-5;
 - the order statuses `Ter goedkeuring`, `Afgekeurd` and `Verlopen`;
 - the page Clubinstellingen and its link in the account panel, the account navigation, the tab row and the footer;
 - on the order detail: the buttons `Afwijzen` and `Goedkeuren` with their two dialogs, the label `Clublogin` in the line under the title, the message line, the blocks `Club` and `Opmerkingen`, the rows `Club`, `Besteld`, `Vervalt op`, `Goedgekeurd`, `Afgekeurd`, `Verlopen`, `Geannuleerd` and `Gewenste levering` in `Ordergegevens`, the box with `Bedrukking` and the names row (such as `Nummers`) in an article card, the cost lines `Clubprijs`, `Ingezet saldo`, `Bedrukking`, `Servicekosten`, `Te factureren aan club` and `Jouw inkoop excl. btw`, and the block with the reason of a rejection.
@@ -1741,11 +1756,11 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 
 ### Home page (prototype screen: `home`)
 
-#### CLUB-14 The third block shows waiting club orders
+#### CLUB-14 The first block shows waiting club orders
 - **Kind:** Change
 - **Group:** With clublogin
-- **Was:** The third block always showed `Je laatste bestelling`.
-- **Becomes:** As long as at least one club order of this dealer has status `Ter goedkeuring`, the third block on the homepage shows those orders instead of B7 or HOME-5. Same block, same form.
+- **Was:** That block always showed `Je laatste bestelling`.
+- **Becomes:** As long as at least one club order of this dealer has status `Ter goedkeuring`, the first block on the homepage shows those orders instead of B7 or HOME-5. Same block, same form.
   - Title: `N cluborders wachten op goedkeuring`, with the same count as the line above Orders (CLUB-1). Below it `Eerste vervalt op`, then the day, the short month and the time at which the first of them expires.
   - With one waiting order: `1 cluborder wacht op goedkeuring`, below it `Vervalt op` with that moment.
   - Images: the colours of the articles of the order that expires first, in the order of its detail page, at most three, then `+N`.
@@ -1780,7 +1795,7 @@ specification.
 - **Invoices.** The invoices of B2B98702, B2B98588, B2B98301, B2B97812 and B2B97690 open their own order; every other invoice opens the example with one shipment. Real: the row opens the order of that invoice.
 - **Credit notes.** Every row opens the same credit note. Real: its own credit note.
 - **Open order lines.** The rows belong to three orders (B2B98702, VO97980 and VO98811) and open the example of that order. The lines of B2B98702 and VO98811 do not match the articles and sizes on that order detail. The approved club order B2B98871 is missing from the list. Real: every order of OR-1.
-- **Homepage.** "Je laatste bestelling" opens the example detail of its status, so its images are the articles of that example. Real: the articles of the customer's last order. It shows only for a customer without a linked club: for Voetbalshop Amersfoort two club orders always wait, so the third block is CLUB-14. No open order lines (HOME-2) and a customer who has never ordered (HOME-5) cannot be called up.
+- **Homepage.** "Je laatste bestelling" opens the example detail of its status, so its images are the articles of that example. Real: the articles of the customer's last order. It shows only for a customer without a linked club: for Voetbalshop Amersfoort two club orders always wait, so the first block is CLUB-14. No open order lines (HOME-2) and a customer who has never ordered (HOME-5) cannot be called up.
 
 **Example data that is invented or does not add up**
 
@@ -1812,7 +1827,7 @@ specification.
 - **Afrekenen.** Does nothing. Real: opens the checkout.
 - **Opnieuw in winkelwagen.** Every order detail puts back the same articles, and only the shirts (118 of 142 pieces); the shorts are not in the example cart. They always land in the Voorraad cart, also from the Productie example. The dialog and the message name the order that is open. Real: all lines of that order, in the cart of its type.
 - **Mailing a draft order.** Shows the confirmation, sends nothing. Real: sends the mail with the pdf.
-- **Choosing a customer.** Changes the name and number in the header and moves the label `Huidig`. Only Voetbalshop Amersfoort has linked clubs; with any other customer, the sales agent's own account included, everything that belongs to club orders is hidden: the orders and invoices themselves, the block with waiting club orders on the homepage, the line above Orders, the filters `Soort` and `Club`, the column `Club`, the club name on cards and in `Ordergegevens`, three options in `Status` and the link `Clubinstellingen`. For the rest cart, orders, invoices and Mijn gegevens stay those of the first customer, and the homepage keeps greeting the same person, also for the sales agent's own account. Real: SALES-8.
+- **Choosing a customer.** Changes the name and number in the header and moves the label `Huidig`. Only Voetbalshop Amersfoort has linked clubs; with any other customer, the sales agent's own account included, everything that belongs to club orders is hidden: the orders and invoices themselves, the block with waiting club orders on the homepage, the line above Orders, the filters `Soort` and `Club`, the column `Club`, the club name on cards and in `Ordergegevens`, three options in `Status` and the link `Clubinstellingen`. For the rest cart, draft orders, orders, invoices and Mijn gegevens stay those of the first customer, and the homepage keeps greeting the same person, also for the sales agent's own account. Real: SALES-8.
 - **Approving or rejecting a club order.** Changes only the open detail page: the row in Orders, the count above it and the block on the homepage stay as they were, nothing is sent to the club, and after a reload the order waits again. Real: CLUB-9 to CLUB-11.
 - **Terms and conditions.** The link in the dialog of Goedkeuren does nothing. Real: opens Robey's terms for dealers; Robey supplies the page.
 - **Size panel.** `Kopieer` next to the EAN does nothing. Real: copies the EAN.
