@@ -1566,6 +1566,7 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 @media (min-width:768px) {
   .rb-account .rb-otab th:first-child, .rb-account .rb-otab td:first-child { padding-left:12px; }
   .rb-account .rb-otab th:last-child, .rb-account .rb-otab td:last-child { padding-right:12px; }
+  .rb-account .rb-otab th { padding-top:9px; padding-bottom:9px; background:var(--robey-color-gray-1); }
 }
 @media (min-width:768px) and (max-width:899px) {
   .rb-account .rb-otab :is(th, td):not(:first-child) { padding-left:5px; }
@@ -1615,7 +1616,7 @@ textarea.rb-bewaar__naam { height:auto; min-height:88px; padding:10px 12px; line
 .rb-ogeg { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 14px; margin:0; }
 .rb-ometa .rb-ogeg dt { margin:0; font-size:inherit; font-weight:400; color:inherit; }
 .rb-ometa .rb-ogeg dd { margin:0; font-size:inherit; }
-.rb-atool .rb-acties > .rb-tb { font:inherit; color:inherit; cursor:pointer; }
+.rb-atool .rb-acties > .rb-tb { font-family:inherit; color:inherit; cursor:pointer; }
 .rb-afilter .rb-acties__menu { left:0; right:auto; max-height:360px; overflow-y:auto; }
 @media (max-width:767px) {
   .rb-atool > .rb-afilter { flex:1 1 calc(50% - 4px); }
@@ -1628,7 +1629,8 @@ textarea.rb-bewaar__naam { height:auto; min-height:88px; padding:10px 12px; line
 .rb-account .rb-otab__rij.is-afweg, .rb-account .rb-okaart.is-afweg, .rb-account .rb-otab__rij.is-anderepagina, .rb-account .rb-okaart.is-later { display:none; }
 .rb-apager .rb-tb { font-family:inherit; cursor:pointer; }
 .rb-apager .rb-tb--uit { cursor:default; }
-body:not(.is-sales) [data-sales], body.is-sales [data-retailer], body.is-zonderclub [data-clubdeel], body:not(.is-zonderclub) [data-zonderclub] { display:none !important; }
+body:not(.is-sales) [data-sales], body.is-sales [data-retailer], body.is-zonderclub [data-clubdeel], body:not(.is-zonderclub) [data-zonderclub], body.is-nieuw [data-nietnieuw], body:not(.is-nieuw) [data-nieuw] { display:none !important; }
+.is-nieuw :is(#rb-account, #rb-orderregels, #rb-facturen) :is(.rb-ostrip, .rb-atool, .rb-otab, .rb-okaarten, .rb-apager, .rb-ameer) { display:none; }
 .rb-pbalk { position:fixed; left:12px; right:12px; bottom:12px; z-index:99; display:flex; flex-direction:column; align-items:flex-start; gap:6px; pointer-events:none; }
 .rb-pbalk > * { pointer-events:auto; }
 .rb-pbalk .rb-proto { position:static; transform:none; max-width:100%; }

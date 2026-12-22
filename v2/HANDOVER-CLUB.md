@@ -148,7 +148,7 @@ Everything else as in the B2B: tokens, order-type labels, status labels, hover r
 #### C-HDR-3 Saldo button left of the Account button
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** Order of the buttons on the right: saldo, Account, cart, with 4 px between them. The saldo button is a link to Clubgegevens: a coin-stack icon with a euro sign: 21 px with stroke-width 1.43 (the euro coin 2.1), from 900 px 22 px with stroke-width 1.5 (the euro coin 2.2). It draws as high as the person icon and with the line of the cart icon next to it (HDR-1) and the saldo without decimals, 14 px (13 px below 900 px), weight 700, colour `#387B2E`. No border, transparent background; background gray-1 `#F3F3F3` on hover, on tap and while its panel is open; focus ring 2 px black, offset 2 px. Padding 0 10 px and 6 px between icon and amount from 768 px; below 768 px padding 0 11 px 0 9 px. From 1200 px hover opens the saldo panel; below 1200 px there is no panel. A click or tap always opens Clubgegevens (C-SALDO-1). The panel itself is described with the saldo.
+- **Club:** Order of the buttons on the right: saldo, Account, cart, with 4 px between them; below 900 px 8 px between Account and cart (HDR-1). The saldo button is a link to Clubgegevens: a coin-stack icon with a euro sign: 21 px with stroke-width 1.43 (the euro coin 2.1), from 900 px 22 px with stroke-width 1.5 (the euro coin 2.2). It draws as high as the person icon and with the line of the cart icon next to it (HDR-1) and the saldo without decimals, 14 px (13 px below 900 px), weight 700, colour `#387B2E`. No border, transparent background; background gray-1 `#F3F3F3` on hover, on tap and while its panel is open; focus ring 2 px black, offset 2 px. Padding 0 10 px and 6 px between icon and amount from 768 px; below 768 px padding 0 11 px 0 9 px. From 1200 px hover opens the saldo panel; below 1200 px there is no panel. A click or tap always opens Clubgegevens (C-SALDO-1). The panel itself is described with the saldo.
 - **Copy:** sample `€ 2.744`; `aria-label` `Saldo € 2.744,00, naar Clubgegevens`
 - **Data:** The club's saldo (see the saldo section).
 - **Done when:** A club without saldo has no button (C-SALDO-1). The amount in the button equals the saldo on Clubgegevens, rounded display without decimals. A click or tap goes to Clubgegevens at every width.
@@ -204,8 +204,8 @@ Everything else as in the B2B: the logo, the search field and its panel (SEARCH-
 #### C-FOOT-4 Copyright line without company numbers
 - **Kind:** Different from B2B
 - **B2B:** `© 2026 Robey Sportswear BV, KvK 64958736, btw NL855921614B01` (numbers from 1200 px).
-- **Club:** `© 2026 Robey Sportswear BV` at every width. `Privacy` and `Algemene voorwaarden` stay.
-- **Copy:** `© 2026 Robey Sportswear BV`, `Privacy`, `Algemene voorwaarden`
+- **Club:** `© 2026 Robey Sportswear BV`, without the numbers at every width. As in the B2B the year shows from 1200 px and `Privacy` and `Algemene voorwaarden` from 768 px.
+- **Copy:** `© 2026 Robey Sportswear BV`, `© Robey Sportswear BV`, `Privacy`, `Algemene voorwaarden`
 - **Done when:** No KvK or btw number in the footer at any width.
 
 #### C-FOOT-5 Clover top right
@@ -401,9 +401,9 @@ The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) an
 #### C-CART-2 Switch to the other cart is a button
 - **Kind:** Different from B2B
 - **B2B:** An underlined text link "Wissel naar Productie (17)", 13 px `#5C5C5C` (CART-3).
-- **Club:** An outlined button directly after the order type label, 10 px from it: swap icon 15 px, then the name and piece count of the other cart. 13 px, weight 500, `#121212`, white background, border 1 px `#E4E4E4`, radius 6 px, height 26 px (the height of the label), padding `0 9px 0 7px`, 6 px between icon and text, no wrap; hover: border `#C4C4C4`, background `#F3F3F3`; tap area 44 px high (9 px extra above and below, invisible). Shown only when the other cart holds pieces; the count follows the quantities. `aria-label` starts with the visible text: "Wissel naar Productie, 30 stuks". A click shows the other cart, at the step that cart was in (each cart keeps its own step while the user is on the cart page), scrolled to the top. Both order type labels in the title have `min-width:6.2em` with centred text, so the button does not move when switching. Below 768 px the label and the button share the second line under the title, label first.
+- **Club:** An outlined button directly after the order type label, 10 px from it: swap icon 15 px, then the name and piece count of the other cart. 13 px, weight 500, `#121212`, white background, border 1 px `#E4E4E4`, radius 6 px, height 26 px (the height of the label), padding `0 9px 0 7px`, 6 px between icon and text, no wrap; hover: border `#C4C4C4`, background `#F3F3F3`; tap area 44 px high (9 px extra above and below, invisible). Shown only when the other cart holds pieces; the count follows the quantities. `aria-label` starts with the visible text: "Wissel naar Productie, 30 stuks". A click shows the other cart, at the step that cart was in (each cart keeps its own step while the user is on the cart page), scrolled to the top. Both order type labels in the title have `min-width:6.2em` with centred text, so the button does not move when switching. Below 768 px label and button wrap after the title, label first: after a short title the label stays on the first line and the button stands on the second.
 - **Copy:** `Wissel naar Productie (30)`, `Wissel naar Voorraad (120)`, `Wissel naar Productie, 30 stuks`, `Wissel naar Voorraad, 120 stuks`
-- **Done when:** With pieces in both carts the button shows the other cart's name and count and switches on click. With the other cart empty there is no button. At 375 px label and button stand on one line under the title.
+- **Done when:** With pieces in both carts the button shows the other cart's name and count and switches on click. With the other cart empty there is no button. At 375 px the button stands under the title and nothing is cut off.
 
 #### C-CART-3 Step line under the title
 - **Kind:** Club only
@@ -418,7 +418,7 @@ The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) an
   - Tap area: buttons have 12 px padding above and below with the same negative margin, so the row stays about 26 px high.
   - Below 768 px only the current step shows its name; the other names stay in the markup for screen readers (visually hidden) and those buttons are at least 44 px wide with the circle centred.
   - In the checkout stage all three steps show as done.
-  - After "Winkelwagen legen", and on an empty cart that is opened, the step row is not shown. While the user types every quantity down to 0 it stays.
+  - After "Winkelwagen legen" or removing the last article, and on an empty cart that is opened, the step row is not shown. While the user types every quantity down to 0 it stays.
 - **Copy:** `Stappen`, `Aantallen`, `Bedrukking`, `Overzicht`
 - **Done when:** In step 2 the first step shows a black ring, the second a filled black circle with bold name, the third a gray ring. At 375 px only the current step's name is visible and every step is still reachable by name with a screen reader.
 
@@ -436,7 +436,7 @@ The club cart is one page with three steps (Aantallen, Bedrukking, Overzicht) an
   - Button: text "Acties" plus a chevron 11 px; 13 px, weight 500, `#121212`, white, border 1 px `#E4E4E4`, radius 6 px, height 26 px, padding `0 8px 0 9px`, gap 6 px; hover border `#C4C4C4`, background `#F3F3F3`; tap area 44 px high. `aria-haspopup="true"`, `aria-label` "Acties voor de winkelwagen".
   - Menu: opens under the button (6 px gap), right-aligned; min-width 210 px, white, border 1 px `#E4E4E4`, radius 5 px, padding 6 px, shadow `0 14px 30px -12px rgba(18,18,18,.3)`. Entries 13 px, padding `8px 10px`, radius 3 px, hover background `#F3F3F3`: "Bewaar als conceptorder" (opens C-DRAFT-1), a 1 px `#E4E4E4` line with 6 px above and below, "Winkelwagen legen" in red `#D90606` (stays red on hover). Closes on a click outside and on a second click on the button.
   - "Winkelwagen legen" opens the confirmation of the B2B (CART-7) with the same texts; confirming empties only the cart in view and shows the emptied state of the B2B (CART-8), without step row, without Acties and without print or overview cards; that cart is back on step 1.
-  - Not shown in the checkout stage. On an empty cart it follows the step row (C-CART-3): not shown after "Winkelwagen legen"; still there while every quantity is typed down to 0, with "Bewaar als conceptorder" disabled (C-DRAFT-1).
+  - Not shown in the checkout stage. On an empty cart it follows the step row (C-CART-3): not shown after "Winkelwagen legen" or removing the last article; still there while every quantity is typed down to 0, with "Bewaar als conceptorder" disabled (C-DRAFT-1).
 - **Copy:** `Acties`, `Acties voor de winkelwagen`, `Bewaar als conceptorder`, `Winkelwagen legen`, `Winkelwagen leegmaken?`, `Alle artikelen in Winkelwagen (Voorraad) worden verwijderd. De andere winkelwagen blijft staan.`, `Alle artikelen in Winkelwagen (Productie) worden verwijderd. De andere winkelwagen blijft staan.`, `Annuleren`, `Ja, leegmaken`
 - **Done when:** Steps 1 to 3 show "Acties" on the step row with exactly two entries. Emptying the Voorraad cart from step 2 leaves the Productie cart and its print choices untouched.
 
@@ -498,7 +498,7 @@ Everything else as in the B2B.
 - **B2B:** Does not exist.
 - **Club:** Per allowed position one row: the letter in a square (20 × 20 px, border 1 px `#121212`, radius 2 px, 12 px weight 700; with a choice: black with a white letter), a `select`, and the price per piece.
   - Select: 228 px wide from 768 px, full width of the column below; height 40 px from 1200 px, 44 px below; 14 px (16 px below 1200 px); radius 3 px; padding `0 36px 0 12px` with a chevron right. Without a choice: border `#C4C4C4`, text `#5C5C5C`. With a choice: border and text `#121212`. Focus outline 2 px `#121212`, offset 2 px. `aria-label` "Plek A, borst links" (letter and position name).
-  - Options: "Geen" first, then only the kinds the template allows on that position, also a kind for which the dealer has set no price (C-PRINT-7). A per-article kind already chosen on another position of the same card is disabled and reads "Clublogo (al op A)". The two sponsor kinds may be chosen on several positions.
+  - Options: "Geen" first, then in this fixed order Clublogo, Sponsor één kleur, Sponsor multicolor, Naam, Rugnummer, Nummer, Initialen: only the kinds the template allows on that position, also a kind for which the dealer has set no price (C-PRINT-7). A per-article kind already chosen on another position of the same card is disabled and reads "Clublogo (al op A)". The two sponsor kinds may be chosen on several positions.
   - Price per piece after the select: 13 px `#5C5C5C`, a 56 px column (right-aligned below 768 px), empty while "Geen". Without a price it reads "Prijs in overleg" on two lines (line height 16 px).
   - From 1200 px the rows stand in two columns, front positions left and back positions right, 32 px apart. Below 1200 px the two groups are stacked with 8 px between them. Rows 4 px padding above and below.
 - **Copy:** `Geen`, `Clublogo`, `Sponsor één kleur`, `Sponsor multicolor`, `Naam`, `Rugnummer`, `Nummer`, `Initialen`, `Clublogo (al op A)`, `Plek A, borst links`, `€ 2,50`, `Prijs in overleg`
@@ -545,7 +545,7 @@ Everything else as in the B2B.
 #### C-PRINT-9 Button and count for names and numbers on the card
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** As soon as a card has at least one per-piece kind (Naam, Rugnummer, Nummer, Initialen), a block appears under the last column of lists, indented 30 px (aligned with the selects), 12 px above it: a black button (44 px high, 14 px weight 700, padding `0 18px`) that opens the dialog of C-PRINT-10, and under it the count.
+- **Club:** As soon as a card has at least one per-piece kind (Naam, Rugnummer, Nummer, Initialen), a block appears under the last column of lists, indented 30 px (aligned with the selects), 12 px above it: a black button (44 px high, 14 px weight 700, padding `0 18px`) that opens the dialog of C-PRINT-10, and the count to the right of it, 12 px apart. Where that does not fit, the count stands 8 px under the button.
   - Button label follows the chosen kinds: "Namen invullen", "Rugnummers invullen", "Nummers invullen", "Initialen invullen", "Namen en rugnummers invullen". Rule: Naam and Initialen are texts, Rugnummer and Nummer are numbers. One kind in a group gives its own plural ("Namen", "Initialen", "Rugnummers", "Nummers"); both kinds of a group give "Namen" or "Nummers"; a text and a number are joined with "en". The dialog title and the row in step 3 and on an order use the same words.
   - Count, 13 px `#5C5C5C`: with one kind "13 van 15 ingevuld", with two or more "13 van 15 volledig ingevuld" (a piece counts when every chosen field of that piece is filled). While at least one piece but not all are complete the count is a yellow label: background `#FFE9A8`, text `#4D3A00`, weight 600, padding `3px 8px`, radius 6 px.
   - An empty field means: nothing of that kind on that piece, and no cost for it. A field with only a dash means the same, but counts as filled in.
@@ -556,15 +556,15 @@ Everything else as in the B2B.
 - **Kind:** Club only
 - **B2B:** Does not exist.
 - **Club:** A modal dialog (`role="dialog"`, `aria-modal="true"`, focus stays inside, Esc closes). Below 768 px it fills the screen. From 768 px a white card 620 px wide, at most the viewport height minus 64 px, radius 10 px, shadow `0 24px 50px -16px rgba(18,18,18,.4)`, on a backdrop `rgba(18,18,18,.45)`.
-  - Head (padding `22px 24px 8px`; `16px 16px 8px` below 768 px): title 18 px weight 800, named after the kinds ("Namen", "Rugnummers", "Namen en rugnummers", ...); under it 13 px `#5C5C5C` the article, colour and piece count; then one line 14 px: "Wil je een item zonder naam of rugnummer? Laat het dan leeg." (with one kind: "zonder naam?" or "zonder rugnummer?"). Close button 44 × 44 px top right, `aria-label` "Sluiten".
+  - Head (padding `22px 24px 8px`; `16px 16px 8px` below 768 px): title 18 px weight 800, named after the kinds ("Namen", "Rugnummers", "Namen en rugnummers", ...); under it 13 px `#5C5C5C` the article, colour and piece count (`1 stuk` for one); then one line 14 px: "Wil je een item zonder naam of rugnummer? Laat het dan leeg." (with one kind: "zonder naam?" or "zonder rugnummer?"; with three: "zonder naam, nummer of rugnummer?"). Close button 44 × 44 px top right, `aria-label` "Sluiten".
   - Table (scrolls inside the dialog): a sticky header row "Maat" plus one column per chosen kind (13 px weight 600); then one row per piece, in size order, with the size (14 px weight 600) and one input per kind. Grid `56px repeat(k, 1fr)` with 8 px gap (first column 44 px below 768 px). Inputs: height 40 px, 16 px, border 1 px `#C4C4C4`, radius 3 px, padding `0 10px`; `aria-label` "Naam, maat 152".
-  - Text fields (Naam, Initialen): at most 20 characters. Number fields (Rugnummer, Nummer): `inputmode="numeric"`, digits only, at most 3.
+  - Text fields (Naam, Initialen): at most 20 characters. Number fields (Rugnummer, Nummer): `inputmode="numeric"`, digits only, at most 3, or one dash (C-PRINT-9). A phone keyboard with digits only has no dash; leaving the field empty means the same.
   - Enter moves to the same column one row down. Pasting from a spreadsheet fills from the focused field: a tab goes to the next column, a line break to the next row.
   - Footer (border-top 1 px `#E4E4E4`, padding `14px 24px`; `12px 16px` below 768 px): left the counts per kind, one per line, 13 px `#5C5C5C` ("2 van 15 namen", "2 van 15 rugnummers"); right the black button "Klaar" (48 px high).
   - Values are stored as typed, per piece, and survive closing, step changes and quantity changes of other sizes.
 - **Copy:** `Namen en rugnummers`, `Crossbar Shirt, White, 15 stuks`, `Wil je een item zonder naam of rugnummer? Laat het dan leeg.`, `Wil je een item zonder naam? Laat het dan leeg.`, `Wil je een item zonder rugnummer? Laat het dan leeg.`, `Maat`, `Naam`, `Rugnummer`, `Naam, maat 152`, `2 van 15 namen`, `2 van 15 rugnummers`, `Klaar`, `Sluiten`
 - **Data:** per piece of an order line: size plus name, number or initials, stored with the line.
-- **Done when:** 15 pieces give 15 rows. Pasting two columns of ten lines fills ten names and ten numbers. A letter typed in Rugnummer is refused. At 375 px the dialog covers the whole screen.
+- **Done when:** 15 pieces give 15 rows. Pasting two columns of ten lines fills ten names and ten numbers. A letter typed in Rugnummer is refused, a dash is accepted. At 375 px the dialog covers the whole screen.
 
 #### C-PRINT-11 Closing the dialog while partly filled
 - **Kind:** Club only
@@ -624,12 +624,12 @@ Everything else as in the B2B.
 - **Kind:** Different from B2B
 - **B2B:** "Afrekenen" opens the checkout, where the dealer places the order with the brand (KO-2).
 - **Club:** "Afronden" opens the platform checkout in the brand's style, for the cart in view only (Voorraad and Productie are sent separately). The club does not pay there: it sends the order to its dealer, who approves or rejects it. The content of the checkout is not fixed yet: Robey and the agency work it out together. What is certain:
-  - delivery: in consultation with the dealer (`Levering in overleg met <dealer>`); the club chooses no delivery option and no address;
+  - delivery: in consultation with the dealer (`Levering in overleg met <retailer>`); the club chooses no delivery option and no address;
   - payment: on the dealer's invoice, no payment method to choose;
   - at least these are in it: the use of saldo (C-SALDO-3), the reference, the desired delivery date, the club and a remark. Which other fields there are, and how all of them look, follows later;
   - the amounts of the cost summary (C-COST-1), print and service costs included;
   - the button "Bestelling versturen".
-  After sending: stock for a Voorraad order is held for 72 hours; weekends and public holidays count. The number of hours is a setting. If the dealer does not accept within that time the order expires, and the club can put it back in the cart from Orders with one click. The order appears in the club's Orders with the status "Ter goedkeuring" and at the dealer as a club order waiting for approval (HANDOVER-B2B CLUB-1 to CLUB-14; `Vervalt op` there is the same moment).
+  After sending: stock for a Voorraad order is held for 72 hours; weekends and public holidays count. The number of hours is a setting. If the dealer does not accept within that time the order expires, and the club can put it back in the cart from the page of that order (C-OD-12). The order appears in the club's Orders with the status "Ter goedkeuring" and at the dealer as a club order waiting for approval (HANDOVER-B2B CLUB-1 to CLUB-14; `Vervalt op` there is the same moment).
   The prototype has no checkout: it shows a placeholder (a dashed box, at most 640 px wide) with this content as a list and the link "Terug naar het overzicht"; cards, cost summary and Acties are hidden there. Do not build the placeholder.
 - **Copy:** `Bestelling versturen`
 - **Data:** the order number, issued by Shopify when the club sends the order; it stays the same after approval; the order is created as a draft order that is completed when the dealer approves; stock reservation until 72 hours after sending; the linked dealer of the club (name, address) as fixed delivery address; the reference, desired delivery date and remark stored with the order, and the person who was logged in (CLUB-6); print per line as information (C-PRINT-5, C-PRINT-7, C-PRINT-10); the print total and the service costs of the order, so every total shows what the club pays. The order the dealer places with Robey on approval holds the articles only; how the platform keeps the two apart is for the agency to work out (see "To verify on the platform").
@@ -692,7 +692,7 @@ Everything else as in the B2B.
 #### C-SALDO-1 Saldo button in the header
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** A button left of the account button, only for a club that has saldo: a coin-stack icon (line icon, `#121212`, 21 px) and the saldo in whole euros without decimals ("€ 2.744"), 14 px weight 700 from 900 px and 13 px below, colour `#387B2E`. No border and no background; hover and open state: background `#F3F3F3`; radius 10 px; padding and gap as C-HDR-3; height 48 px from 900 px, 40 px below; focus ring 2 px `#121212`. `aria-label` "Saldo € 2.744,00, naar Clubgegevens". Shown at every width, the word "saldo" is not on the button. The saldo is the sum of the club's sponsor credit and its kickback fee, both converted to club prices (C-DATA-2), and is the same on every page and in both carts.
+- **Club:** A button left of the account button, only for a club that has saldo: a coin-stack icon (line icon, `#121212`, 21 px, from 900 px 22 px: C-HDR-3) and the saldo in whole euros without decimals ("€ 2.744"), 14 px weight 700 from 900 px and 13 px below, colour `#387B2E`. No border and no background; hover and open state: background `#F3F3F3`; radius 10 px; padding and gap as C-HDR-3; height 48 px from 900 px, 40 px below; focus ring 2 px `#121212`. `aria-label` "Saldo € 2.744,00, naar Clubgegevens". Shown at every width, the word "saldo" is not on the button. The saldo is the sum of the club's sponsor credit and its kickback fee, both converted to club prices (C-DATA-2), and is the same on every page and in both carts.
   - At every width the button is a link to Clubgegevens; a tap never opens the panel.
   - From 1200 px: hover opens the panel (C-SALDO-2), which closes 220 ms after the pointer has left both button and panel. Below 1200 px there is no panel.
   - Without saldo (sponsor credit and kickback fee are both € 0,00, or the club has neither) nothing about the saldo shows: no button, no panel, no saldo in the mobile menu (C-HDR-6) and no card `Saldo` (C-DATA-1). When one of the two is € 0,00 or absent, only its row is left out, in the panel and on the card.
@@ -766,7 +766,7 @@ Status labels use the label component of the B2B (K13): 24 px high, padding 0 9 
 
 #### C-ACC-2 Pages the club does not get
 - **Kind:** Not in the Clublogin portal
-- **B2B:** Open orderregels (OR-1), Facturen (FAC-1 to FAC-3) with the credit notes (CN-1, CN-2), Mijn gegevens (MG-1 to MG-4), Mijn klanten for sales agents (SALES-4), and the Downloads pages.
+- **B2B:** Open orderregels (OR-1), Facturen (FAC-1 to FAC-3) with the credit notes (CN-1, CN-2), Mijn gegevens (MG-1 to MG-4), Clubinstellingen (CLUB-13), Mijn klanten for sales agents (SALES-4), and the Downloads pages.
 - **Club:** None of these pages exists for a club user. The club is not a debtor of Robey: the dealer invoices and delivers. Clubgegevens takes the place of Mijn gegevens (C-DATA-1). There is no Wisselen and no role other than club.
 - **Copy:** none
 - **Done when:** A club user gets no link to any of these pages, and opening their URL does not show them.
@@ -799,7 +799,7 @@ Everything else as in the B2B: side navigation (ACC-3), toolbar sizes (ACC-4), s
 
 #### C-ORD-1 Five statuses, the dealer's decision only
 - **Kind:** Different from B2B
-- **B2B:** `In behandeling`, `In productie`, `Deels verzonden`, `Verzonden`, `Geannuleerd` (K13), plus `Ter goedkeuring` and `Afgekeurd` on club orders (K13-CLUB).
+- **B2B:** `In behandeling`, `In productie`, `Deels verzonden`, `Verzonden`, `Geannuleerd` (K13), plus `Ter goedkeuring`, `Afgekeurd` and `Verlopen` on club orders (K13-CLUB).
 - **Club:** An order has one of five statuses. The club never sees a delivery status; delivery runs through the dealer.
   - `Ter goedkeuring`: yellow, background `#FFE9A8`, text `#4D3A00`. The order waits for the dealer. Dealer's side: the same status name and colours (CLUB-3, CLUB-4).
   - `Goedgekeurd`: green, background `#DBF0E1`, text `#103A24`. The dealer approved. It stays `Goedgekeurd` for the club from then on, unless the order is cancelled later (`Geannuleerd`). Dealer's side: the order continues as `In behandeling`, `In productie`, `Deels verzonden`, `Verzonden` (CLUB-11, CLUB-12) and carries the row `Goedgekeurd` with the same date.
@@ -813,7 +813,7 @@ Everything else as in the B2B: side navigation (ACC-3), toolbar sizes (ACC-4), s
 #### C-ORD-2 Columns and the amount
 - **Kind:** Different from B2B
 - **B2B:** Columns Order, Datum, Club (with a linked club), Referentie, Status, Stuks, Bedrag (excl. btw), arrow (ORD-1, CLUB-3).
-- **Club:** The same columns in the same order and build, without `Club` and without the label in the reference cell. Differences: `Referentie` is always filled (a reference is required when ordering), so the `–` placeholder does not occur; `Status` holds one of the five labels of C-ORD-1; `Bedrag` is the total incl. btw of C-ACC-5. The list shows no order type (it is in the heading above the articles on the detail page, C-OD-8) and no expiry date. The order number starts with `B2B` for an order Voorraad and with `VO` for an order Productie, here and everywhere else the number stands: `VO97980`. The whole row opens the detail page of that order.
+- **Club:** The same columns in the same order and build, without `Club` and without the label in the reference cell. Differences: `Referentie` is always filled (a reference is required when ordering), where the B2B leaves the cell empty without one; `Status` holds one of the five labels of C-ORD-1; `Bedrag` is the total incl. btw of C-ACC-5. The list shows no order type (it is in the heading above the articles on the detail page, C-OD-8) and no expiry date. The order number starts with `B2B` for an order Voorraad and with `VO` for an order Productie, here and everywhere else the number stands: `VO97980`. The whole row opens the detail page of that order.
 - **Copy:** `Order`, `VO97980`, `Datum`, `Referentie`, `Status`, `Stuks`, `Bedrag`
 - **Done when:** A waiting order shows no "vervalt" text in the list. The amount in the row equals `Totaal incl. btw` on its detail page.
 
@@ -822,7 +822,7 @@ Everything else as in the B2B: side navigation (ACC-3), toolbar sizes (ACC-4), s
 - **B2B:** Search, `Status` (Alle statussen, In behandeling, In productie, Deels verzonden, Verzonden, Geannuleerd), `Periode` (ACC-6, ORD-2).
 - **Club:** Search, `Status`, `Periode`; `Status` offers `Alle statussen`, `Ter goedkeuring`, `Goedgekeurd`, `Afgekeurd`, `Geannuleerd`, `Verlopen`, in this order. `Periode` and the search placeholder are those of the B2B; `Periode` lists every season in which the club has orders. Search matches on order number, reference, article name and article number, with or without the colour code (`RS5005` and `RS5005-502`), as in the B2B.
 - **Copy:** `Zoek op order, referentie of product`, `Status`, `Alle statussen`, `Ter goedkeuring`, `Goedgekeurd`, `Afgekeurd`, `Geannuleerd`, `Verlopen`, `Periode`, `Alle periodes`, `Laatste 3 maanden`, `Seizoen 26/27`, `Seizoen 25/26`, `Seizoen 24/25`
-- **Done when:** Choosing `Verlopen` leaves only expired orders and the button reads `Verlopen` with a black border. Searching `RS5005-502` lists the orders that contain that article in that colour.
+- **Done when:** Choosing `Verlopen` leaves only expired orders and the button reads `Verlopen` with a black border. A link to Orders in the navigation, the footer or on the home page then shows all orders again (ACC-6). Searching `RS5005-502` lists the orders that contain that article in that colour.
 
 #### C-ORD-4 Order card on mobile
 - **Kind:** Different from B2B
@@ -831,7 +831,7 @@ Everything else as in the B2B: side navigation (ACC-3), toolbar sizes (ACC-4), s
 - **Copy:** `Order B2B98903`, `2 dec 2026`, `48 stuks`
 - **Done when:** At 375 px a waiting order shows the yellow label `Ter goedkeuring` on its card and no expiry date.
 
-Everything else as in the B2B.
+Everything else as in the B2B: the page of a club without orders, with only the title and `Je hebt nog geen orders.` (ACC-12), the gray header row (K12), selecting text in a row with the mouse (ACC-13).
 
 ### Order detail (prototype screens: `orderwacht`, `order`, `orderaf`, `orderverlopen`, `ordergeannuleerd`)
 
@@ -871,8 +871,8 @@ Everything else as in the B2B.
 - **Kind:** Different from B2B
 - **B2B:** No message on an ordinary order; the dealer's club order has the line and the reason block of CLUB-5 and CLUB-11.
 - **Club:** Directly under the header, above the gray block, one message with `role="status"`.
-  - `Ter goedkeuring`, `Goedgekeurd`, `Verlopen`, `Geannuleerd`: one line, the component of CLUB-5: info icon 16 px, 8 px gap, text 14 px `#5C5C5C`, line-height 1.5, no background; 20 px above it, and from 1200 px 28 px below it.
-  - `Afgekeurd`: a gray block, the component of the rejected state in CLUB-11: background `#F3F3F3`, radius 3 px, padding `14px 16px`, 14 px, line-height 1.5; a heading in weight 600 on its own line naming the dealer, under it the dealer's reason between curly quotes; from 1200 px 16 px below it.
+  - `Ter goedkeuring`, `Goedgekeurd`, `Verlopen`, `Geannuleerd`: one line, the component of CLUB-5: info icon 16 px, 8 px gap, text 14 px `#5C5C5C`, line-height 1.5, no background; 22 px above it (26 px from 1340 px) and 22 px below it (28 px from 1200 px).
+  - `Afgekeurd`: a gray block, the component of the rejected state in CLUB-11: background `#F3F3F3`, radius 3 px, padding `14px 16px`, 14 px, line-height 1.5; a heading in weight 600 on its own line naming the dealer, under it the dealer's reason between curly quotes; the same space above it, and below it 22 px (16 px from 1340 px).
   - Right after the club cancels a waiting order, the waiting line is replaced by the cancelled line on the same page.
   - An order that was cancelled after approval has its own line (not in the prototype).
 - **Copy:** `Je ontvangt een e-mail zodra Voetbalshop Amersfoort je bestelling heeft goedgekeurd of afgekeurd.`, `Voetbalshop Amersfoort laat je weten wanneer de bestelling klaar is.`, `Voetbalshop Amersfoort heeft deze bestelling niet binnen 72 uur beoordeeld. Zet hem terug in je winkelwagen en verstuur hem opnieuw.`, `Voetbalshop Amersfoort heeft bericht gekregen van de annulering. Iets aanpassen? Zet hem terug in je winkelwagen en verstuur hem opnieuw.`, `Deze bestelling is na de goedkeuring geannuleerd. Vragen? Neem contact op met Voetbalshop Amersfoort.`, `Reden van Voetbalshop Amersfoort` (pattern for the reason: the text between `“` and `”`)
@@ -894,13 +894,13 @@ Everything else as in the B2B.
 #### C-OD-6 Rows of Ordergegevens per status
 - **Kind:** Different from B2B
 - **B2B:** `Ordernummer`, `Referentie`, `Klantnummer`, `Orderdatum` (OD-3); on a club order `Ordernummer`, `Referentie`, `Besteld`, one status row, `Gewenste levering` (CLUB-6).
-- **Club:** The rows of CLUB-6, in this order: `Ordernummer`, `Referentie`, `Besteld`, one decision row, `Gewenste levering` (only when the club gave a date). No name of a person in any row (logins are per person, C-DATA-6; showing who ordered is not designed). The decision row per status:
-  - `Ter goedkeuring`: `Vervalt op`, day, month and time (`5 dec, 15:00`). It is 72 hours after `Besteld`, weekends and public holidays included, and the same moment as `Vervalt op` on the dealer's side (CLUB-6). `Besteld` shows date and time (`2 dec 2026, 15:00`).
+- **Club:** The rows of CLUB-6, in this order: `Ordernummer`, `Referentie`, `Besteld` (always date and time), one decision row, `Gewenste levering` (only when the club gave a date). No name of a person in any row (logins are per person, C-DATA-6; showing who ordered is not designed). The decision row per status:
+  - `Ter goedkeuring`: `Vervalt op`, day, month and time (`5 dec, 15:00`). It is 72 hours after `Besteld`, weekends and public holidays included, and the same moment as `Vervalt op` on the dealer's side (CLUB-6).
   - `Goedgekeurd`: `Goedgekeurd` with the date (`28 aug 2026`), the same date as on the dealer's side.
   - `Afgekeurd`: `Afgekeurd` with the date (`29 okt 2026`), the same date as on the dealer's side.
-  - `Verlopen`: `Verlopen` with date and time (`1 dec 2026, 14:20`); `Besteld` shows date and time (`28 nov 2026, 14:20`).
+  - `Verlopen`: `Verlopen` with date and time (`1 dec 2026, 14:20`).
   - `Geannuleerd`: `Geannuleerd` with the date (`3 dec 2026`). When the club cancels, the row `Vervalt op` is replaced by this row; after approval it replaces the row `Goedgekeurd`.
-- **Copy:** `Ordernummer`, `Referentie`, `Besteld`, `Vervalt op`, `Goedgekeurd`, `Afgekeurd`, `Verlopen`, `Geannuleerd`, `Gewenste levering`
+- **Copy:** `Ordernummer`, `Referentie`, `Besteld`, `2 dec 2026, 15:00`, `Vervalt op`, `Goedgekeurd`, `Afgekeurd`, `Verlopen`, `Geannuleerd`, `Gewenste levering`
 - **Data:** ordered at (date and time), expires at, approved at, rejected at, expired at, cancelled at, desired delivery date.
 - **Done when:** An order placed on Wednesday 2 dec at 15:00 shows `Vervalt op 5 dec, 15:00`, and the dealer sees the same moment. Exactly one decision row shows per order.
 
@@ -914,7 +914,7 @@ Everything else as in the B2B.
 #### C-OD-8 Article cards: one per article and colour
 - **Kind:** Different from B2B
 - **B2B:** One card per article with the article number and under it `Stukprijs` and `Adviesprijs` (K22-CART), a colour row per colour with row totals, and below 768 px collapsed colour rows with size chips (K1-ORDER, OD-9).
-- **Club:** Under the heading `Artikelen (Voorraad)` or `Artikelen (Productie)`, without a label and without the piece count (as OD-6 of `HANDOVER-B2B`, 12 px between heading and first card; a portal without order types shows `Artikelen`) one card per article and colour, 20 px apart. Card: background `#F3F3F3`; below 768 px padding 16 px, radius 10 px; from 768 px padding `16px 18px`, border 1 px `#E4E4E4`, radius 5 px; from 900 px padding `18px 24px`. Head: photo 44 × 55 px, product name (15 px 700; 17 px from 768 px), under it `CM78500-100, Groen/Wit` (article number, colour code, colour name; 12 px `#5C5C5C`), and on the right the amount of this colour at club price incl. btw (15 px 800; 18 px from 768 px, 20 px from 900 px). No piece price, no purchase price and no piece count in the head. Under the head a white panel (border 1 px `#E4E4E4`, radius 5 px, 14 px above it, 16 px from 768 px) with rows separated by a 1 px `#E4E4E4` line. A row: label (13 px `#5C5C5C`) and content (14 px); below 768 px label above content, padding 16 px; from 768 px a fixed 96 px label column, 16 px gap, padding `18px 20px`, baseline-aligned. Rows in this order: `Aantal` (C-OD-9), `Bedrukking` and the names row (C-OD-10). The same card at every width; nothing collapses on mobile.
+- **Club:** Under the heading `Artikelen (Voorraad)` or `Artikelen (Productie)`, without a label and without the piece count (as OD-6 of `HANDOVER-B2B`, 12 px between heading and first card) one card per article and colour, 20 px apart. Card: background `#F3F3F3`; below 768 px padding 16 px, radius 10 px; from 768 px padding `16px 18px`, border 1 px `#E4E4E4`, radius 5 px; from 900 px padding `18px 24px`. Head: photo 44 × 55 px, product name (15 px 700; 17 px from 768 px), under it `CM78500-100, Groen/Wit` (article number, colour code, colour name; 12 px `#5C5C5C`), and on the right the amount of this colour at club price incl. btw (15 px 800; 18 px from 768 px, 20 px from 900 px). No piece price, no purchase price and no piece count in the head. Under the head a white panel (border 1 px `#E4E4E4`, radius 5 px, 14 px above it, 16 px from 768 px) with rows separated by a 1 px `#E4E4E4` line. A row: label (13 px `#5C5C5C`) and content (14 px); below 768 px label above content, padding 16 px; from 768 px a fixed 96 px label column, 16 px gap, padding `18px 20px`, baseline-aligned. Rows in this order: `Aantal` (C-OD-9), `Bedrukking` and the names row (C-OD-10). The same card at every width; nothing collapses on mobile.
 - **Copy:** `Artikelen (Voorraad)`, `Artikelen (Productie)`, `BSC 68 Home LS`, `CM78500-100, Groen/Wit`, `Aantal`
 - **Done when:** An article ordered in two colours shows two cards, each with its own amount. The amounts of all cards add up to `Subtotaal`.
 
@@ -946,9 +946,9 @@ Everything else as in the B2B.
 #### C-OD-12 Opnieuw in winkelwagen
 - **Kind:** Different from B2B
 - **B2B:** The black button on every status puts all quantities of the order in the cart of its order type, with the dialog Toevoegen or Vervangen when that cart is not empty (ORDER-1).
-- **Club:** The same flow and dialog, on `Goedgekeurd`, `Afgekeurd`, `Verlopen` and `Geannuleerd` only. It puts back the quantities and also the print per article and colour, the sponsor names and the names and numbers per piece (not in the prototype). Prices and stock are those of that moment. A quantity above the maximum that can be ordered at that moment (B6 in `HANDOVER-B2B`: stock plus incoming; Productie has no maximum) goes down to that maximum, and the last names and numbers of that size are dropped; the cart names the articles and sizes that changed (how it looks is not designed). Afterwards the user is on step 1 of that cart with the gray message; for an order the first line reads `Order <number> staat weer in je winkelwagen` (placed or replaced) or `Order <number> is toegevoegd aan je winkelwagen` (added), for an order of type Voorraad followed by the stock sentence.
+- **Club:** The same flow and dialog, on `Goedgekeurd`, `Afgekeurd`, `Verlopen` and `Geannuleerd` only. It puts back the quantities and also the print per article and colour, the sponsor names and the names and numbers per piece (not in the prototype). With Toevoegen, an article and colour that is already in the cart stays one card: the quantities per size are added up, and the print that is in the cart also applies to the added pieces; the print of the order is dropped for that card. Prices and stock are those of that moment. A quantity above the maximum that can be ordered at that moment (B6 in `HANDOVER-B2B`: stock plus incoming; Productie has no maximum) goes down to that maximum, and the last names and numbers of that size are dropped; the cart names the articles and sizes that changed (how it looks is not designed). Afterwards the user is on step 1 of that cart with the gray message; for an order the first line reads `Order <number> staat weer in je winkelwagen` (placed or replaced) or `Order <number> is toegevoegd aan je winkelwagen` (added), for an order of type Voorraad followed by the stock sentence.
 - **Copy:** `Opnieuw in winkelwagen`, `Er ligt al iets in je winkelwagen`, `In je winkelwagen Voorraad liggen 28 stuks. Voeg order B2B98702 eraan toe, of vervang de winkelwagen ermee.`, `Toevoegen`, `Vervangen`, `Order B2B98702 staat weer in je winkelwagen`, `Order B2B98702 is toegevoegd aan je winkelwagen`, `Controleer de aantallen, want de voorraad kan inmiddels veranderd zijn.`, `Sluiten`
-- **Done when:** After putting back a rejected order, step 2 of the cart shows the print choices and names of that order. The message contains the word `weer` when the cart was empty or replaced.
+- **Done when:** After putting back a rejected order, step 2 of the cart shows the print choices and names of that order. The message contains the word `weer` when the cart was empty or replaced. Toevoegen of an order with Crossbar Shirt White and a logo on A, to a cart with the same shirt and a sponsor on B, gives one card with the sum of the quantities and only the sponsor on B.
 
 #### C-OD-13 Cost summary of a club order
 - **Kind:** Different from B2B
@@ -986,33 +986,33 @@ Everything else as in the B2B.
 
 #### C-CONCEPT-3 Empty state names Acties
 - **Kind:** Different from B2B
-- **B2B:** `Je hebt geen conceptorders. Bewaar een winkelwagen met Bewaar als conceptorder.` (CONCEPT-6).
-- **Club:** Same behaviour and style, other text.
-- **Copy:** `Je hebt geen conceptorders. Bewaar een winkelwagen via Acties, Bewaar als conceptorder.`
-- **Done when:** Deleting the last draft shows this line and no toolbar.
+- **B2B:** `Je hebt geen conceptorders. Vul je winkelwagen en klik op “Bewaar als conceptorder”.` (CONCEPT-6).
+- **Club:** Same behaviour and style, other text, the same at every width.
+- **Copy:** `Je hebt geen conceptorders. Vul je winkelwagen en kies Acties, “Bewaar als conceptorder”.`
+- **Done when:** Deleting the last draft shows only the title and this line: no toolbar, no column headings, no pager. Opening Conceptorders again from the footer, the panel or the side navigation shows the same.
 
-#### C-CONCEPT-4 No proposals from sales, no Mailen dialog
+#### C-CONCEPT-4 No drafts of a sales agent, no Mailen, no Download afbeeldingen
 - **Kind:** Not in the Clublogin portal
-- **B2B:** A draft made by sales is a proposal with `(Robey)` and the label `Voorstel van sales` (CONCEPT-7); `Mailen` opens a dialog that sends the draft as pdf (CONCEPT-12); `Download afbeeldingen` on the detail page (CONCEPT-13).
-- **Club:** Only the club makes drafts. There is no proposal, no `(Robey)`, no label `Voorstel van sales`, no dialog `Conceptorder mailen` and no `Download afbeeldingen`. Every draft of the cart's order type can be overwritten from the save dialog.
+- **B2B:** A sales agent can save a draft for a customer; it is an ordinary draft of that customer (CONCEPT-7). `Mailen` opens a dialog that sends the draft as pdf (CONCEPT-12); `Download afbeeldingen` on the detail page (CONCEPT-13).
+- **Club:** Only the club makes drafts. There is no dialog `Conceptorder mailen` and no `Download afbeeldingen`. Every draft of the cart's order type can be overwritten from the save dialog.
 - **Copy:** none
 - **Done when:** None of these strings appears for a club user.
 
-Everything else as in the B2B (search, pager, order of the list, the green message after saving).
+Everything else as in the B2B (search, pager, order of the list, the gray header row, selecting text in a row, the green message after saving).
 
 ### Draft order detail (prototype screen: `concept`)
 
 #### C-CONCEPT-5 Heading with amount, Acties and In winkelwagen
 - **Kind:** Different from B2B
-- **B2B:** Title with the label `Concept` or `Voorstel van sales`, under it the amount excl. btw and the pieces; `Acties` with Mailen, Download pdf, Download csv, Download afbeeldingen, Verwijderen; black button `In winkelwagen` (CONCEPT-8).
+- **B2B:** Title with the label `Concept`, under it the amount excl. btw and the pieces; `Acties` with Mailen, Download pdf, Download csv, Download afbeeldingen, Verwijderen; black button `In winkelwagen` (CONCEPT-8).
 - **Club:** Back link `Conceptorders`; breadcrumb `Home / Account / Conceptorder`. Title: the name of the draft with the gray label `Concept` (`#DCDCDC`, `#333333`). Under the title the total incl. btw and the pieces, as on an order (C-OD-2). `Acties`: `Delen` (C-ACC-4), `Download pdf`, `Download csv`, line, `Verwijderen` (red). The black button `In winkelwagen` as in the B2B.
 - **Copy:** `Conceptorders`, `Conceptorder`, `Concept`, `€ 1.390,65`, `incl. btw`, `45 stuks`, `Acties`, `Delen`, `Download pdf`, `Download csv`, `Verwijderen`, `In winkelwagen`
 - **Done when:** The amount under the title equals the amount of the draft in the list. `Acties` has four entries on a device with a share sheet and three without.
 
 #### C-CONCEPT-6 Data block: Aangemaakt, Levering via
 - **Kind:** Different from B2B
-- **B2B:** Gray block with Aangemaakt (date and `door <naam>`), Gewijzigd, Toelichting (CONCEPT-11).
-- **Club:** The same gray block (three equal columns from 768 px, the third empty; stacked below; headings 14 px 600 black) with `Aangemaakt` (date only) and `Levering via` (the dealer's name and each address line on its own line). No `Ordertype` (it is in the heading above the articles, C-CONCEPT-7), no `Gewijzigd`, no `Toelichting`, no name of a person. The information line above the block is that of the B2B, including the stock sentence for a Voorraad draft only.
+- **B2B:** Gray block with Aangemaakt (date and `door <naam>`) and Gewijzigd (CONCEPT-11).
+- **Club:** The same gray block (three equal columns from 768 px, the third empty; stacked below; headings 14 px 600 black) with `Aangemaakt` (date only) and `Levering via` (the dealer's name and each address line on its own line). No `Ordertype` (it is in the heading above the articles, C-CONCEPT-7), no `Gewijzigd`, no name of a person. The information line above the block is that of the B2B, including the stock sentence for a Voorraad draft only.
 - **Copy:** `Aanpassen of bestellen? Zet hem dan in je winkelwagen.`, `De voorraad kan inmiddels veranderd zijn.`, `Aangemaakt`, `Levering via`
 - **Data:** linked dealer: name and address.
 - **Done when:** The block shows exactly these two fields; a Productie draft shows the information line without the stock sentence.
@@ -1025,17 +1025,10 @@ Everything else as in the B2B (search, pager, order of the list, the green messa
 - **Data:** per draft: besides the quantities, the print options per article and colour and the names and numbers per piece.
 - **Done when:** A draft saved from a cart with print shows the same print lines as step 3 of that cart, and its `Totaal incl. btw` equals the amount in the list.
 
-#### C-CONCEPT-8 Delete dialog without colleagues
-- **Kind:** Different from B2B
-- **B2B:** `<naam> wordt verwijderd, ook voor je collega’s. Dit kun je niet ongedaan maken.` (CONCEPT-10).
-- **Club:** The same dialog and buttons; the text does not mention colleagues.
-- **Copy:** `Conceptorder verwijderen?`, `wordt verwijderd. Dit kun je niet ongedaan maken.` (preceded by the name in bold), `Terug`, `Ja, verwijderen`
-- **Done when:** The dialog text reads `<naam> wordt verwijderd. Dit kun je niet ongedaan maken.`
-
 #### C-CONCEPT-9 In winkelwagen also restores print and names
 - **Kind:** Different from B2B
 - **B2B:** `In winkelwagen` places the saved quantities in the cart of the draft's order type, with Toevoegen or Vervangen when that cart is not empty (CONCEPT-9).
-- **Club:** The same flow, dialog and messages. Besides the quantities it restores the print choices, sponsor names and names and numbers of the draft (not in the prototype, which restores the quantities only). Stock, quantities, names and numbers are updated to that moment by the rule of C-OD-12. The user lands on step 1 of that cart.
+- **Club:** The same flow, dialog and messages. Besides the quantities it restores the print choices, sponsor names and names and numbers of the draft (not in the prototype, which restores the quantities only). Stock, quantities, names and numbers are updated to that moment, and with Toevoegen the print of an article that is already in the cart is kept, both by the rules of C-OD-12. The user lands on step 1 of that cart.
 - **Copy:** `In winkelwagen`, `Er ligt al iets in je winkelwagen`, `In je winkelwagen Voorraad liggen 28 stuks. Voeg JO13 trainingskleding eraan toe, of vervang de winkelwagen ermee.`, `Toevoegen`, `Vervangen`, `JO13 trainingskleding staat in je winkelwagen`, `JO13 trainingskleding is toegevoegd aan je winkelwagen`, `Controleer de aantallen, want de voorraad kan inmiddels veranderd zijn.`
 - **Done when:** After `In winkelwagen` on a draft with a number print, step 2 of the cart shows that print and the numbers.
 
@@ -1046,7 +1039,7 @@ Everything else as in the B2B.
 #### C-DATA-1 Clubgegevens: three cards
 - **Kind:** Different from B2B
 - **B2B:** Page `Mijn gegevens` with three cards: Bedrijf, Adressen, Accountmanager (MG-1).
-- **Club:** The page is called `Clubgegevens` in the navigation, title and breadcrumb. Three cards under each other, also on desktop, in this order: `Saldo`, `Totalen` (C-DATA-5), `Club`. Without saldo the card `Saldo` is left out (C-SALDO-1). Everything on the page is read-only and comes from Salesforce; the club asks its dealer or Robey for a change, outside the portal. Card and list are those of MG-1: label and value on one line, label column fixed at 160 px with a 24 px gap (148 px and 12 px below 768 px, so the longest label stays on one line), 6 px between rows, label 14 px weight 400 `#5C5C5C`, value 14 px black; the values of all cards start at the same x-position.
+- **Club:** The page is called `Clubgegevens` in the navigation, title and breadcrumb. Three cards under each other, also on desktop, in this order: `Saldo`, `Totalen` (C-DATA-5), `Club`. Without saldo the card `Saldo` is left out (C-SALDO-1). Everything on the page is read-only. The card `Club` and the balances of the saldo come from Salesforce, `Totalen` is calculated from the orders (C-DATA-5); the club asks its dealer or Robey for a change, outside the portal. Card and list are those of MG-1: label and value on one line, label column fixed at 160 px with a 24 px gap (148 px and 12 px below 768 px, so the longest label stays on one line), 6 px between rows, label 14 px weight 400 `#5C5C5C`, value 14 px black; the values of all cards start at the same x-position.
 - **Copy:** `Clubgegevens`, `Saldo`, `Totalen`, `Club`
 - **Done when:** The page of a club with saldo shows exactly these three cards, `Saldo` first; without saldo it shows `Totalen` and `Club`. There is no link or button to change anything.
 
@@ -1108,11 +1101,11 @@ Everything else as in the B2B.
 
 ## Prototype only: do not adopt
 
-The chapter with this name in `HANDOVER-B2B` applies to the club prototype wherever it has the same element: one file without URLs, images inside the file, the width indicator, the five product pages that every tile opens, invented stock, deliveries and EAN, header search from a fixed list, catalogue filters and paging, downloads that do nothing, and header and footer links without a destination. The list below is what is specific to the club prototype. None of the values named here is a specification.
+The chapter with this name in `HANDOVER-B2B` applies to the club prototype wherever it has the same element: one file without URLs, images inside the file, the five product pages that every tile opens, invented stock, deliveries and EAN, header search from a fixed list, catalogue filters and paging, downloads that do nothing, and header and footer links without a destination. The list below is what is specific to the club prototype. None of the values named here is a specification.
 
 **Prototype tooling**
 
-- **No role switch and no login.** The prototype is always one club with one dealer; there is no login screen.
+- **No login.** The prototype is always one club with one dealer; there is no login screen.
 
 **State**
 
@@ -1121,11 +1114,12 @@ The chapter with this name in `HANDOVER-B2B` applies to the club prototype where
 
 **Navigation that points to the same example**
 
-- **Season totals.** Built once from the rows of the example list; the split between `Artikelen` and `Bedrukking` is an example figure. Real: calculated from all orders of the club.
+- **Season totals.** Built once from the rows of the example list; the split between `Artikelen na korting` and `Bedrukking` is an example figure. Real: calculated from all orders of the club.
 - **Order detail.** There are five examples, one per status. A row opens the example of its status, so all 34 approved rows open order B2B98702, and number, reference, date, pieces and amount of a row differ from the page it opens. Real: each row opens its own order.
+- **Order of type Productie.** The five examples are all of type Voorraad. Real: an order Productie has a number with `VO`, the heading `Artikelen (Productie)` and blue lines in the size cells.
 - **Draft order detail.** There is one example. A draft saved in the prototype opens that same page with its own name, date, order type, pieces and amount, but with the articles, print and cost summary of the example. Real: each draft shows its own content.
 - **Home page.** `1 bestelling wacht op goedkeuring` and its expiry line are fixed text and the block opens Orders. Real: counted from the orders.
-- **States of the home page.** A club that has not ordered yet (C-HOME-7) and a club without a waiting order (C-HOME-2) cannot be called up.
+- **States of the home page.** A club without a waiting order (C-HOME-2) cannot be called up. A club that has not ordered yet (C-HOME-7) keeps the example cart, draft order and saldo of the example club, and its row holds the first twelve articles of the Clubcollectie. Real: its own data and all articles.
 - **Saldo panel.** The total stands first in the HTML and is moved down with CSS. Real: the markup order of C-SALDO-2.
 - **Mobile menu.** `Klantenservice` and `Retourneren` point to a screen that is not in the file. Real: their own pages.
 
@@ -1139,7 +1133,7 @@ The chapter with this name in `HANDOVER-B2B` applies to the club prototype where
 - **Print.** Which positions an article has, what may be printed where, and the prices per piece (logo, sponsor in one colour or multicolor per size, name, back number, number, initials) are constants in the script, the same for every club. The sponsor name is an example. Real: the print template of the article and the print prices of the club.
 - **Players.** Names and numbers on orders come from one fixed list of sixteen players, handed out in size order on every order; initials are derived from those names. No example article has more than sixteen pieces. Real: what the club typed per piece.
 - **Orders list.** Only the five example rows have the pieces and amount of their detail page; the other rows have free numbers. Real: counted.
-- **Order dates.** `Besteld` shows a time on two examples and not on the other three; `Gewenste levering` is filled on two examples. Real: one format, from the order.
+- **Order dates.** `Besteld` shows a time on two examples and not on the other three; `Gewenste levering` is filled on two examples. Real: always date and time (C-OD-6).
 - **Rejection reason.** The quoted reason on the rejected order is example text. Real: what the dealer typed.
 - **Club and dealer prototype do not match.** The club orders in the dealer prototype (other numbers, dates, pieces and amounts) are not the orders of the club prototype. Real: one order, two views.
 
@@ -1165,6 +1159,8 @@ Fields and sources the B2B portal does not have. One line each: what, and where 
 - **Club discount percentage.** Shows: in every price; in the conversion of the saldo (C-DATA-2); in `Clubprijs` on the dealer's club order (CLUB-8). Not applied to outlet articles.
 - **Saldo.** Sponsor credit and kickback fee, both at retail price incl. btw, and the valid-until date. The sponsor credit comes from Salesforce and is added on 1 July; the kickback fee is a percentage of the product turnover of the club's Ledenshop and is added on 1 January and 1 July. What is left of both expires on 30 June. A club without a running contract has € 0,00, not an error; the portal then shows nothing about the saldo (C-SALDO-1). Shows: saldo button and panel in the header, mobile menu, card `Saldo` on Clubgegevens; the part used on an order: order detail (C-OD-13), card `Totalen` (C-DATA-5), the dealer's club order (CLUB-8).
 - **Club collection.** The list of this club: its own club articles plus a small selection of catalogue articles and accessories, each with one colour code, that the club uses or reorders often. Shows: page Clubcollectie, search, `Meest besteld` on the home page.
+- **Sold out for good.** Per size: sold out and no delivery coming, as distinct from sold out with a delivery coming. Shows: the gray cell and its size panel (C-CELL-2).
+- **Season totals.** Per club and season, from the approved orders. Shows: the card `Totalen` (C-DATA-5).
 - **Print template per article.** Set by Robey: the positions (letter, front or back, small or large) and what may be printed on each. Shows: the drawing and the choice lists in step 2 of the cart.
 - **Print prices per club.** Set by the dealer: nine default prices for all his clubs (logo, name, back number, number, initials, and a sponsor in one colour and multicolor per size), and per club the ones that differ. A kind without a price can be chosen and is `Prijs in overleg` (C-PRINT-7). Shows: step 2 and 3 of the cart, order and draft order (C-OD-10), the dealer's club order (CLUB-7).
 - **Print on an order line.** Per article and colour: the chosen option per position, the sponsor text, and per piece the name, number or initials. Print is paid to the dealer, not to Robey: it counts in the total of the club and not in the purchase order of the dealer. Shows: order, draft order, dealer's club order, pdf.
@@ -1210,7 +1206,7 @@ Build what the items say; these points can change them.
 - **Using saldo in the checkout.** The rules are in C-SALDO-3.
 - **The checkout and what follows it.** Robey and the agency work it out together. Step 4 is a placeholder; there is no page for an order that was just sent.
 - **The e-mails to the club:** sent, approved, rejected.
-- **Empty states:** a club without a contract or dealer, the page Orders of a club without orders.
+- **Empty states:** a club without a contract or dealer.
 - **Print templates:** the drawing for Jas, and an article with one position.
 - **The layout of the pdf** of an order and a draft order. The content is in CLUB-4, on the club's pdf with the amounts of C-OD-13 and C-OD-14.
 - **Logging in** as a club (per person: own e-mail address with a one-time code).

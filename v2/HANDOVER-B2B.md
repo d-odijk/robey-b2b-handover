@@ -162,7 +162,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A white button with a gray-2 border showing the person icon, the user's first name and an arrow.
-- **Becomes:** The button shows the name of the company (shop) the user is ordering for. No border and a transparent background; on hover, while pressed and while the account panel is open: background gray-1, still no border. Text 13 px weight 600 (14 px from 900), at most 170 px wide, cut off with an ellipsis; the full name is in the account panel. Up to 767 px only the icon is visible and the name stays in the markup for screen readers. The person icon draws smaller within its box than the cart icon, so its box is larger and its stroke thinner, to look as large and as heavy as the cart next to it: 22 px with stroke-width 1.36 (cart 20 px, 1.5), from 900 px 24 px with stroke-width 1.375 (cart 22 px, 1.5). Both strokes then draw equally thick. The arrow shows from 900 px as before. The gap between the header buttons is 4 px at every width. For a sales agent it is the agent's own name after logging in and the name of the customer after choosing one (SALES-3). The first name stays in the home page greeting only.
+- **Becomes:** The button shows the name of the company (shop) the user is ordering for. No border and a transparent background; on hover, while pressed and while the account panel is open: background gray-1, still no border. Text 13 px weight 600 (14 px from 900), at most 170 px wide, cut off with an ellipsis; the full name is in the account panel. Up to 767 px only the icon is visible and the name stays in the markup for screen readers. The person icon draws smaller within its box than the cart icon, so its box is larger and its stroke thinner, to look as large and as heavy as the cart next to it: 22 px with stroke-width 1.36 (cart 20 px, 1.5), from 900 px 24 px with stroke-width 1.375 (cart 22 px, 1.5). Both strokes then draw equally thick. The arrow shows from 900 px as before. The gap between the account button and the cart button is 4 px from 900 px and 8 px below that. For a sales agent it is the agent's own name after logging in and the name of the customer after choosing one (SALES-3). The first name stays in the home page greeting only.
 - **Copy:** `Voetbalshop Amersfoort` (example of a company name)
 - **Done when:** The button shows the company name, not the first name. At 375 px only the icon shows. At every width the person looks as large as the cart next to it. A long name ends in an ellipsis at 170 px.
 
@@ -170,7 +170,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A gold button with the cart icon, the number of pieces in brackets and an arrow.
-- **Becomes:** An icon button 44 px wide (height unchanged: 40 px, 48 px from 900) with a transparent background and no border; the cart icon is black. Hover and while the minicart is open: background gray-1. No brackets, no arrow. The total number of pieces of both carts sits in a badge: positioned 3 px from the top and starting 6 px right of the button's centre, height 18 px, min-width 18 px, padding 0 5 px, radius 6 px, black background, white text 11 px weight 700 with tabular figures, and a 2 px ring in the colour behind it (white, gray-1 on hover or open). Up to 899 px the button has 14 px margin on the right. Gold is not used in the header. The button's accessible name includes the count.
+- **Becomes:** An icon button 44 px wide (height unchanged: 40 px, 48 px from 900) with a transparent background and no border; the cart icon is black. Hover and while the minicart is open: background gray-1. No brackets, no arrow. The total number of pieces of both carts sits in a badge: positioned 3 px from the top and starting 6 px right of the button's centre, height 18 px, min-width 18 px, padding 0 5 px, radius 6 px, black background, white text 11 px weight 700 with tabular figures, and a 2 px ring in the colour behind it (white, gray-1 on hover or open). Up to 899 px the button has 14 px margin on the right. Gold is not used in the header. With both carts empty the badge stays and shows `0`. The button's accessible name includes the count.
 - **Copy:** `Winkelwagens, 45 stuks` (aria-label; `1 stuk` for one; `Winkelwagen` when one cart is filled, as the heading in K11)
 - **Done when:** No gold is left in the header. The badge shows the total pieces and updates on every change. Between 768 and 899 px the badge does not overlap the menu icon.
 
@@ -264,7 +264,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Becomes:** An article matches when the query is its article number followed by a colour code it has, such as `RS1030-900`. This holds in the panel and on the results page.
   - The letters may be left out and a space may stand in place of the hyphen: `1030-900`, `rs1030 900`.
   - While typing, a part of the colour code is enough: `RS1030-` and `RS1030-9` keep the article in the panel.
-  - As soon as one colour is left, the suggestion shows the photo of that colour and the article number with the colour code, and opens the product page with that colour selected. On the results page the tile shows that colour with its swatch marked and opens the product page in it; the number on the tile stays without the code.
+  - As soon as one colour is left, the suggestion shows the photo of that colour and the article number with the colour code, and opens the product page with that colour selected. On the results page the tile shows that colour with its swatch marked (when that swatch is among the ones the tile shows, not behind `+2`) and opens the product page in it; the number on the tile stays without the code.
   - A colour code the article does not have gives no result. A colour code on its own (`900`) finds nothing.
 - **Copy:** `RS1030-900` (under the article name), `1 artikel` (count on the results page, plural `artikelen`)
 - **Data:** The colour codes of each article in the search index, with the photo per colour.
@@ -307,7 +307,7 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** A link Wisselen was drawn in the account panel and the mobile menu without a destination.
-- **Becomes:** `Mijn klanten` (account panel, footer) and `Wisselen` (mobile menu) are rendered only for a user with the sales agent role; both open the page Mijn klanten. A dealer never sees them. After a sales agent picks a customer, the company name and customer number in the account button, the account panel and the mobile menu show that customer.
+- **Becomes:** `Mijn klanten` (account panel, footer) and `Wisselen` (mobile menu) are rendered only for a user with the sales agent role; both open the page Mijn klanten. In the mobile menu `Mijn klanten` also stands under `Mijn account` (MENU-1). A dealer never sees them. After a sales agent picks a customer, the company name and customer number in the account button, the account panel and the mobile menu show that customer.
 - **Copy:** `Mijn klanten`, `Wisselen`
 - **Data:** The role of the signed-in user (sales agent or dealer).
 - **Done when:** Signed in as a dealer, neither link is in the DOM. Signed in as a sales agent, both open Mijn klanten.
@@ -417,11 +417,11 @@ Breakpoints used below are 768, 900, 1200 and 1340 px, as in the September hando
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** The first block showed the cart: `243 stuks in je winkelwagen`, with an amount and "verder bestellen".
-- **Becomes:** A block with the draft orders of the customer, in the third place. It counts every draft in the list Conceptorders: the user's own, those of colleagues and proposals from sales (CONCEPT-3, CONCEPT-7). For a sales agent these are the drafts of the chosen customer (SALES-8).
+- **Becomes:** A block with the draft orders of the customer, in the third place. It counts every draft in the list Conceptorders: the user's own, those of colleagues and those of a sales agent (CONCEPT-3, CONCEPT-7). For a sales agent these are the drafts of the chosen customer (SALES-8).
   - Title `N conceptorders`; with one draft `1 conceptorder`. Below it `Laatst gewijzigd op`, then the changed date of the draft that was changed last, day and month written out. The year follows only when it is not the current year: `12 december 2025`.
   - Images: the colours of the articles of that draft, in the order of its detail page: at most three, then `+N`.
   - The block opens the list Conceptorders, also with one draft.
-  - Without drafts: title `Geen conceptorders`, below it `Bewaar een winkelwagen om later af te maken`, no images. The arrow stays and the block opens the cart, where `Bewaar als conceptorder` is; with only Productie filled, that cart.
+  - Without drafts: title `Geen conceptorders`, below it `Bewaar een winkelwagen om later af te maken`, no images. The arrow stays and the block opens the cart, where the save button is (CART-6); with only Productie filled, that cart.
   - The block shows no amount. An old draft stays in the count and is not hidden.
 - **Copy:** `4 conceptorders`, `1 conceptorder`, `Laatst gewijzigd op 9 september`, `Laatst gewijzigd op 12 december 2025`, `Geen conceptorders`, `Bewaar een winkelwagen om later af te maken`, `+1`
 - **Data:** The draft orders of the customer, with their changed date and articles, from the same source as the list Conceptorders.
@@ -453,7 +453,7 @@ Also on this page: the tiles in "Meest besteld door jou" follow PRICE-2. Banner,
 
 ### Catalogue, Custom Made, Outlet, search results (prototype screens: `plp`, `custom`, `outlet`, `zoek`)
 
-Layout, tiles, sorting, pagination and the other filters stay as they are. What applies: CAT-1 (filter Kleur), CAT-2 (filter Maat), PRICE-2 (tiles), GLOB-1 (hover of Filters, Sorteren and the black buttons), SEARCH-2 and SEARCH-4 (results page), T4 and B2 (colours).
+Layout, tiles, sorting, pagination, the other filters (among them Seizoen and Collectie) and the switch between grid view and list view stay as they are. The switch does nothing in the prototype; the list view of the dev build stays. What applies: CAT-1 (filter Kleur), CAT-2 (filter Maat), PRICE-2 (tiles), GLOB-1 (hover of Filters, Sorteren and the black buttons), SEARCH-2 and SEARCH-4 (results page), T4 and B2 (colours).
 
 #### CAT-1 The filter Kleur has a fixed list of filter colours
 - **Kind:** Change
@@ -462,7 +462,7 @@ Layout, tiles, sorting, pagination and the other filters stay as they are. What 
 - **Becomes:** The filter `Kleur` has a fixed list of filter colours, the same as in the B2C webshop (robeysportswear.com), in the order under Copy.
   - Only filter colours that occur in the list on screen are shown, each as one dot.
   - Every article colour belongs to one or more filter colours: Royal Blue to `Blauw`; Sky Blue and Artic blue to `Lichtblauw`; Green and Spring Bouquet to `Groen`; Black/Gold to `Zwart` and to `Goud`.
-  - A filter colour shows all articles with a colour in that group. The tile shows the photo in that colour; with several matching colours the first one with stock, as in the September handover.
+  - A filter colour shows all articles with a colour in that group. The tile shows the photo in that colour; with several matching colours a plain colour goes before a two-colour one, then the first one with stock, as in the September handover.
   - Each dot has the name of its filter colour as accessible label and as tooltip.
   - The swatches on the tiles and on the product page keep the exact colour and its own name.
 - **Copy:** `Wit`, `Zwart`, `Grijs`, `Navy`, `Blauw`, `Lichtblauw`, `Groen`, `Geel`, `Oranje`, `Rood`, `Roze`, `Paars`, `Goud`
@@ -599,7 +599,7 @@ These items hold wherever the editable size cell is used (product page and cart)
 - **Group:** Launch
 - **Was:** One line for the whole page under the matrix: orange dot, "N van de M stuks in nalevering", a middle dot and "volgen zodra ze binnen zijn", gray text without a background.
 - **Becomes:** No page-level line. Each colour row that has backorder pieces gets its own line directly under its cells, spanning the full width of the cell grid: 6 px above it, padding 8 px 12 px, 13 px, line-height 1.5, background orange tint `#FCE9D9`, an 8 px orange dot, 8 px gap, then the text. N is the backorder count of that colour (B4), M the total pieces of that colour. The first sentence is weight 600. An inline 12 px info symbol stands in the second sentence. The line disappears when N is 0. Not for Productie and not for outlet (which has no backorder).
-- **Copy:** `6 van de 25 stuks in nalevering.` then `De verwachte datum zie je via` + info symbol (accessible name `het infosymbool`) + `bij de maat.`
+- **Copy:** `6 van de 25 stuks in nalevering.`, with one piece in that colour `1 stuk in nalevering.`, then `De verwachte datum zie je via` + info symbol (accessible name `het infosymbool`) + `bij de maat.`
 - **Done when:** Two colours with backorder show two lines, each with its own counts. There is no backorder line outside the colour rows.
 
 #### B6 No notice at the maximum
@@ -690,7 +690,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** As in current B2B
 - **Group:** Launch
 - **Was:** Not present.
-- **Becomes:** A toolbar button between "Weergave" and "Bewaar als conceptorder", which is the last button of the toolbar; same style as the other toolbar buttons (white, border `#C4C4C4`, radius 3 px), with a download icon (14 px). It downloads the product images of the articles in the cart in view. From 1024 px icon and text. From 768 to 1023 px icon only (padding 0 12 px), text for screen readers and as `title`. Below 768 px the button is not shown: the search field takes the full width, and on the row below it Weergave and the save button each take half (8 px between them). The save button then reads `Bewaar concept`, because the full text does not fit; from 768 px it reads `Bewaar als conceptorder`. Hidden with the rest of the toolbar when the cart is empty.
+- **Becomes:** A toolbar button between "Weergave" and "Bewaar als conceptorder", which is the last button of the toolbar; same style as the other toolbar buttons (white, border `#C4C4C4`, radius 3 px), with a download icon (14 px). It downloads the product images of the articles in the cart in view. From 1024 px icon and text. From 768 to 1023 px icon only (padding 0 14 px), text for screen readers and as `title`. Below 768 px the button is not shown: the search field takes the full width, and on the row below it Weergave and the save button each take half (8 px between them). The save button then reads `Bewaar concept`, because the full text does not fit; from 768 px it reads `Bewaar als conceptorder`. Hidden with the rest of the toolbar when the cart is empty.
 - **Copy:** `Download afbeeldingen`, `Bewaar als conceptorder`, below 768 px `Bewaar concept`
 - **Data:** A download with the product images of the colours that have a quantity in this cart.
 - **Done when:** At 1280 px the order is search field, Weergave, Download afbeeldingen, Bewaar als conceptorder, and Winkelwagen legen at the far right. The button is an icon at 800 px. At 375 px it is not there, and Weergave and `Bewaar concept` are equally wide on one row.
@@ -707,16 +707,16 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** After "Ja, leegmaken" the page jumped to the other cart when that one still had articles.
-- **Becomes:** After confirming, the same cart stays in view, empty: title "Winkelwagen" with its order-type label and no count, toolbar removed, the empty-state text and the button "Naar de catalogus", no cost summary. When the other cart still holds articles, the switch link "Wissel naar … (N)" is shown. This state lasts until the user leaves the page; on the next visit the page opens on a filled cart as before. When both carts are empty the general empty state shows (title without label, text, button).
-- **Copy:** `Je winkelwagen is leeg. Artikelen die je op een productpagina invult, verschijnen automatisch hier.`, `Naar de catalogus`
-- **Done when:** Emptying Voorraad while Productie holds 17 pieces shows the empty Voorraad cart with "Wissel naar Productie (17)".
+- **Becomes:** After emptying the cart, or removing its last article with `Artikel verwijderen`, the same cart stays in view, empty: title "Winkelwagen" with its order-type label and no count, toolbar and any message above it removed, the empty-state text and the button "Naar de catalogus", no cost summary. When the other cart still holds articles, the switch link "Wissel naar … (N)" is shown. This state lasts until the user leaves the page; on the next visit the page opens on a filled cart as before. When both carts are empty the general empty state shows (title without label, text, button).
+- **Copy:** `Je winkelwagen is leeg. Aantallen die je op een productpagina invult, verschijnen automatisch hier.`, `Naar de catalogus`
+- **Done when:** Emptying Voorraad while Productie holds 17 pieces shows the empty Voorraad cart with "Wissel naar Productie (17)". Removing its articles one by one ends the same way.
 
 #### CART-9 Empty-state text
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** "Je winkelwagen is leeg. Artikelen die je op een productpagina invult, verschijnen hier.", max 520 px wide, 8 px below the title.
 - **Becomes:** No maximum width; the text sits on one line from 768 px. 24 px below the title, 20 px above the button. 14 px, `#5C5C5C`, line-height 1.6. Button "Naar de catalogus" black.
-- **Copy:** `Je winkelwagen is leeg. Artikelen die je op een productpagina invult, verschijnen automatisch hier.`, `Naar de catalogus`
+- **Copy:** `Je winkelwagen is leeg. Aantallen die je op een productpagina invult, verschijnen automatisch hier.`, `Naar de catalogus`
 - **Done when:** The text is on one line at 768 px and reads as above.
 
 #### CART-11 A cart belongs to one user
@@ -800,12 +800,12 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Group:** Launch
 - **Was:** The cart had no backorder line; the Voorverkoop minimum showed per colour row as a yellow notice "Minimaal 15 stuks per product in Voorverkoop: nog 7 stuks nodig."
 - **Becomes:** Both lines sit under the size cells of their colour row, across the full width of the cells, in one form: 13 px, line-height 1.5, padding 8 px 12 px, 6 px above, an 8 px dot, the first part in 600, no border.
-  - Backorder (Voorraad cart): shown while the colour has pieces in backorder. Background `#FCE9D9`, orange dot. Text: "**N van de M stuks in nalevering**. De verwachte datum zie je via [info symbol, 12 px] bij de maat." N is the backorder count of that colour, M its total. The symbol has the text alternative "het infosymbool".
+  - Backorder (Voorraad cart): shown while the colour has pieces in backorder. Background `#FCE9D9`, orange dot. Text: "**N van de M stuks in nalevering**. De verwachte datum zie je via [info symbol, 12 px] bij de maat." N is the backorder count of that colour, M its total; with M = 1 it reads **1 stuk in nalevering**. The symbol has the text alternative "het infosymbool".
   - Minimum (Productie cart): shown while the colour holds 1 to 14 pieces. Background `#FCF5D9`, blue dot. Text: "**Nog 7 stuks nodig**. Productie is vanaf 15 stuks per product." ("Nog 1 stuk nodig").
   - Nothing is blocked; the cost summary says nothing about either.
   - Below 768 px the lines are part of the expanded colour row.
   - The cart has no link "Meer nodig? Bestel de rest als Productie"; that exists only on the product page.
-- **Copy:** `2 van de 10 stuks in nalevering`, `. De verwachte datum zie je via`, `bij de maat.`, `het infosymbool`, `Nog 7 stuks nodig`, `Nog 1 stuk nodig`, `. Productie is vanaf 15 stuks per product.`
+- **Copy:** `2 van de 10 stuks in nalevering`, `1 stuk in nalevering`, `. De verwachte datum zie je via`, `bij de maat.`, `het infosymbool`, `Nog 7 stuks nodig`, `Nog 1 stuk nodig`, `. Productie is vanaf 15 stuks per product.`
 - **Done when:** A colour with 2 of 10 pieces in backorder shows the orange line under its cells. A Productie colour with 8 pieces shows "Nog 7 stuks nodig"; at 15 the line is gone.
 
 #### B6-CART No notice at the maximum
@@ -878,7 +878,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
   - An empty cart is not shown next to a filled one.
   - Both carts empty: both rows are shown with "Nog leeg" (14 px `#5C5C5C`) in place of badge and amount, no chevron, no hover, not clickable (`aria-disabled="true"`, out of the tab order).
   - No checkout button and no separate one-cart layout.
-- **Copy:** `Mijn winkelwagen`, `Mijn winkelwagens`, `Voorraad- en productieorders reken je apart af`, `Voorraad`, `Productie`, `Nog leeg`, screen-reader only: `stuks`
+- **Copy:** `Mijn winkelwagen`, `Mijn winkelwagens`, `Voorraad- en productieorders reken je apart af`, `Voorraad`, `Productie`, `Nog leeg`, screen-reader only: `stuks` (`stuk` for one piece)
 - **Done when:** With only Voorraad filled the panel has the heading "Mijn winkelwagen" and shows one row "Voorraad", badge 28, € 199,30 and no subtitle. When one of two filled carts is emptied, the heading changes at once. With both empty neither row can be clicked.
 
 #### K15-MINI Panel closes when the mouse leaves the card
@@ -913,14 +913,14 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Becomes:** A button that opens a modal dialog (same card and `<dialog>` behaviour as CART-7), with a close cross top-right (44 × 44 px, `aria-label` "Sluiten"). Title "Bewaren als conceptorder", 16 px below it:
   - Two radio options, always both shown (group label for screen readers "Hoe wil je bewaren?"): "Bewaar als nieuwe conceptorder" and "Bestaande conceptorder overschrijven". Rows of min. 40 px, 14 px; radio 18 px, selected with a 5.5 px black ring.
   - With the first option: text field "Naam", placeholder "Bijv. aanvulling voorjaar", max. 60 characters, optional.
-  - With the second option: a select "Conceptorder" in place of the name field. It lists all drafts of this customer of the same order type as this cart, except the proposals from Robey. If there is none, the second option is disabled (text `#898989`).
+  - With the second option: a select "Conceptorder" in place of the name field. It lists all drafts of this customer of the same order type as this cart, also those of colleagues and of a sales agent. If there is none, the second option is disabled (text `#898989`).
   - Checkbox "Winkelwagen daarna legen", ticked by default.
   - Buttons "Annuleren" (outline) and "Bewaren" (black).
   - Fields: label 14 px / 600, 6 px above the field; field 44 px high, border 1 px `#C4C4C4`, radius 3 px, text 16 px; focus outline 2 px `#121212`.
   - Default choice: always "Bewaar als nieuwe conceptorder" with focus in Naam. The cart does not remember which draft filled it; nothing is preselected for overwriting.
   - No explanatory line in the dialog.
 - **Copy:** `Bewaar als conceptorder`, `Bewaren als conceptorder`, `Hoe wil je bewaren?`, `Bewaar als nieuwe conceptorder`, `Bestaande conceptorder overschrijven`, `Naam`, `Bijv. aanvulling voorjaar`, `Conceptorder`, `Winkelwagen daarna legen`, `Annuleren`, `Bewaren`, `Sluiten`
-- **Done when:** In a Voorraad cart the select lists every Voorraad draft of this customer, also those of colleagues, but never a proposal from Robey. Without such a draft the second option cannot be chosen.
+- **Done when:** In a Voorraad cart the select lists every Voorraad draft of this customer, also those of colleagues and of a sales agent. Without such a draft the second option cannot be chosen.
 
 #### CONCEPT-2 What saving does
 - **Kind:** Worked out
@@ -928,12 +928,12 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Was:** Not specified beyond "saves the cart as a draft order".
 - **Becomes:**
   - New: a draft is created with the quantities per article, colour and size of this cart, its order type, the current user as creator and today as created and changed date. An empty name becomes "Concept <datum>" (e.g. "Concept 13 dec 2026"). A name that already exists gets " (2)", " (3)" and so on; a new draft never overwrites an existing one.
-  - Overwrite: the chosen draft gets the quantities of the cart and today as changed date; name, creator, created date and note stay.
-  - With "Winkelwagen daarna legen" ticked: the cart is emptied and the user goes to the Conceptorders list, with the draft at the top and a green message above the toolbar: "<naam> bewaard als conceptorder" or "<naam> overschreven".
+  - Overwrite: the chosen draft gets the quantities of the cart and today as changed date; name, creator and created date stay.
+  - With "Winkelwagen daarna legen" ticked: the cart is emptied and the user goes to the Conceptorders list, without a search term, with the draft at the top and a green message above the toolbar: "<naam> bewaard als conceptorder" or "<naam> overschreven".
   - Not ticked: the user stays in the cart, with a green message above the toolbar: "<naam> bewaard bij Conceptorders" or "<naam> overschreven bij Conceptorders", where "Conceptorders" links to the list.
   - Green message: background `#DBF0E1`, radius 3 px, padding 11 px 16 px, 14 px / 600, a 20 px green (`#379552`) check icon on the left, a 32 px close button on the right (`aria-label` "Melding sluiten"). `role="status"`. In the cart 12 px above and 8 px below; on the list 4 px above and 20 px below. A message belongs to the page it appeared on: it is gone as soon as the user opens another page, also when he comes back.
 - **Copy:** `Concept <datum>`, `<naam> bewaard als conceptorder`, `<naam> overschreven`, `<naam> bewaard bij Conceptorders`, `<naam> overschreven bij Conceptorders`, `Melding sluiten`
-- **Done when:** Saving with the tick on lands on Conceptorders with the new draft as first row and the cart empty. Saving twice under the same name gives "<naam>" and "<naam> (2)".
+- **Done when:** Saving with the tick on lands on Conceptorders with the new draft as first row and the cart empty, also when the list was searched before. Saving twice under the same name gives "<naam>" and "<naam> (2)".
 
 ### Draft orders: list (prototype screen: `conceptorders`)
 
@@ -941,16 +941,16 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Columns name, created by, order type as a coloured cart label, created, articles, pieces, "Bedrag", Acties.
-- **Becomes:** Columns: Naam (600), Aangemaakt door, Ordertype, Aangemaakt, Artikelen, Stuks, Excl. btw, Acties.
+- **Becomes:** Columns: Naam (600), Aangemaakt door, Ordertype, Aangemaakt, Artikelen, Stuks, Excl. btw, and a last column without a heading for the button Acties.
   - Ordertype is plain text, "Voorraad" or "Productie", no label.
   - Aangemaakt shows the created date; from 1340 px a second small line "gewijzigd <datum>" (11 px `#5C5C5C`). The column Artikelen also shows only from 1340 px.
   - Excl. btw is the total of the draft as the cart would calculate it: subtotal minus the additional discount plus shipping, in 600. Headers of Artikelen, Stuks and Excl. btw right-aligned above their figures.
-  - Colleagues of the same customer see each other's drafts; the column Aangemaakt door tells them apart. A proposal from sales shows the name followed by "(Robey)" in `#5C5C5C`.
+  - Colleagues of the same customer see each other's drafts; the column Aangemaakt door tells them apart. A draft of a sales agent shows the name of the sales agent (CONCEPT-7).
   - Order: last changed first.
   - The whole row opens the draft; the Acties button does not.
   - Below 768 px cards: name (bold) with "<aangemaakt door>, <datum>" below it, the amount on the right; second line "<ordertype>, N artikelen, N stuks" ("1 artikel", "1 stuk") and an arrow. No Acties on a card.
-- **Copy:** `Conceptorders`, `Naam`, `Aangemaakt door`, `Ordertype`, `Aangemaakt`, `Artikelen`, `Stuks`, `Excl. btw`, `gewijzigd`, `(Robey)`, `Voorraad`, `Productie`, `2 artikelen`, `1 artikel`
-- **Data:** Per draft: name, order type, creator, whether it is a proposal from sales, created date, changed date, optional note, and the quantities per article, colour and size.
+- **Copy:** `Conceptorders`, `Naam`, `Aangemaakt door`, `Ordertype`, `Aangemaakt`, `Artikelen`, `Stuks`, `Excl. btw`, `gewijzigd`, `Voorraad`, `Productie`, `2 artikelen`, `1 artikel`
+- **Data:** Per draft: name, order type, creator, created date, changed date, and the quantities per article, colour and size.
 - **Done when:** The order type is text, the amount column is headed "Excl. btw" and equals the total in the cost summary of that draft's detail page.
 
 #### CONCEPT-4 Toolbar and pager
@@ -975,18 +975,17 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** No empty state for the list.
-- **Becomes:** Without drafts the toolbar, the table and the cards are not shown. Under the title one line, 8 px below it, 14 px, line-height 1.6, `#5C5C5C`.
-- **Copy:** `Je hebt geen conceptorders. Bewaar een winkelwagen met Bewaar als conceptorder.`
-- **Done when:** Deleting the last draft shows the line and no toolbar.
+- **Becomes:** Without drafts the toolbar, the table with its column headings and the line under them, the cards and the pager are not shown, whichever link opens the page. Under the title one line, 8 px below it, 14 px, line-height 1.6, `#5C5C5C`.
+- **Copy:** `Je hebt geen conceptorders. Vul je winkelwagen en klik op “Bewaar als conceptorder”.`, below 768 px `“Bewaar concept”`, the name of the button there (CART-6)
+- **Done when:** Deleting the last draft shows only the title and the line: no toolbar, no column headings, no pager. Opening Conceptorders again from the footer, the panel or the side navigation shows the same.
 
-#### CONCEPT-7 Proposals from sales
+#### CONCEPT-7 Drafts of a sales agent are ordinary drafts
 - **Kind:** Worked out
 - **Group:** Launch
-- **Was:** A draft made by sales was only recognisable by the name in "Aangemaakt door".
-- **Becomes:** A draft that sales prepared for the customer is a proposal. In the list its creator is followed by "(Robey)"; on the detail page the label next to the title reads "Voorstel van sales" in place of "Concept". The dealer can open it, put it in the cart, mail it, download it and delete it: its menus are the same as on any other draft. It cannot be overwritten: it never appears in the select of the save dialog.
-- **Copy:** `Voorstel van sales`, `Concept`, `(Robey)`
-- **Data:** A flag per draft that it was created by sales.
-- **Done when:** A proposal is missing from "Bestaande conceptorder overschrijven", and after "In winkelwagen" plus "Bewaar als conceptorder" the dialog opens on "Bewaar als nieuwe conceptorder".
+- **Was:** The September prototype had a label "Voorstel van sales" and "(Robey)" after the creator.
+- **Becomes:** A draft that a sales agent saves for a customer is an ordinary draft of that customer. `Aangemaakt door` shows the name of the sales agent, without an addition; the label next to the title is `Concept`. Everyone at the customer can open it, put it in the cart, mail it, download it, overwrite it and delete it, and the sales agent can do the same with the drafts of the customer. A sales agent who means it as a proposal says so in the name of the draft.
+- **Copy:** `Concept`
+- **Done when:** A draft saved by a sales agent stands in the list of that customer with the name of the sales agent and can be chosen under "Bestaande conceptorder overschrijven". The texts "Voorstel van sales" and "(Robey)" appear nowhere.
 
 ### Draft order detail (prototype screen: `conceptorder`)
 
@@ -994,11 +993,11 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Title with the cart label of the order type; three buttons: Exporteren, Verwijderen (red text) and In winkelwagen, all white.
-- **Becomes:** Back link "Conceptorders". Title: the name of the draft, with a gray status label next to it ("Concept", or "Voorstel van sales"): background `#DCDCDC`, text `#333333`, 28 px high, padding 0 11 px, radius 6 px, 13 px / 600. No order-type label in the title. Under the title the line of OD-1, for example `€ 798,98 excl. btw 55 stuks`. Two buttons:
+- **Becomes:** Back link "Conceptorders". Title: the name of the draft, with the gray status label "Concept" next to it: background `#DCDCDC`, text `#333333`, 28 px high, padding 0 11 px, radius 6 px, 13 px / 600. No order-type label in the title. Under the title the line of OD-1, for example `€ 798,98 excl. btw 55 stuks`. Two buttons:
   - "Acties" (white, 600) with the menu: Mailen, line, Download pdf, Download csv, Download afbeeldingen, line, Verwijderen (red).
   - "In winkelwagen": the one black button (`#121212`, white text, 600, hover `#33373A`), with the repeat icon (14 px).
   - Heights: 44 px below 768 px (both on one row), 36 px from 768 to 1339 px (under the title, left-aligned; the menu opens left-aligned), 44 px with 18 px side padding from 1340 px (to the right of the title).
-- **Copy:** `Conceptorders`, `Concept`, `Voorstel van sales`, `Acties`, `Mailen`, `Download pdf`, `Download csv`, `Download afbeeldingen`, `Verwijderen`, `In winkelwagen`
+- **Copy:** `Conceptorders`, `Concept`, `Acties`, `Mailen`, `Download pdf`, `Download csv`, `Download afbeeldingen`, `Verwijderen`, `In winkelwagen`
 - **Done when:** The page has exactly one black button, "In winkelwagen", and delete sits in the Acties menu.
 
 #### CONCEPT-9 In winkelwagen: Toevoegen or Vervangen
@@ -1007,7 +1006,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Was:** "In winkelwagen" put the saved quantities in the cart of that order type, on top of what was there, without asking.
 - **Becomes:** A draft remembers its order type and goes back to that cart (Voorraad or Productie). The draft itself stays in the list.
   - Cart of that type empty: the quantities are placed at once.
-  - Cart of that type not empty: a modal dialog (as CART-7, with a close cross; closing does nothing). Title "Er ligt al iets in je winkelwagen". Text: "In je winkelwagen Voorraad liggen **28 stuks**. Voeg **<naam>** eraan toe, of vervang de winkelwagen ermee." Buttons "Toevoegen" (outline) and "Vervangen" (black). Toevoegen adds the saved quantity to the quantity per size; Vervangen makes the cart equal to the draft. With one piece in the cart the text reads `ligt **1 stuk**`.
+  - Cart of that type not empty: a modal dialog (as CART-7, with a close cross, which has the focus when it opens; closing does nothing). Title "Er ligt al iets in je winkelwagen". Text: "In je winkelwagen Voorraad liggen **28 stuks**. Voeg **<naam>** eraan toe, of vervang de winkelwagen ermee." Buttons "Toevoegen" (outline) and "Vervangen" (black). Toevoegen adds the saved quantity to the quantity per size; Vervangen makes the cart equal to the draft. With one piece in the cart the text reads `ligt **1 stuk**`.
   - In both cases the stock is fetched again first. A quantity above what can be ordered of that size at that moment goes down to that maximum: the same limit as in the size cells of the product page, backorder included. With Toevoegen the limit holds for the sum. A size that cannot be ordered any more stays empty. A Productie cart has no limit.
   - Afterwards the user is on the cart page, on that cart, scrolled to the top, with a gray message above the toolbar (background `#F3F3F3`, radius 3 px, padding 14 px 16 px, 14 px, first line 600, close button 32 px, `role="status"`): "<naam> staat in je winkelwagen" (placed or replaced) or "<naam> is toegevoegd aan je winkelwagen" (added). For a Voorraad draft a second line: "Controleer de aantallen, want de voorraad kan inmiddels veranderd zijn." It disappears on another page, as the green message (CONCEPT-2).
 - **Copy:** `In winkelwagen`, `Er ligt al iets in je winkelwagen`, `In je winkelwagen Voorraad liggen 28 stuks. Voeg <naam> eraan toe, of vervang de winkelwagen ermee.`, `Toevoegen`, `Vervangen`, `<naam> staat in je winkelwagen`, `<naam> is toegevoegd aan je winkelwagen`, `Controleer de aantallen, want de voorraad kan inmiddels veranderd zijn.`, `Sluiten`, `Melding sluiten`
@@ -1017,8 +1016,8 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** "Verwijderen" was shown on list and detail without behaviour.
-- **Becomes:** Verwijderen (row menu and detail Acties) opens a modal dialog (as CART-7). Title "Conceptorder verwijderen?". Text: "**<naam>** wordt verwijderd, ook voor je collega’s. Dit kun je niet ongedaan maken." Buttons "Terug" (outline, initial focus) and "Ja, verwijderen" (red). After confirming, the draft is gone for everyone of that customer and the user is on the Conceptorders list. The carts do not change, also when this draft was put in one: a cart does not remember a draft (CONCEPT-1).
-- **Copy:** `Conceptorder verwijderen?`, `wordt verwijderd, ook voor je collega’s. Dit kun je niet ongedaan maken.`, `Terug`, `Ja, verwijderen`
+- **Becomes:** Verwijderen (row menu and detail Acties) opens a modal dialog (as CART-7). Title "Conceptorder verwijderen?". Text: "**<naam>** wordt verwijderd. Dit kun je niet ongedaan maken." Buttons "Terug" (outline, initial focus) and "Ja, verwijderen" (red). After confirming, the draft is gone for everyone of that customer and the user is on the Conceptorders list. The carts do not change, also when this draft was put in one: a cart does not remember a draft (CONCEPT-1).
+- **Copy:** `Conceptorder verwijderen?`, `wordt verwijderd. Dit kun je niet ongedaan maken.`, `Terug`, `Ja, verwijderen`
 - **Done when:** Nothing is deleted without the confirmation. After deleting from the detail page the user is on the list and the draft is not in it.
 
 #### CONCEPT-11 Detail content
@@ -1027,11 +1026,11 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Was:** A meta block with Referentie, Aangemaakt, Gewijzigd, Klantnummer, Afleveradres and Toelichting; an explanatory sentence under "Artikelen"; cells with a green indicator line; a cost summary with Subtotaal, Aanvullende korting, Verzendkosten, Totaal stuks and Totaal excl. btw.
 - **Becomes:** Top to bottom, under the heading:
   - An information line without background: an info symbol (16 px) and the text "Aanpassen of bestellen? Zet hem dan in je winkelwagen." in 14 px `#5C5C5C`. For a Voorraad draft it continues with " De voorraad kan inmiddels veranderd zijn."; for a Productie draft it does not. `role="status"`. 20 px below it (28 px from 1200).
-  - The gray data block with three fields: Aangemaakt (date, and below it "door <naam>" in `#5C5C5C`), Gewijzigd (date), Toelichting (in `#5C5C5C`; the field is left out when empty). Field labels 14 px / 600 black. No Referentie, Klantnummer, Afleveradres, order type or total in this block.
+  - The gray data block with two fields: Aangemaakt (date, and below it "door <naam>" in `#5C5C5C`) and Gewijzigd (date). From 768 px they stand in the first two of three equal columns, below that under each other. Field labels 14 px / 600 black. No Referentie, Klantnummer, Afleveradres, Toelichting, order type or total in this block. A draft has no field for a note; the name is the only text the user gives it.
   - Heading "Artikelen (Voorraad)" or "Artikelen (Productie)", as on an order (OD-6). 10 px under the heading (12 px from 1340), no explanatory sentence.
   - Article cards built from the draft: per article a card as on the order detail (header with name, the article number and the prices under it (K22-CART), "N stuks" and the amount; no menu), per colour a row with only the saved sizes. Each size cell is static: size and quantity, without a status line (OD-9); the indicator line above the quantity has the colour of the order type (OD-9): green for Voorraad, blue for Productie. The colour photo links to the product page with that colour selected. Row totals Aantal and Prijs on the right. Below 768 px each colour is a collapsed card with at most four size chips and "+N maten".
   - The cost summary of the cart without button and without the info symbol: Totaal aantal, Subtotaal, Aanvullende korting (30%), Verzendkosten, divider, Totaal excl. btw, with the sizes of K5. From 768 px in a white box, border 1 px `#E4E4E4`, radius 10 px, padding 20 px 24 px, not sticky; 28 px above. Below 768 px the gray list of K5.
-- **Copy:** `Aanpassen of bestellen? Zet hem dan in je winkelwagen.`, `De voorraad kan inmiddels veranderd zijn.`, `Aangemaakt`, `door`, `Gewijzigd`, `Toelichting`, `Artikelen (Productie)`, `Aantal`, `Prijs`, `+2 maten`, `Kostenoverzicht`, `Totaal aantal`, `Subtotaal`, `Aanvullende korting (30%)`, `Verzendkosten`, `Gratis`, `Totaal excl. btw`
+- **Copy:** `Aanpassen of bestellen? Zet hem dan in je winkelwagen.`, `De voorraad kan inmiddels veranderd zijn.`, `Aangemaakt`, `door`, `Gewijzigd`, `Artikelen (Productie)`, `Aantal`, `Prijs`, `+2 maten`, `Kostenoverzicht`, `Totaal aantal`, `Subtotaal`, `Aanvullende korting (30%)`, `Verzendkosten`, `Gratis`, `Totaal excl. btw`
 - **Done when:** The page shows every saved size with its quantity and a line in the colour of the order type, and the total of the cost summary equals the amount of that draft in the list.
 
 #### CONCEPT-12 Mailen
@@ -1082,7 +1081,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** The page was called "Orders en facturen" in the menu, tabs, page title, breadcrumb, back link, account panel, homepage and footer.
-- **Becomes:** The name is `Orders` in all those places. Breadcrumb `Home / Account / Orders`; back link on the order detail `Orders` with the chevron in front.
+- **Becomes:** The name is `Orders` in all those places. Breadcrumb `Home / Account / Orders`; below 1340 px every account page shows only `Home / Account`. Back link on the order detail `Orders` with the chevron in front.
 - **Copy:** `Orders`
 - **Done when:** The text "Orders en facturen" appears nowhere in the portal.
 
@@ -1090,7 +1089,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** From 1340 px a 220 px column with 32 px gap; links with a 2 px left border (black on the active page) and 12 px left padding; below the list a block with shop name, account number, user name and the small buttons Wisselen and Uitloggen.
-- **Becomes:** From 1340 px the column is 168 px wide with a 40 px gap to the content (the content gains 44 px). Links: 14 px, colour #5C5C5C, line-height 1.6, padding 5px 0, no left border and no left padding, so the link text starts on the same vertical line as the breadcrumb. Active page: black (#121212), weight 600. Hover: black. The block with shop name, number, Wisselen and the logout link below the list is removed; those live in the account panel in the header. Below 1340 px nothing changes: a horizontally scrolling tab row under the breadcrumb (14 px, gap 22 px, active black 600 with a 2 px black underline). Detail pages (order, credit note) have no tab row, only the back link; from 1340 px they show the side navigation with the parent page active.
+- **Becomes:** From 1340 px the column is 168 px wide with a 40 px gap to the content (the content gains 44 px). Links: 14 px, colour #5C5C5C, line-height 1.6, padding 5px 0, no left border and no left padding, so the link text starts on the same vertical line as the breadcrumb. Active page: black (#121212), weight 600. Hover: black. The block with shop name, number, Wisselen and the logout link below the list is removed; those live in the account panel in the header. Below 1340 px nothing changes: a horizontally scrolling tab row under the breadcrumb (14 px, gap 22 px, active black 600 with a 2 px black underline). When a page opens, the row is scrolled so that the active tab is in view, centred where the row allows it. Detail pages (order, credit note) have no tab row, only the back link; from 1340 px they show the side navigation with the parent page active.
 - **Done when:** At 1440 px the navigation column measures 168 px and has no stripe. No shop name, customer number, Wisselen or logout link under the list.
 
 #### ACC-4 Toolbar above a list: compact
@@ -1104,7 +1103,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** Every list page had a search field with a placeholder; typing did nothing.
-- **Becomes:** Typing filters the list immediately (no submit), case-insensitive, on the fields the placeholder names and only those. On Orders "product" means the articles in the order: an order matches on the article name, the article number or the article number with colour code of any of its lines, so `RS1016`, `RS1016-302` or `crossbar shirt` finds every order with that article. Open orderregels matches the same way on its line's article (`RS2008-302`). On Facturen the term is matched on the number of the invoice or credit note, the order number and the reference. With a linked club the club name is matched too, on Orders and on Facturen, although the lists do not show it. Search combines with the filters (a row must pass all of them). The list goes back to its first page, the range text under it counts the matches (ACC-8) and the same empty state applies.
+- **Becomes:** Typing filters the list immediately (no submit), case-insensitive, on the fields the placeholder names and only those. On Orders "product" means the articles in the order: an order matches on the article name, the article number or the article number with colour code of any of its lines, so `RS1016`, `RS1016-302` or `crossbar shirt` finds every order with that article. Open orderregels matches the same way on its line's article (`RS2008-302`). On Facturen the term is matched on the number of the invoice or credit note, the order number and the reference. With a linked club the club name is matched too, on Orders and on Facturen. Search combines with the filters (a row must pass all of them). The list goes back to its first page, the range text under it counts the matches (ACC-8) and the same empty state applies.
 - **Copy:** Orders `Zoek op order, referentie of product`; Open orderregels `Zoek op order, referentie of artikel`; Facturen `Zoek op nummer, order of referentie`
 - **Data:** Per order the article numbers, colour codes and names of its lines, for the search on Orders.
 - **Done when:** Typing part of a reference on Orders leaves only matching orders. Typing an article number on Orders leaves only orders that contain that article; `RS5005-502` leaves only orders with Grip Socks in colour 502. Search plus a Periode filter shows only rows that match both.
@@ -1120,7 +1119,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
   - **Periode**: on Orders and Facturen. Options: `Alle periodes`, `Laatste 3 maanden`, `Seizoen 26/27`, `Seizoen 25/26`. It filters on the date column of the list. There is no separate Seizoen filter: the seasons are options of Periode.
   - Not present: any filter on Open orderregels.
   - A link to a list (account navigation, account panel, homepage, footer) opens it without filters and with an empty search field, also when a filter was on before. The line above Orders (CLUB-1), the line above Facturen (FAC-2) and the block on the homepage (CLUB-14) set their own filter. The back link on an order keeps the filters and the search, so the dealer returns to the list he came from.
-  - Choosing a filter goes back to the first page, and the range text under the list counts what is left: with `Verzonden` `1–25 van 35 orders`, with one order `1–1 van 1 order` (ACC-8). With nothing left the table is hidden and the line `Geen resultaten.` (14 px, #5C5C5C) takes its place.
+  - Choosing a filter goes back to the first page, and the range text under the list counts what is left: with `Verzonden` `1–25 van 35 orders`, with one order `1–1 van 1 order` (ACC-8). With nothing left the table is hidden, column headings included, and the line `Geen resultaten.` (14 px, #5C5C5C) takes its place.
 - **Copy:** `Status`, `Alle statussen`, `In behandeling`, `In productie`, `Deels verzonden`, `Verzonden`, `Geannuleerd`, `Openstaand`, `Te laat`, `Betaald`, `Creditnota`, `Periode`, `Alle periodes`, `Laatste 3 maanden`, `Seizoen 26/27`, `Seizoen 25/26`, `Geen resultaten.`
 - **Done when:** Choosing `Verzonden` shows only shipped orders and the button reads `Verzonden` with a black border. Choosing `Alle statussen` restores the list and the button name. A filter that matches nothing shows `Geen resultaten.` After filtering on `Verzonden`, opening another page and clicking `Orders` in the navigation, the full list shows.
 
@@ -1135,7 +1134,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** As in current B2B
 - **Group:** Launch
 - **Was:** Under Orders "1–8 van 38 orders" with Vorige and Volgende; Zendingen had no pager.
-- **Becomes:** Under every list (Orders, Open orderregels, Facturen), from 768 px: on the left the range and total, and next to it (24 px gap) `Toon [25] per pagina` with a select offering 10, 25, 50, 100, default 25; on the right `Vorige` and `Volgende` (36 px high, 8 px gap; disabled: text #B0B0B0, border #E4E4E4). Text 13 px, #5C5C5C; 16 px above the row (18 px from 1340 px). Select: 36 px high, border 1px #C4C4C4, radius 3 px, padding 0 30px 0 10px, own chevron on the right. Below 768 px there is no pager: the list shows ten cards and a button `Toon meer (33 over)` (48 px high, border 1px black, radius 3 px, 14 px weight 600, the count in #5C5C5C weight 500) that adds the next ten and disappears when all are shown. The range text counts the rows that are left after search and filters, so paging also works in a filtered list. `Vorige` is disabled on the first page and `Volgende` on the last; both scroll to the top. Another page size, a filter or a search term goes back to the first page. The prototype does all of this.
+- **Becomes:** Under every list (Orders, Conceptorders, Open orderregels, Facturen), from 768 px: on the left the range and total, and next to it (24 px gap) `Toon [25] per pagina` with a select offering 10, 25, 50, 100, default 25; on the right `Vorige` and `Volgende` (36 px high, 8 px gap; disabled: text #B0B0B0, border #E4E4E4). Text 13 px, #5C5C5C; 16 px above the row (18 px from 1340 px). Select: 36 px high, border 1px #C4C4C4, radius 3 px, padding 0 30px 0 10px, own chevron on the right. Below 768 px there is no pager: the list shows ten cards and a button `Toon meer (33 over)` (48 px high, border 1px black, radius 3 px, 14 px weight 600, the count in #5C5C5C weight 500) that adds the next ten and disappears when all are shown. The range text counts the rows that are left after search and filters, so paging also works in a filtered list. `Vorige` is disabled on the first page and `Volgende` on the last; both scroll to the top. Another page size, a filter or a search term goes back to the first page. The prototype does all of this.
 - **Copy:** `1–25 van 43 orders`, `26–43 van 43 orders`, `1–25 van 38 orderregels`, `1–25 van 41 documenten`, `1–1 van 1 order`, `1–1 van 1 document`, `Toon`, `per pagina`, `Vorige`, `Volgende`, `Toon meer`, `(33 over)`
 - **Done when:** Every list loads 25 rows by default. `Volgende` on Orders shows `26–43 van 43 orders` and is then disabled. Choosing 50 shows 50 rows and the range text follows. With `Verzonden` chosen the total is the number of shipped orders. At 375 px ten cards and `Toon meer` show, and no pager.
 
@@ -1150,8 +1149,8 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Table headers and the headings in the order block and on Mijn gegevens were 11 px, weight 700, uppercase, letter-spacing .07em, #5C5C5C. On the dev site: still 11 px uppercase.
-- **Becomes:** Table headers (`th`) on all account lists and the block headings on the order detail (`Factuuradres`, `Afleveradres`, `Ordergegevens`) are 14 px, weight 600, black, no uppercase, letter-spacing 0. The header line under the table header stays 1px #C4C4C4.
-- **Done when:** No 11 px uppercase gray heading remains on any account page.
+- **Becomes:** Table headers (`th`) on all account lists and the block headings on the order detail (`Factuuradres`, `Afleveradres`, `Ordergegevens`) are 14 px, weight 600, black, no uppercase, letter-spacing 0. The header row of every account list (Orders, Conceptorders, Open orderregels, Facturen, Mijn klanten) has a gray background `#F3F3F3` over the full width of the table, 9 px padding above and below the text, square corners; the header line under it stays 1px #C4C4C4. Between the toolbar and the gray row stays 16 px, 18 px from 1340 px. This holds wherever the table shows, so from 768 px; the cards below that have no header.
+- **Done when:** No 11 px uppercase gray heading remains on any account page. At 800 px and at 1440 px the header row of all five lists is gray, with its ends exactly on the ends of the row lines.
 
 #### F2 Headers Stuks and Bedrag right-aligned
 - **Kind:** Fix
@@ -1196,6 +1195,22 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Was:** The switch Prijzen verbergen existed without any effect.
 - **Becomes:** The switch hides purchase prices in the catalogue, product page, cart and minicart only. Orders, order detail, Open orderregels, Facturen and the credit note keep showing all prices and amounts.
 - **Done when:** With the switch on, the order detail still shows the piece price, the amounts per colour and the cost summary.
+
+#### ACC-12 Orders, Open orderregels and Facturen without anything to show
+- **Kind:** Worked out
+- **Group:** Launch
+- **Was:** Not described. `Geen resultaten.` only fits after a search or a filter.
+- **Becomes:** When the customer has no orders, no open order lines or no invoices at all, that page shows only its title and one line, as CONCEPT-6: 8 px below the title, 14 px, line-height 1.6, `#5C5C5C`. The line above the list, the toolbar, the table with its headings, the cards and the pager are not shown. The pages stay in the navigation. A customer whose orders have all shipped sees the line on Open orderregels too. A search or filter without a match keeps the toolbar and its own text (ACC-6, OR-1).
+- **Copy:** `Je hebt nog geen orders.`, `Je hebt geen open orderregels.`, `Je hebt nog geen facturen.`
+- **Data:** Whether the customer has any order, open order line or invoice, apart from search and filters.
+- **Done when:** A new customer sees a title and one line on each of the three pages. An existing customer who searches for something that does not exist still sees the search field, with `Geen resultaten.` or `Geen orderregels gevonden.`
+
+#### ACC-13 Text in a row can be selected with the mouse
+- **Kind:** Worked out
+- **Group:** Launch
+- **Was:** The whole row opens the order. Dragging over an order number to copy it opened the order as well.
+- **Becomes:** The whole row stays clickable, on all five account lists. When the mouse moved more than 5 px sideways between pressing and releasing, it counts as selecting text: the row does not open and the selection stays, ready to copy. Up to 5 px it is a click. A click on text that is still selected opens the row. The button `Acties` keeps working as before. The text of a row is not wrapped in a link, because the browser then drags the link instead of selecting the text; if the row needs a link, for the keyboard or a new tab, it sits on the arrow. Nothing changes for the cards below 768 px.
+- **Done when:** Dragging over `B2B98871` selects the number and the list stays open; a click anywhere on that row opens the order. The same works for the name of a draft order and the number of an invoice.
 
 ### Orders (prototype screen: `account`)
 
@@ -1322,7 +1337,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Groups Subtotaal and Btw 21%, Verzendkosten, Totaal stuks and Totaal (incl. btw), in a box with a dark top border.
-- **Becomes:** The cost summary has the form of the cart's cost bar, without a button and not sticky: a white card with border 1px #E4E4E4, radius 10 px, padding 20px 24px, 28 px above it. The blocks of the cart (K5), on one row from 768 px: `Totaal aantal` (`142`), `Subtotaal` (the article lines at their stukprijs, so the article cards add up to it), `Aanvullende korting (30%)` as a negative amount, `Verzendkosten` (`Gratis` when free), a vertical line of 1px #C4C4C4, and `Totaal excl. btw`. Labels 13 px #5C5C5C; amounts 18 px weight 600, tabular figures; the total 24 px weight 800. No btw line. Below 768 px a list with the label left and the amount right, and a 1px #C4C4C4 line above the total (label 15 px 600 black, amount 18 px 800). The heading `Kostenoverzicht` is only there for screen readers.
+- **Becomes:** The cost summary has the form of the cart's cost bar, without a button and not sticky: a white card with border 1px #E4E4E4, radius 10 px, padding 20px 24px, 28 px above it. The blocks of the cart (K5), on one row from 768 px: `Totaal aantal` (`142`), `Subtotaal` (the article lines at their stukprijs, so the article cards add up to it), `Aanvullende korting (30%)` as a negative amount, `Verzendkosten` (`Gratis` when free), a vertical line of 1px #C4C4C4, and `Totaal excl. btw`. Labels 13 px #5C5C5C; amounts 18 px weight 600, tabular figures; the total 24 px weight 800. No btw line. Below 768 px a list with the label left and the amount right, and a 1px #C4C4C4 line above the total (label 15 px 600 black, amount 18 px 800); the card is then a gray block, as in the cart (K5): background `#F3F3F3`, no border, padding 14px 16px 16px. The heading `Kostenoverzicht` is only there for screen readers.
 - **Copy:** `Kostenoverzicht`, `Totaal aantal`, `142`, `Subtotaal`, `€ 1.086,16`, `Aanvullende korting (30%)`, `− € 325,85`, `Verzendkosten`, `Gratis`, `Totaal excl. btw`, `€ 760,31`
 - **Done when:** No amount incl. btw appears on the order detail. Subtotaal minus the discount plus shipping equals `Totaal excl. btw`, which equals the amount under the title and the amount in the Orders list. Once everything is shipped it also equals the invoices of the order added up (OD-5).
 
@@ -1335,7 +1350,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
   - `In productie`: Zendingen with one row, the expected week (OD-4). No Facturen block.
   - On every status: the quantity in a size cell stands on gray (`#E4E4E4`); white is only used for a size cell you can fill in (product page and cart). Sizes that follow keep the orange tint. The same on a draft order, a club order and a credit note.
   - On every status: the 2 px line above the quantity has the colour of the order type, as on the product page: green #379552 for Voorraad, blue #0D4AB3 for Productie, orange #DE6A12 for a size that follows. Gray #C4C4C4 only when nothing is delivered: a cancelled order, a rejected or expired club order and a credit note. The line says nothing about the status; `verzonden` and `volgt` do that in words.
-  - `In behandeling`, `In productie` and `Geannuleerd`: size cells show no delivery status and have no status line: the cell is the size and the quantity. The head is then as high as the quantity: 44 px, from 1340 px 45 px, with size and symbol at the top, where they stand in a cell with a status line; the cell is 90 px high at 1440 px, a cell with a status line 97 px. The same on a draft order, a club order and a credit note. Rule: a size cell has the status line only when a cell in its colour row has a status text. On mobile the colour rows have no status line and plain chips.
+  - `In behandeling`, `In productie` and `Geannuleerd`: size cells show no delivery status and have no status line: the cell is the size and the quantity. The head is then as high as the quantity: 44 px, from 1340 px 45 px, with size and symbol at the top, where they stand in a cell with a status line; the cell is 90 px high at 1440 px, a cell with a status line 97 px. The same on a draft order, a club order and a credit note; a draft order has no info symbol. Rule: a size cell has the status line only when a cell in its colour row has a status text. On mobile the colour rows have no status line and plain chips.
   - `Deels verzonden`: Zendingen with the sent shipments and one row for what follows (OD-4); Facturen with the issued invoices only (OD-5). Size cells: shipped sizes say `verzonden` and keep the line in the colour of the order type (green for Voorraad, blue for Productie); sizes that follow say `volgt ± wk 38` in orange with an orange line (#DE6A12) and tint (#FCE9D9). On mobile the colour row says `verzonden 30 aug` (green) or `volgt nog` (orange), and the chips of sizes that follow have the orange tint.
   - `Verzonden`: usually one shipment and one invoice (screen `orderz1`); an order sent in parts has a numbered row per shipment and per invoice (screen `ordergel`). Every shipment has track and trace; every invoice with status and PDF; all size cells say `verzonden`, with the line in the colour of the order type.
   The heading Artikelen names the order type (OD-6).
@@ -1348,7 +1363,7 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** As in current B2B
 - **Group:** Launch
 - **Was:** No such page; lines still to be delivered were reached through the switch Nalevering on Orders and the order detail.
-- **Becomes:** A page in the account navigation after Conceptorders. One row per size that has not shipped yet. The rows come from every order with status `In behandeling`, `In productie` or `Deels verzonden` (there only the sizes that still have to come), approved club orders included. Orders with status `Ter goedkeuring`, `Afgekeurd`, `Verlopen`, `Verzonden` or `Geannuleerd` have no rows here. Columns: `Order` (weight 600), `Referentie`, `Artikelnr.`, `Artikel` (the wide column), `Kleur` (code and name, `302 Royal Blue`), `Maat`, `Aantal` (right), `Stukprijs` (right), `Verwacht` (`± week 38` or a date such as `12 okt 2026`, or `–` when no date is known yet; never wraps), arrow. From 768 to 1339 px without Referentie and Stukprijs. A row opens the order detail of that order. Below 768 px cards: `Crossbar Short, maat 116` with `2 stuks` on the right (`1 stuk` for one), below it `RS2008, 302 Royal Blue`, then `Order B2B98702, Jeugd najaar`, then `Verwacht ± week 38` and the arrow. Without a reference the cell `Referentie` is empty and the card shows only `Order B2B98702`. Not on this page: copy, column visibility, customer number and customer name.
+- **Becomes:** A page in the account navigation after Conceptorders. One row per size that has not shipped yet, the newest order first and within an order in the order of its articles, colours and sizes. The rows come from every order with status `In behandeling`, `In productie` or `Deels verzonden` (there only the sizes that still have to come), approved club orders included. Orders with status `Ter goedkeuring`, `Afgekeurd`, `Verlopen`, `Verzonden` or `Geannuleerd` have no rows here. Columns: `Order` (weight 600), `Referentie`, `Artikelnr.`, `Artikel` (the wide column), `Kleur` (code and name, `302 Royal Blue`), `Maat`, `Aantal` (right), `Stukprijs` (right), `Verwacht` (`± week 38` or a date such as `12 okt 2026`, or `–` when no date is known yet; never wraps), arrow. From 768 to 1339 px without Referentie and Stukprijs. A row opens the order detail of that order. Below 768 px cards: `Crossbar Short, maat 116` with `2 stuks` on the right (`1 stuk` for one), below it `RS2008, 302 Royal Blue`, then `Order B2B98702, Jeugd najaar`, then `Verwacht ± week 38` and the arrow. Without a reference the cell `Referentie` is empty and the card shows only `Order B2B98702`. Not on this page: copy, column visibility, customer number and customer name.
 - **Copy:** `Open orderregels`, `Order`, `Referentie`, `Artikelnr.`, `Artikel`, `Kleur`, `Maat`, `Aantal`, `Stukprijs`, `Verwacht`, `± week 38`, `Crossbar Short, maat 116`, `2 stuks`, `Verwacht ± week 38`
 - **Data:** Per open order line: order, reference, article number, article, colour, size, quantity, piece price and the expected week or date.
 - **Done when:** An order with five sizes still to come adds five rows. After a club order is approved its sizes are in the list; while it waits they are not. The number of rows equals the count in the homepage block `38 open orderregels`, which links to this page.
@@ -1463,7 +1478,7 @@ The screen `accounts` opens the prototype as a sales agent; every other screen o
 
 Three things exist only for a sales agent (an internal user who orders or prepares a draft order on behalf of a
 customer): the page Mijn klanten, switching to another customer and an account of his own. A dealer never sees them. Two things a sales agent cannot do for a customer: approve or reject a club order
-(CLUB-9, CLUB-10) and see or change the print prices (CLUB-13). He does see the club orders themselves. New customers are not
+(CLUB-9, CLUB-10) and open the page Clubinstellingen, where a dealer sets the print prices (CLUB-13). He does see the club orders themselves, with the print and its amounts (CLUB-7). New customers are not
 registered in the portal: they are created in Salesforce, which sends them to Shopify.
 
 ### Sales-only elements (all screens)
@@ -1472,10 +1487,10 @@ registered in the portal: they are created in Salesforce, which sends them to Sh
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** A link `Wisselen` in the gray block of the account panel, in the mobile menu and in the account side menu, meant for sales staff, with no page behind it.
-- **Becomes:** The link `Mijn klanten` is the last item, after `Mijn gegevens`, in four places: the account panel in the header, the account side menu (from 1340 px), the account tabs (below 1340 px) and the footer column Account. The mobile menu keeps its closing block (gray-1 `#F3F3F3`: customer name 14 px 600, below it `Klantnr. 10428` 12 px `#5C5C5C`) and shows the link `Wisselen` (13 px 600, underlined) on the right of that block. All five links open Mijn klanten. All five are rendered only when the logged-in user has the role sales agent; the prototype marks them with the attribute `data-sales` and hides them with `body:not(.is-sales) [data-sales] { display:none }`. The page Mijn klanten itself is also refused for a dealer (redirect to Orders). The account panel no longer has a gray block with `Wisselen`, and the side menu no longer has a block with shop, number, `Wisselen` and the logout link.
+- **Becomes:** The link `Mijn klanten` is the last item, after `Mijn gegevens`, in four places: the account panel in the header, the account side menu (from 1340 px), the account tabs (below 1340 px) and the footer column Account. The mobile menu keeps its closing block (gray-1 `#F3F3F3`: customer name 14 px 600, below it `Klantnr. 10428` 12 px `#5C5C5C`) and shows the link `Wisselen` (13 px 600, underlined) on the right of that block; `Mijn klanten` also stands there under `Mijn account` (MENU-1). All six links open Mijn klanten. All six are rendered only when the logged-in user has the role sales agent; the prototype marks them with the attribute `data-sales` and hides them with `body:not(.is-sales) [data-sales] { display:none }`. The page Mijn klanten itself is also refused for a dealer (redirect to Orders). The account panel no longer has a gray block with `Wisselen`, and the side menu no longer has a block with shop, number, `Wisselen` and the logout link.
 - **Copy:** `Mijn klanten`, `Wisselen`, `Klantnr. 10428`
 - **Data:** the role of the logged-in user (dealer or sales agent).
-- **Done when:** A dealer sees none of the five links and cannot open the page by URL. A sales agent sees `Mijn klanten` as the last account link in panel, side menu, tabs and footer, and `Wisselen` in the mobile menu.
+- **Done when:** A dealer sees none of the six links and cannot open the page by URL. A sales agent sees `Mijn klanten` as the last account link in panel, side menu, tabs, footer and mobile menu, and `Wisselen` in the mobile menu.
 
 #### SALES-2 A sales agent lands on Mijn klanten after logging in
 - **Kind:** Worked out
@@ -1506,8 +1521,8 @@ registered in the portal: they are created in Salesforce, which sends them to Sh
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** No list of customers existed.
-- **Becomes:** From 768 px a table in the style of the Orders table, columns in this order: `Naam` (600, the wide column), `Adres`, `Postcode` (never wraps), `Plaats`, `Klantnummer`, `Laatste bestelling` (date as `3 sep 2026`; this column is hidden from 768 to 1023 px), a narrow column for the label `Huidig`, and the arrow. The whole row is clickable, hover background `#F3F3F3`. From 768 to 899 px a long address wraps. Below 768 px one card per customer: line 1 the name (15 px 700) with the label `Huidig` on the right, line 2 `Leusderweg 12, 3817 KA Amersfoort` (12 px `#5C5C5C`), line 3 `Klantnr. 10428, laatste bestelling 3 sep 2026` (13 px `#5C5C5C`) with the arrow. Two branches of one shop have the same name; street and postcode are always shown, in the table as columns and on the card as line 2. The active customer carries the label `Huidig`: outlined, white background, black text, 1 px black inner line, 24 px high, radius 6 px, 12 px 600.
-- **Copy:** `Naam`, `Adres`, `Postcode`, `Plaats`, `Klantnummer`, `Laatste bestelling`, `Huidig`, `Klantnr. 10428, laatste bestelling 3 sep 2026`
+- **Becomes:** From 768 px a table in the style of the Orders table, columns in this order: `Naam` (600, the wide column), `Adres`, `Postcode` (never wraps), `Plaats`, `Klantnummer`, `Laatste bestelling` (date as `3 sep 2026`; this column is hidden from 768 to 1023 px), a narrow column for the label `Huidig`, and the arrow. The whole row is clickable, hover background `#F3F3F3`. From 768 to 899 px a long address wraps. Below 768 px one card per customer: line 1 the name (15 px 700) with the label `Huidig` on the right, line 2 `Leusderweg 12, 3817 KA Amersfoort` (12 px `#5C5C5C`), line 3 `Klantnr. 10428, laatste bestelling 3 sep 2026` (13 px `#5C5C5C`) with the arrow. For a customer without orders the column `Laatste bestelling` is empty and the card reads `Klantnr. 11027, nog geen bestelling`. Two branches of one shop have the same name; street and postcode are always shown, in the table as columns and on the card as line 2. The active customer carries the label `Huidig`: outlined, white background, black text, 1 px black inner line, 24 px high, radius 6 px, 12 px 600.
+- **Copy:** `Naam`, `Adres`, `Postcode`, `Plaats`, `Klantnummer`, `Laatste bestelling`, `Huidig`, `Klantnr. 10428, laatste bestelling 3 sep 2026`, `nog geen bestelling`
 - **Data:** per customer: name, street and number, postcode, city, customer number, date of the last order.
 - **Done when:** Two customers with the same name are shown as two rows with different address and postcode. Exactly one row has the label `Huidig`; right after logging in that is the agent's own account (SALES-13). At 800 px the column `Laatste bestelling` is hidden; at 375 px the cards show.
 
@@ -1531,7 +1546,7 @@ registered in the portal: they are created in Salesforce, which sends them to Sh
 - **Kind:** Worked out
 - **Group:** Launch
 - **Was:** Switching was not worked out.
-- **Becomes:** Clicking a row or card makes that customer the active one and opens the homepage. From then on everything the sales agent sees and does belongs to that customer: prices, draft orders, orders, shipments, invoices, credit notes and Mijn gegevens. An order he places is an order of that customer. The sales agent has two carts of his own (Voorraad and Productie) per customer; the carts of the customer's own users stay as they are, and he does not see them (CART-11). He does not see the print prices and does not decide on club orders (CLUB-9, CLUB-13). The header shows the new customer (SALES-3) and on Mijn klanten the label `Huidig` moves to that row. There is no confirmation step and no separate switch button; the row is the control.
+- **Becomes:** Clicking a row or card makes that customer the active one and opens the homepage. From then on everything the sales agent sees and does belongs to that customer: prices, draft orders, orders, shipments, invoices, credit notes and Mijn gegevens. An order he places is an order of that customer. The sales agent has two carts of his own (Voorraad and Productie) per customer; the carts of the customer's own users stay as they are, and he does not see them (CART-11). He does not decide on club orders (CLUB-9) and has no page Clubinstellingen (CLUB-13); on a club order he sees the print and its amounts as the dealer does. The header shows the new customer (SALES-3) and on Mijn klanten the label `Huidig` moves to that row. There is no confirmation step and no separate switch button; the row is the control.
 - **Done when:** After choosing a customer the homepage opens, the header shows that customer, Orders shows that customer's orders and the cart is the one this sales agent filled for that customer. What he puts in it does not show in the cart of the customer's own users, and after he orders, the order stands in the customer's list Orders. Opening Mijn klanten again shows `Huidig` on the chosen row.
 
 #### SALES-13 A sales agent orders for himself
@@ -1622,7 +1637,7 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Data:** the pdf is the work order for the printer, the csv has one row per piece. Both contain:
   - of the order: club, order type, reference, date, remark;
   - per article and colour: article number, name, colour, and per print position the print option, the price incl. btw (or `Prijs in overleg`, CLUB-7) and the name of the sponsor;
-  - per piece: size, name, number (back number or number) and initials;
+  - per piece: size, name, back number, number and initials, each in a field of its own (one article can have both a back number and a number);
   - totals: the pieces per size and the print costs incl. btw. In the csv these follow from the rows.
 - **Done when:** `Acties` on a waiting club order offers a pdf and a csv, and the csv of B2B98912 has 142 rows below its header. A waiting club order shows `Acties`, `Afwijzen` and `Goedkeuren`; for a sales agent only `Acties`. A club order with any other status, `Verlopen` and `Geannuleerd` included, shows only `Acties`.
 
@@ -1638,8 +1653,8 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** The gray block of an order held the addresses and the order data.
-- **Becomes:** The same gray block and the same grid as on an ordinary order (OD-3), but with other content. There is no Factuuradres and no Afleveradres. Column 1 `Ordergegevens`: a short list with label and value side by side, both 400 and black, in this order: `Ordernummer`, `Referentie` (left out when there is none), `Besteld` (date and time), then one row that depends on the status, then `Gewenste levering` (date). The status row is `Vervalt op` with date and time while the order waits, `Goedgekeurd` with the date after approval, `Afgekeurd` with the date after rejection, `Verlopen` with date and time once that moment has passed, and `Geannuleerd` with the date on a cancelled order (after approval it replaces the row `Goedgekeurd`, as in the Clublogin portal). `Vervalt op` is 72 hours after `Besteld`; weekends and public holidays count as well. The number of hours is a setting that Robey can change without a release. Column 2 `Club`: the club name, the name of who placed the order and the e-mail address (a `mailto:` link), each on its own line. They come from the club and from the account that was logged in. No phone number. Column 3 `Opmerkingen`: the remark the club typed with the order, as plain text. Without a remark the heading stays and the text `Geen opmerking` (unverified: not in the built prototype) stands under it. Headings 14 px 600 black.
-- **Copy:** `Ordergegevens`, `Club`, `Opmerkingen`, `Ordernummer`, `Referentie`, `Besteld`, `11 sep 2026, 15:00`, `Vervalt op`, `14 sep 2026, 15:00`, `Goedgekeurd`, `Afgekeurd`, `Verlopen`, `Geannuleerd`, `Gewenste levering`, `25 sep 2026`, `Geen opmerking` (unverified)
+- **Becomes:** The same gray block and the same grid as on an ordinary order (OD-3), but with other content. There is no Factuuradres and no Afleveradres. Column 1 `Ordergegevens`: a short list with label and value side by side, both 400 and black, in this order: `Ordernummer`, `Referentie` (left out when there is none), `Besteld` (date and time), then one row that depends on the status, then `Gewenste levering` (date; left out when the club gave none). The status row is `Vervalt op` with date and time while the order waits, `Goedgekeurd` with the date after approval, `Afgekeurd` with the date after rejection, `Verlopen` with date and time once that moment has passed, and `Geannuleerd` with the date on a cancelled order (after approval it replaces the row `Goedgekeurd`, as in the Clublogin portal). `Vervalt op` is 72 hours after `Besteld`; weekends and public holidays count as well. The number of hours is a setting that Robey can change without a release. Column 2 `Club`: the club name, the name of who placed the order and the e-mail address (a `mailto:` link), each on its own line. They come from the club and from the account that was logged in. No phone number. Column 3 `Opmerkingen`: the remark the club typed with the order, as plain text. Without a remark the heading stays and the text `Geen opmerking` stands under it (not in the prototype). Headings 14 px 600 black.
+- **Copy:** `Ordergegevens`, `Club`, `Opmerkingen`, `Ordernummer`, `Referentie`, `Besteld`, `11 sep 2026, 15:00`, `Vervalt op`, `14 sep 2026, 15:00`, `Goedgekeurd`, `Afgekeurd`, `Verlopen`, `Geannuleerd`, `Gewenste levering`, `25 sep 2026`, `Geen opmerking`
 - **Data:** club name; name and e-mail of the account that placed the order; the remark; ordered at (date and time); expires at (date and time); decided at (date); cancelled at (date); desired delivery date.
 - **Done when:** A waiting order placed on Friday 11 sep at 15:00 shows `Vervalt op 14 sep 2026, 15:00`. The e-mail address is clickable and there is no phone number in the block `Club`. After a decision the row `Vervalt op` is replaced by `Goedgekeurd` or `Afgekeurd` with the date. Without a decision it becomes `Verlopen 14 sep 2026, 15:00`.
 
@@ -1647,13 +1662,13 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** Article cards on an order showed sizes and amounts only.
-- **Becomes:** The heading reads `Artikelen (Voorraad)`, as on every order (OD-6). Each article card is the ordinary order card (article number and under it `Stukprijs` and `Adviesprijs`, K22-CART; the amounts on the card are the dealer's purchase amounts). The size cells have the line of the order type, no delivery status and no status line (OD-9) while the order waits or is `In behandeling`; after a rejection, an expiry or a cancellation the line is gray. Inside the card, under the last colour row, a white box (1 px `#E4E4E4` border, radius 5 px, 10 px above and below) with one or two rows; a row has its label on the left (13 px `#5C5C5C`, a fixed 96 px column from 768 px) and its content on the right; rows are separated by a 1 px `#E4E4E4` line; padding 16 px, from 768 px `18px 20px`.
-  The print prices and amounts are incl. btw and equal to those the club sees on its own order; the other amounts on the card are excl. btw. So the closing line reads `Totaal bedrukking incl. btw`. With only one line that has a price there is no closing line, and the calculation of that line ends with `incl. btw`: `118 × € 2,50 incl. btw`. `incl. btw` does not break over two lines.
-  Row `Bedrukking`: one line per print option, 8 px apart: the letter of the print position in a square (20 × 20 px, 1.2 px black border, radius 2 px, 12 px 700), the name of the option, the calculation `118 × € 2,50` (13 px `#5C5C5C`) and the amount right-aligned. A text that belongs to the option (a sponsor name) stands on its own line under the name, 13 px `#5C5C5C`. With more than one option a closing line `Totaal bedrukking incl. btw` in 600 with a 1 px line above it. Each line is at most 400 px wide. Below 768 px the calculation moves under the name.
+- **Becomes:** The heading reads `Artikelen (Voorraad)` or `Artikelen (Productie)`, by the order type, as on every order (OD-6). Each article card is the ordinary order card (article number and under it `Stukprijs` and `Adviesprijs`, K22-CART; the amounts on the card are the dealer's purchase amounts). The size cells have the line of the order type, no delivery status and no status line (OD-9) while the order waits or is `In behandeling`; after a rejection, an expiry or a cancellation the line is gray. Inside the card, under the last colour row, a white box (1 px `#E4E4E4` border, radius 5 px, 10 px above and below) with one or two rows; a row has its label on the left (13 px `#5C5C5C`, a fixed 96 px column from 768 px) and its content on the right; rows are separated by a 1 px `#E4E4E4` line; padding 16 px, from 768 px `18px 20px`.
+  The print prices and amounts are incl. btw and equal to those the club sees on its own order; the other amounts on the card are excl. btw. So the closing line reads `Totaal bedrukking incl. btw`. With one print option there is no closing line, and the calculation of that line ends with `incl. btw`: `118 × € 2,50 incl. btw`. `incl. btw` does not break over two lines.
+  Row `Bedrukking`: one line per print option, 8 px apart: the letter of the print position in a square (20 × 20 px, 1.2 px black border, radius 2 px, 12 px 700), the name of the option, the calculation `118 × € 2,50` (13 px `#5C5C5C`) and the amount right-aligned. A text that belongs to the option (a sponsor name) stands on its own line under the name, 13 px `#5C5C5C`. With more than one option, of which at least one has a price, a closing line `Totaal bedrukking incl. btw` in 600 with a 1 px line above it. Each line is at most 400 px wide. Below 768 px the calculation moves under the name.
   A club can also choose a print option for which there is no price, not for this club and not as standard (CLUB-13; for a sponsor: no price for that size). Such a line shows `Prijs in overleg` right-aligned in place of the calculation and the amount, and does not count in `Totaal bedrukking incl. btw` or in the cost summary (CLUB-8). A price of € 0,00 means free and is a price like any other: `118 × € 0,00` and `€ 0,00`. Keep "no price" and "zero" apart in the data. Approving works as usual. Prototype: `cluborder`, position D of the shirt.
   An article that can be printed but has no print shows the text `Geen`; an article that cannot be printed shows `Niet mogelijk` (not in the prototype).
   Names row, only when a chosen option is filled in per piece (name, back number, number, initials). The label names what was chosen, joined with `en`: `Namen`, `Rugnummers`, `Nummers`, `Initialen`, `Namen en rugnummers`, `Namen en nummers`. Content: a link `Bekijken` that opens a table in place and then reads `Verbergen` (a `details` element; tap area 44 px high). The table has the column `Maat` and one column per chosen option (`Naam`, `Rugnummer`, `Nummer`, `Initialen`), and one row per piece in size order; 13 px, tabular figures. The same row as on the club's own order.
-- **Copy:** `Artikelen (Voorraad)`, `Bedrukking`, `Clublogo`, `Sponsor één kleur`, `Sponsor multicolor`, `118 × € 2,50`, `€ 295,00`, `118 × € 2,50 incl. btw`, `Prijs in overleg`, `Totaal bedrukking incl. btw`, `Geen`, `Niet mogelijk`, `Namen`, `Rugnummers`, `Nummers`, `Initialen`, `Namen en rugnummers`, `Namen en nummers`, `Bekijken`, `Verbergen`, `Maat`, `Naam`, `Rugnummer`, `Nummer`
+- **Copy:** `Artikelen (Voorraad)`, `Artikelen (Productie)`, `Bedrukking`, `Clublogo`, `Sponsor één kleur`, `Sponsor multicolor`, `118 × € 2,50`, `€ 295,00`, `118 × € 2,50 incl. btw`, `Prijs in overleg`, `Totaal bedrukking incl. btw`, `Geen`, `Niet mogelijk`, `Namen`, `Rugnummers`, `Nummers`, `Initialen`, `Namen en rugnummers`, `Namen en nummers`, `Bekijken`, `Verbergen`, `Maat`, `Naam`, `Rugnummer`, `Nummer`
 - **Data:** per article: the print options (position letter, name, optional text, price per piece incl. btw or no price) and, for an option that differs per piece, the size of each piece with its name, back number, number or initials.
 - **Done when:** An article with two print options shows two lines and `Totaal bedrukking incl. btw`; one with a single print option has no total and shows `incl. btw` in its calculation. The amounts are those on the order of the club. A line without a price shows `Prijs in overleg`, and the totals are the same as without that line. An article with a number print shows `Nummers` with `Bekijken`, one with name and back number shows `Namen en rugnummers` and a table with three columns. The opened table has as many rows as the article has pieces.
 
@@ -1661,13 +1676,13 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** The order cost summary showed the dealer's totals only.
-- **Becomes:** A cost summary of its own for club orders (heading `Kostenoverzicht`, for screen readers), in the white card of OD-8. It tells the dealer what to invoice to the club and what the order costs him. Blocks, in this order:
+- **Becomes:** A cost summary of its own for club orders (heading `Kostenoverzicht`, for screen readers), in the card of OD-8 (white, below 768 px gray). It tells the dealer what to invoice to the club and what the order costs him. Blocks, in this order:
   - `Clubprijs (142 stuks)`: per article the club price per piece, rounded to cents as the club sees it in its portal, times the pieces; added up. Do not take the discount over the total; that gives another amount.
   - `Ingezet saldo`: the balance the club used for this order, as a negative amount. The block is left out when the club used none.
   - `Bedrukking`: the sum of the print lines that have a price; lines with `Prijs in overleg` do not count, here and in the amounts below. When none of the print has a price, `In overleg` stands in place of the amount. Like every amount in this summary it is excl. btw, so it is the print of the article cards (CLUB-7, incl. btw) divided by 1.21: € 993,00 there, € 820,66 here.
   - `Servicekosten`: always shown, also when it is `€ 0,00`.
   - `Te factureren aan club`: the sum of the blocks before it, with `excl. btw` directly behind the amount and the amount incl. btw on a line under it.
-  - `Jouw inkoop excl. btw`: what the dealer buys from Robey for this order, that is what he would pay if he ordered the same articles in his own B2B: his purchase prices with his additional discount applied (K5).
+  - `Jouw inkoop excl. btw`: what the dealer buys from Robey for this order, that is what he would pay if he ordered the same articles himself: his purchase prices with his additional discount applied (K5).
 
   Calculation: articles, balance, print and service costs are all known incl. btw. Incl. btw: articles − balance + print + service costs. Excl. btw: that amount ÷ 1.21. Each block is its own amount ÷ 1.21. Round only the amounts that are shown. The separate amounts can therefore differ 1 cent from the total together; do not correct that. Example with articles € 1.933,34, balance € 700,00 and print € 993,00, all incl. btw: € 1.933,34 − € 700,00 + € 993,00 = € 2.226,34 incl. btw, and € 1.839,95 excl. btw (€ 1.597,80 − € 578,51 + € 820,66). Without balance: € 2.926,34 incl. btw and € 2.418,46 excl. btw.
 
@@ -1722,7 +1737,7 @@ orders. The detail page of such an order (prototype screen `ledenverz`) is the o
 - **Kind:** Change
 - **Group:** With clublogin
 - **Was:** No such page.
-- **Becomes:** An account page with the title `Clubinstellingen` and one card, `Bedrukkingsprijzen`, where the dealer sets what a club pays per piece for each print option. These prices are incl. btw, unlike the other prices in the B2B portal, and the explanation on the card says so. The link `Clubinstellingen` stands after `Mijn gegevens` wherever the account pages are listed (ACC-1), only for a dealer with at least one linked club. A sales agent has no link and no access, also not with a customer that has a linked club. It opens this page, not the Clublogin portal. Frame and padding of the card are those of MG-1.
+- **Becomes:** An account page with the title `Clubinstellingen` and one card, `Bedrukkingsprijzen`, where the dealer sets what a club pays per piece for each print option. These prices are incl. btw, unlike the other prices in the B2B portal, and the explanation on the card says so. The link `Clubinstellingen` stands after `Mijn gegevens` wherever the account pages are listed (ACC-1), only for a dealer with at least one linked club. A sales agent has no link and no access, also not with a customer that has a linked club. If the platform cannot tell a sales agent apart here, the page may stay visible for him. It opens this page, not the Clublogin portal. Frame and padding of the card are those of MG-1.
 
   Rule: the price for a club is the own price of that club; without one the standard price; without that one `Prijs in overleg` (CLUB-7). A change of a standard price therefore applies to every club without an own price. A change applies to new orders only; an order keeps the price it was sent with. Known limit: when an option has a standard price, it cannot be set to `Prijs in overleg` for one club.
 
@@ -1778,6 +1793,7 @@ specification.
 
 **Prototype tooling**
 
+- **Bar with all screens.** The key `S` opens and closes a bar at the bottom with every screen and the choice `Retailer`, `Salesagent` or `Nieuwe klant`. The last one shows Sportpoint Nijkerk, a customer without orders (HOME-5, ACC-12), with the example draft orders and carts of the other customers. Not part of the portal.
 - **One file, no URLs.** All screens are in one document and a click only shows another screen (attribute `data-ga`); links are `href="#"` and the back button does not work. Only a screen name behind the address opens that screen directly (`#cart`); the address does not change after that. Real: every page has its own route.
 - **Images inside the file.** All photos are embedded and assigned by script. Real: images come from the product data, in the right sizes.
 
@@ -1795,7 +1811,7 @@ specification.
 - **Invoices.** The invoices of B2B98702, B2B98588, B2B98301, B2B97812 and B2B97690 open their own order; every other invoice opens the example with one shipment. Real: the row opens the order of that invoice.
 - **Credit notes.** Every row opens the same credit note. Real: its own credit note.
 - **Open order lines.** The rows belong to three orders (B2B98702, VO97980 and VO98811) and open the example of that order. The lines of B2B98702 and VO98811 do not match the articles and sizes on that order detail. The approved club order B2B98871 is missing from the list. Real: every order of OR-1.
-- **Homepage.** "Je laatste bestelling" opens the example detail of its status, so its images are the articles of that example. Real: the articles of the customer's last order. It shows only for a customer without a linked club: for Voetbalshop Amersfoort two club orders always wait, so the first block is CLUB-14. No open order lines (HOME-2) and a customer who has never ordered (HOME-5) cannot be called up.
+- **Homepage.** "Je laatste bestelling" opens the example detail of its status, so its images are the articles of that example. Real: the articles of the customer's last order. It shows only for a customer without a linked club: for Voetbalshop Amersfoort two club orders always wait, so the first block is CLUB-14. An existing customer without open order lines (HOME-2) cannot be called up. A customer who has never ordered (HOME-5) can: choose `Nieuwe klant` under the key `S`.
 
 **Example data that is invented or does not add up**
 
@@ -1827,11 +1843,12 @@ specification.
 - **Afrekenen.** Does nothing. Real: opens the checkout.
 - **Opnieuw in winkelwagen.** Every order detail puts back the same articles, and only the shirts (118 of 142 pieces); the shorts are not in the example cart. They always land in the Voorraad cart, also from the Productie example. The dialog and the message name the order that is open. Real: all lines of that order, in the cart of its type.
 - **Mailing a draft order.** Shows the confirmation, sends nothing. Real: sends the mail with the pdf.
+- **Open orderregels.** The example rows are not sorted by order date. Real: OR-1.
 - **Choosing a customer.** Changes the name and number in the header and moves the label `Huidig`. Only Voetbalshop Amersfoort has linked clubs; with any other customer, the sales agent's own account included, everything that belongs to club orders is hidden: the orders and invoices themselves, the block with waiting club orders on the homepage, the line above Orders, the filters `Soort` and `Club`, the column `Club`, the club name on cards and in `Ordergegevens`, three options in `Status` and the link `Clubinstellingen`. For the rest cart, draft orders, orders, invoices and Mijn gegevens stay those of the first customer, and the homepage keeps greeting the same person, also for the sales agent's own account. Real: SALES-8.
 - **Approving or rejecting a club order.** Changes only the open detail page: the row in Orders, the count above it and the block on the homepage stay as they were, nothing is sent to the club, and after a reload the order waits again. Real: CLUB-9 to CLUB-11.
 - **Terms and conditions.** The link in the dialog of Goedkeuren does nothing. Real: opens Robey's terms for dealers; Robey supplies the page.
 - **Size panel.** `Kopieer` next to the EAN does nothing. Real: copies the EAN.
-- **Header and footer.** `Log uit`, the language choice, the newsletter button, the social icons and the service links do nothing.
+- **Header and footer.** `Log uit`, the language choice, the newsletter button, the social icons and the service links in the footer do nothing. `Klantenservice` in the bar at the top and in the mobile menu opens Downloads. Real: the page Klantenservice.
 
 ## Open decisions at Robey
 
@@ -1856,5 +1873,5 @@ The agency checks these points in Shopify and tells Robey when something is not 
 Present in Robey's current B2B and not part of this handover.
 
 - Sales agent: sending a draft order to several customers and seeing per customer whether it was put in the cart; one list of orders, invoices, credit notes, shipments and open order lines across all customers; notes per customer; a closed catalogue until a customer is chosen.
-- Dealer: the returns form; cart statistics and sorting; the list view of the catalogue next to tiles; the filters Merken, Productgroepen, Collecties and Seizoenen.
+- Dealer: the returns form; cart statistics and sorting; the filters Merken and Productgroepen.
 - Checkout: own reference, order notes, preferred delivery date, a comment per line. These belong to the checkout as already built. Another delivery address per order is part of this handover (MG-4).
