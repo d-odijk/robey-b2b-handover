@@ -1642,9 +1642,8 @@ body.rb-balk-weg .rb-rol { display:none; }
   .rb-wagen__dl span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 }
 @media (max-width:767px) {
-  .rb-cart__tools .rb-cart__zoek { flex-basis:calc(100% - 56px); }
-  .rb-cart__tools .rb-weergave, .rb-cart__tools [data-concept] { order:1; }
-  .rb-cart__tools .rb-wagen__dl { width:48px; height:40px; padding:0; }
+  .rb-cart__tools .rb-weergave, .rb-cart__tools [data-concept] { flex:0 0 calc((100% - 8px) / 2); }
+  .rb-cart__tools .rb-wagen__dl, .rb-wagen__lang { display:none; }
 }
 .rb-apager__links { display:flex; align-items:center; gap:24px; }
 .rb-apager__aantal { display:flex; align-items:center; gap:8px; }

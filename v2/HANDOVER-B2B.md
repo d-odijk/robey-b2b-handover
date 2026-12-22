@@ -690,10 +690,10 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Kind:** As in current B2B
 - **Group:** Launch
 - **Was:** Not present.
-- **Becomes:** A toolbar button between "Weergave" and "Bewaar als conceptorder", which is the last button of the toolbar; same style as the other toolbar buttons (white, border `#C4C4C4`, radius 3 px), with a download icon (14 px). It downloads the product images of the articles in the cart in view. From 1024 px icon and text. From 768 to 1023 px icon only (padding 0 12 px), text for screen readers and as `title`. Below 768 px an icon button of 48 × 40 px to the right of the search field (search field `flex-basis:calc(100% - 56px)`); Weergave and Bewaar als conceptorder share the row below. Hidden with the rest of the toolbar when the cart is empty.
-- **Copy:** `Download afbeeldingen`
+- **Becomes:** A toolbar button between "Weergave" and "Bewaar als conceptorder", which is the last button of the toolbar; same style as the other toolbar buttons (white, border `#C4C4C4`, radius 3 px), with a download icon (14 px). It downloads the product images of the articles in the cart in view. From 1024 px icon and text. From 768 to 1023 px icon only (padding 0 12 px), text for screen readers and as `title`. Below 768 px the button is not shown: the search field takes the full width, and on the row below it Weergave and the save button each take half (8 px between them). The save button then reads `Bewaar concept`, because the full text does not fit; from 768 px it reads `Bewaar als conceptorder`. Hidden with the rest of the toolbar when the cart is empty.
+- **Copy:** `Download afbeeldingen`, `Bewaar als conceptorder`, below 768 px `Bewaar concept`
 - **Data:** A download with the product images of the colours that have a quantity in this cart.
-- **Done when:** At 1280 px the order is search field, Weergave, Download afbeeldingen, Bewaar als conceptorder, and Winkelwagen legen at the far right. The button is an icon at 800 px and sits next to the search field at 375 px.
+- **Done when:** At 1280 px the order is search field, Weergave, Download afbeeldingen, Bewaar als conceptorder, and Winkelwagen legen at the far right. The button is an icon at 800 px. At 375 px it is not there, and Weergave and `Bewaar concept` are equally wide on one row.
 
 #### CART-7 Confirmations as modal dialogs
 - **Kind:** Change
