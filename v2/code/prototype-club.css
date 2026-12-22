@@ -1294,7 +1294,8 @@ select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--r
 .rb-omelding { margin:22px 0 0; padding:14px 16px; background:var(--robey-color-gray-1); border-radius:var(--robey-radius-small); font-size:var(--robey-text-14); line-height:1.5; }
 .rb-omelding b { display:block; font-weight:600; }
 .rb-gsaldo { font-size:var(--robey-text-20); font-weight:700; color:var(--robey-color-green-text); }
-.rb-gdl dt, .rb-ometa dt, .rb-otab th { font-size:var(--robey-text-14); font-weight:600; letter-spacing:0; text-transform:none; color:var(--robey-color-black); }
+.rb-gdl dt, .rb-ometa dt { font-size:var(--robey-text-14); font-weight:600; letter-spacing:0; text-transform:none; color:var(--robey-color-black); }
+.rb-otab th { font-size:var(--robey-text-13); font-weight:500; letter-spacing:0; text-transform:none; }
 :root { --rb-geel-tint:#FCF5D9; }
 .rb-omelding--info { display:flex; align-items:flex-start; gap:8px; padding:0; margin-bottom:20px; background:none; border-radius:0; color:var(--robey-color-gray-6); }
 .rb-omelding--info svg { flex-shrink:0; margin-top:2px; }
@@ -1695,7 +1696,8 @@ html { scrollbar-gutter:stable; }
 @media (min-width:768px) {
   .rb-account .rb-otab th:first-child, .rb-account .rb-otab td:first-child { padding-left:12px; }
   .rb-account .rb-otab th:last-child, .rb-account .rb-otab td:last-child { padding-right:12px; }
-  .rb-account .rb-otab th { padding-top:9px; padding-bottom:9px; background:var(--robey-color-gray-1); }
+  .rb-account .rb-otab { margin-top:28px; }
+  .rb-account .rb-otab th { padding-bottom:10px; border-bottom-color:var(--robey-color-gray-2); }
 }
 body.is-nieuw [data-nietnieuw], body:not(.is-nieuw) [data-nieuw] { display:none !important; }
 .is-nieuw #rb-account :is(.rb-atool, .rb-otab, .rb-okaarten, .rb-apager, .rb-ameer) { display:none; }

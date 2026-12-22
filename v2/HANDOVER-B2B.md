@@ -1145,12 +1145,12 @@ No changes other than K22: every meta line and sub line uses commas (examples un
 - **Becomes:** From 768 px the first cell (header and body) has 12 px left padding and the last cell 12 px right padding at every width, so the gray hover surface of a row (#F3F3F3) ends exactly on the ends of the row line and the text sits 12 px inside. Other cell padding unchanged: 11px 8px (768 to 1339 px), 13px 12px (from 1340 px). From 768 to 899 px every other cell edge has 5 px padding instead of 8 px, and the widest lists (Facturen, Mijn klanten) fit next to a 15 px scrollbar.
 - **Done when:** At 1024 px the order number starts 12 px right of the left end of the header line. At 768 px with a visible scrollbar no account page scrolls sideways.
 
-#### K12 Column and block headings in menu style
+#### K12 Column titles and block headings without uppercase
 - **Kind:** Change
 - **Group:** Launch
 - **Was:** Table headers and the headings in the order block and on Mijn gegevens were 11 px, weight 700, uppercase, letter-spacing .07em, #5C5C5C. On the dev site: still 11 px uppercase.
-- **Becomes:** Table headers (`th`) on all account lists and the block headings on the order detail (`Factuuradres`, `Afleveradres`, `Ordergegevens`) are 14 px, weight 600, black, no uppercase, letter-spacing 0. The header row of every account list (Orders, Conceptorders, Open orderregels, Facturen, Mijn klanten) has a gray background `#F3F3F3` over the full width of the table, 9 px padding above and below the text, square corners; the header line under it stays 1px #C4C4C4. Between the toolbar and the gray row stays 16 px, 18 px from 1340 px. This holds wherever the table shows, so from 768 px; the cards below that have no header.
-- **Done when:** No 11 px uppercase gray heading remains on any account page. At 800 px and at 1440 px the header row of all five lists is gray, with its ends exactly on the ends of the row lines.
+- **Becomes:** The block headings on the order detail (`Factuuradres`, `Afleveradres`, `Ordergegevens`) are 14 px, weight 600, black, no uppercase, letter-spacing 0. The column titles (`th`) of every account list (Orders, Conceptorders, Open orderregels, Facturen, Mijn klanten) are quieter than the filters above them: 13 px, weight 500, `#5C5C5C`, no uppercase, letter-spacing 0, no background. Padding 0 above and 10 px below the text; the line under the titles is 1px `#E4E4E4`, the same as the lines between the rows. Between the toolbar and the table is 28 px at every width. The titles are not links and have no hover. This holds wherever the table shows, so from 768 px; the cards below that have no header.
+- **Done when:** No 11 px uppercase gray heading remains on any account page. At 800 px and at 1440 px the column titles of all five lists are 13 px / 500 in `#5C5C5C` on white, 28 px below the toolbar, and the line under them has the same color as the row lines.
 
 #### F2 Headers Stuks and Bedrag right-aligned
 - **Kind:** Fix

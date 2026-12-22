@@ -831,7 +831,7 @@ Everything else as in the B2B: side navigation (ACC-3), toolbar sizes (ACC-4), s
 - **Copy:** `Order B2B98903`, `2 dec 2026`, `48 stuks`
 - **Done when:** At 375 px a waiting order shows the yellow label `Ter goedkeuring` on its card and no expiry date.
 
-Everything else as in the B2B: the page of a club without orders, with only the title and `Je hebt nog geen orders.` (ACC-12), the gray header row (K12), selecting text in a row with the mouse (ACC-13).
+Everything else as in the B2B: the page of a club without orders, with only the title and `Je hebt nog geen orders.` (ACC-12), the column titles (K12), selecting text in a row with the mouse (ACC-13).
 
 ### Order detail (prototype screens: `orderwacht`, `order`, `orderaf`, `orderverlopen`, `ordergeannuleerd`)
 
@@ -998,7 +998,7 @@ Everything else as in the B2B.
 - **Copy:** none
 - **Done when:** None of these strings appears for a club user.
 
-Everything else as in the B2B (search, pager, order of the list, the gray header row, selecting text in a row, the green message after saving).
+Everything else as in the B2B (search, pager, order of the list, the column titles, selecting text in a row, the green message after saving).
 
 ### Draft order detail (prototype screen: `concept`)
 
