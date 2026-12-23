@@ -1753,12 +1753,10 @@ body.rb-dialoog-open { overflow:hidden; }
 .rb-proto-vorm button.is-aan, .rb-proto-vorm button:hover { opacity:1; }
 .rb-proto-vorm button.is-aan { background:var(--robey-color-white); color:var(--robey-color-black); }
 [data-druk-vorm="frame"] .rb-druk__body { padding:16px; background:var(--robey-color-white); border:1px solid var(--robey-color-gray-2); border-radius:var(--robey-radius-cell); }
-[data-druk-vorm="frame"] .rb-druk__optie { border:1px solid var(--robey-color-gray-2); }
 [data-druk-vorm="lijstgrijs"] .rb-druk__lijst { margin-top:20px; }
 [data-druk-vorm="lijstgrijs"] .rb-druk__kaart { margin-top:0; padding:20px 0; background:none; border:0; border-top:1px solid var(--robey-color-gray-2); border-radius:0; }
 [data-druk-vorm="lijstgrijs"] .rb-druk__kaart:last-child { border-bottom:1px solid var(--robey-color-gray-2); }
 [data-druk-vorm="kader"] .rb-druk__kaart { background:var(--robey-color-white); border:1px solid var(--robey-color-gray-2); }
-[data-druk-vorm="lijstgrijs"] .rb-druk__optie, [data-druk-vorm="kader"] .rb-druk__optie { background:var(--robey-color-gray-1); }
 .rb-overzicht { margin-top:28px; }
 .rb-ov { display:grid; gap:28px; }
 .rb-ov__kop { margin:0 0 16px; font-size:var(--robey-text-18); font-weight:700; letter-spacing:var(--robey-amount-tracking); }
@@ -1915,23 +1913,19 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 .rb-druk__geen { font-size:var(--robey-text-13); color:var(--robey-color-gray-6); }
 .rb-druk__body { display:grid; gap:16px; margin-top:14px; }
 .rb-druk__body[hidden] { display:none; }
-.rb-druk__tekening svg { display:block; width:100%; max-width:276px; height:auto; }
+.rb-druk__tekening svg { display:block; width:100%; height:auto; }
 .rb-druk__tekening path { fill:var(--robey-color-white); stroke:var(--robey-color-black); stroke-width:1.4; stroke-linejoin:round; }
+.rb-druk__tekening .is-fijn { fill:none; stroke-width:.7; }
+.rb-druk__tekening .is-logo { fill:#898989; stroke:none; }
+.rb-druk__plek { cursor:pointer; }
 .rb-druk__plek rect { fill:var(--robey-color-white); stroke:var(--robey-color-black); stroke-width:1.2; }
-.rb-druk__plek text { font:700 9px Inter, sans-serif; fill:var(--robey-color-black); text-anchor:middle; }
+.rb-druk__plek text { font:700 11px Inter, sans-serif; fill:var(--robey-color-black); text-anchor:middle; }
 .rb-druk__plek.is-aan rect { fill:var(--robey-color-black); }
 .rb-druk__plek.is-aan text { fill:var(--robey-color-white); }
-.rb-druk__groep + .rb-druk__groep { margin-top:12px; }
-.rb-druk__groep > .rb-druk__optie:first-child { margin-top:0; }
-.rb-druk__optie { position:relative; display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; margin-top:4px; background:var(--robey-color-white); border-radius:var(--robey-radius-small); font-size:var(--robey-text-14); cursor:pointer; }
-.rb-druk__optie input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
-.rb-druk__optie input:focus-visible + .rb-vink { outline:2px solid var(--robey-color-black); outline-offset:2px; }
-.rb-druk__optie.is-aan .rb-vink { background:var(--robey-color-black); border-color:var(--robey-color-black); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4'%3E%3Cpath d='M5 13l4.5 4.5L19 7'/%3E%3C/svg%3E"); background-size:12px; background-position:center; background-repeat:no-repeat; }
 .rb-druk__letter { width:20px; height:20px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; border:1.2px solid var(--robey-color-black); border-radius:2px; font-size:var(--robey-text-12); font-weight:700; }
-.rb-druk__naam { flex:1; min-width:0; }
 .rb-druk__prijs { font-size:var(--robey-text-13); color:var(--robey-color-gray-6); white-space:nowrap; }
 .rb-druk__tekst { display:block; width:100%; height:44px; margin-top:4px; padding:0 12px; border:1px solid var(--robey-color-gray-3); border-radius:var(--robey-radius-small); background:var(--robey-color-white); font:inherit; font-size:16px; }
-.rb-druk__spelers { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:10px; }
+.rb-druk__spelers { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:12px; padding-left:30px; }
 .rb-druk__ingevuld { font-size:var(--robey-text-13); color:var(--robey-color-gray-6); }
 .rb-druk__tekst.is-fout { border-color:var(--robey-color-red); }
 .rb-druk__spelers.is-fout .rb-druk__ingevuld { color:var(--robey-color-red); }
@@ -1939,35 +1933,27 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 .rb-druk__ingevuld.is-deels { padding:3px 8px; border-radius:6px; background:#FFE9A8; color:#4D3A00; font-weight:600; }
 .rb-druk__fout { display:block; flex-basis:100%; margin-top:6px; font-size:var(--robey-text-13); color:var(--robey-color-red); }
 .rb-druk__spelers .rb-druk__fout { margin-top:0; }
-.rb-druk__opties--letters .rb-druk__groep + .rb-druk__groep { margin-top:8px; }
 .rb-druk__plekrij { display:grid; grid-template-columns:20px minmax(0, 1fr) 56px; align-items:center; gap:10px; padding:4px 0; }
 .rb-druk__plekrij.is-aan .rb-druk__letter { background:var(--robey-color-black); color:var(--robey-color-white); }
 .rb-druk__plekrij { row-gap:6px; }
 .rb-druk__plekrij .rb-druk__tekst { grid-column:2; margin-top:0; }
 .rb-druk__plekrij .rb-druk__fout { grid-column:2 / -1; margin-top:0; }
 .rb-druk__plekrij .rb-druk__prijs { text-align:right; white-space:normal; line-height:16px; }
-[data-druk-model="letters"] .rb-druk__plek { cursor:pointer; }
 .rb-druk__plek.is-licht rect { fill:var(--robey-color-gold); stroke:var(--robey-color-gold); }
 .rb-druk__plek.is-licht text { fill:var(--robey-color-white); }
 .rb-druk__keus { width:100%; height:44px; padding:0 36px 0 12px; border:1px solid var(--robey-color-gray-3); border-radius:var(--robey-radius-small); font:inherit; font-size:var(--robey-text-16); color:var(--robey-color-gray-6); -webkit-appearance:none; appearance:none;
   background:var(--robey-color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; }
 .rb-druk__plekrij.is-aan .rb-druk__keus { color:var(--robey-color-black); border-color:var(--robey-color-black); }
 .rb-druk__keus:focus-visible { outline:2px solid var(--robey-color-black); outline-offset:2px; }
-.rb-druk__opties--letters .rb-druk__spelers { margin-top:12px; padding-left:30px; }
 .rb-druk__spelersknop { height:44px; padding:0 18px; font-size:var(--robey-text-14); }
 @media (min-width:768px) {
   .rb-druk__plekrij { grid-template-columns:20px 228px 56px; }
   .rb-druk__plekrij .rb-druk__prijs { text-align:left; }
-  [data-druk-model="letters"] .rb-druk__kop, [data-druk-model="letters"] .rb-druk__body { column-gap:40px; }
 }
 @media (min-width:1200px) {
-  [data-druk-model="letters"] .rb-druk__kop, [data-druk-model="letters"] .rb-druk__body { column-gap:64px; }
   .rb-druk__keus, .rb-druk__plekrij .rb-druk__tekst { height:40px; }
   .rb-druk__keus, .rb-druk__plekrij .rb-druk__tekst { font-size:var(--robey-text-14); }
-  .rb-druk__opties.rb-druk__opties--letters { grid-template-columns:max-content minmax(0, max-content); justify-content:start; column-gap:32px; }
-  .rb-druk__opties--letters .rb-druk__groep + .rb-druk__groep { margin-top:0; }
 }
-.rb-proto-vorm i { width:1px; height:18px; margin:0 8px 0 4px; background:rgba(255,255,255,.3); }
 .rb-spelers { position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; }
 .rb-spelers[hidden] { display:none; }
 .rb-spelers__achter { position:absolute; inset:0; background:rgba(18,18,18,.45); }
@@ -2007,7 +1993,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   .rb-ov__regel { grid-template-columns:96px minmax(0, 1fr); column-gap:16px; align-items:baseline; }
   .rb-proto-vorm { margin-top:0; }
   [data-druk-vorm="frame"] .rb-druk__kop { grid-template-columns:calc(276px + 17px) minmax(0, 1fr); }
-  .rb-druk__kop, .rb-druk__body { grid-template-columns:276px minmax(0, 1fr); column-gap:24px; }
+  .rb-druk__kop, .rb-druk__body { grid-template-columns:276px minmax(0, 1fr); column-gap:40px; }
   .rb-druk__kop { align-items:center; }
   .rb-druk__body { align-items:start; }
   .rb-druk__keuze { padding-left:0; }
@@ -2030,9 +2016,8 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   .rb-logo .rb-clublogo__echt { height:50px; }
 }
 @media (min-width:1200px) {
-  .rb-druk__kop, .rb-druk__body { column-gap:32px; }
-  .rb-druk__opties { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:0 24px; align-items:start; }
-  .rb-druk__groep + .rb-druk__groep { margin-top:0; }
+  .rb-druk__kop, .rb-druk__body { column-gap:64px; }
+  .rb-druk__opties { display:grid; grid-template-columns:max-content minmax(0, max-content); justify-content:start; gap:0 32px; align-items:start; }
   .rb-sectie--laatst { padding-bottom:90px; }
   .rb-ov { grid-template-columns:minmax(0, 1fr) 380px; gap:48px; }
   .rb-banner__sub { margin:-8px 0 20px; font-size:var(--robey-text-15); }
