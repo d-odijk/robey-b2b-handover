@@ -1916,6 +1916,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 .rb-druk__tekening svg { display:block; width:100%; height:auto; }
 .rb-druk__tekening path { fill:var(--robey-color-white); stroke:var(--robey-color-black); stroke-width:1.4; stroke-linejoin:round; }
 .rb-druk__tekening .is-fijn { fill:none; stroke-width:.7; }
+.rb-druk__tekening .is-diepte { fill:#D9D9D9; stroke-width:.7; }
 .rb-druk__tekening .is-logo { fill:#898989; stroke:none; }
 .rb-druk__plek { cursor:pointer; }
 .rb-druk__plek rect { fill:var(--robey-color-white); stroke:var(--robey-color-black); stroke-width:1.2; }

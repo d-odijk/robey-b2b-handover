@@ -489,7 +489,7 @@ Everything else as in the B2B.
 #### C-PRINT-3 Drawing with lettered positions
 - **Kind:** Club only
 - **B2B:** Does not exist.
-- **Club:** A line drawing of the template as inline SVG, one unit is one pixel: 276 px wide with front and back side by side (shirt, custom, top, jas, sporttas), 134 px with the front only (short, broek, rugzak). Outline 1.4 px and inner lines (seam, collar, zip, waistband, bag pocket) 0.7 px, both `#121212`, on white. Where the Robey logo sits on the product, the drawing shows it in `#898989` as a landmark: it is not a position, without hover or click. Every position the article allows is a rectangle (1.2 px `#121212` line, white, radius 2 px) with its letter (11 px, weight 700). A position with a choice: black fill with a white letter. The position whose list has focus or hover: fill and line gold `#B58521`, white letter. A click on a position puts focus on its choice list. Positions the article does not allow are not drawn. Below 768 px the drawing stands between the switch and the lists.
+- **Club:** A line drawing of the template as inline SVG, one unit is one pixel, in a column of 276 px. Front and back stand side by side and the front overlaps the back: 252 px wide (shirt, custom, top, jas), 246 px (sporttas), 200 px (short), 132 px (broek). A rugzak shows the front only, 134 px. Outline 1.4 px and inner lines (seam, collar, zip, waistband, bag pocket) 0.7 px, both `#121212`, filled white. The inside of the neck, collar or waistband on the front is filled `#D9D9D9` with a 0.7 px line. Drawing order: back, front, inside, inner lines, logo, positions. Where the Robey logo sits on the product, the drawing shows it in `#898989` as a landmark: it is not a position, without hover or click. Every position the article allows is a rectangle (1.2 px `#121212` line, white, radius 2 px) with its letter (11 px, weight 700). A position with a choice: black fill with a white letter. The position whose list has focus or hover: fill and line gold `#B58521`, white letter. A click on a position puts focus on its choice list. Positions the article does not allow are not drawn. Below 768 px the drawing stands between the switch and the lists.
 - **Copy:** none
 - **Done when:** Choosing "Clublogo" for A turns rectangle A black. Focus in the list of B turns rectangle B gold. A click on rectangle E moves focus to the list of E. A click on the logo does nothing.
 
@@ -528,7 +528,7 @@ Everything else as in the B2B.
   - The product type alone does not tell which template an article has: half and full zip tops share one type and differ in the `subgroup:` tag, and hoodies with and without a full zip are not told apart. An article therefore can be linked to a template by itself, and that link goes before the one of its category.
 - **Copy:** `Borst links`, `Borst rechts`, `Borst midden`, `Mouw links`, `Mouw rechts`, `Rug boven`, `Rug midden`, `Rug onder`, `Onder de hals`, `Onderkant rechts`, `Onderkant links`, `Pijp links`, `Pijp rechts`, `Bak links`, `Bak midden`, `Bak rechts`, `Achterkant midden`, `Voorkant`, `Onderkant`, `Zijvak links`, `Zijvak rechts`
 - **Data:** the template of a product, through its category or set on the product itself; optionally the subset of positions for that product. The template itself: C-PRINT-13. The drawings and the data of these eight templates are in the script of the prototype (`DRUK_SOORT`, `DRUK_PLEKKEN`).
-- **Done when:** A shirt shows eleven positions on a front and a back; a short shows two on one drawing; a jas shows nine, without C and I; a Custom Made shirt shows only C to H, in the drawing and in the lists.
+- **Done when:** A shirt shows eleven positions on a front and a back; a short shows two, both on the front; a jas shows nine, without C and I; a Custom Made shirt shows only C to H, in the drawing and in the lists.
 
 #### C-PRINT-7 Print prices per club and what print costs
 - **Kind:** Club only
@@ -594,7 +594,7 @@ Everything else as in the B2B.
   - Template: name, drawing, the product categories and articles it belongs to, and per article optionally a subset of its positions.
   - Position: a fixed id, letter, name, side (front or back), size (small or large), place in the drawing (x, y, width, height) and the allowed kinds.
   - Kind: a fixed id, name, order in the list, on every piece or per piece, the field it asks for (none, sponsor name, name, number or initials; C-PRINT-5, C-PRINT-9), and whether the price differs by size.
-  - Drawing: width and height, outlines, inner lines and the place of the Robey logo (C-PRINT-3).
+  - Drawing: width and height, outlines (from back to front), the inside of neck, collar or waistband, inner lines and the place of the Robey logo (C-PRINT-3).
   - Prices: the price list of the dealer shows one row per kind that is switched on, two when the price differs by size. A new kind has no price until the dealer sets one: `Prijs in overleg` (C-PRINT-7).
   - A placed order keeps what was ordered: letter, position name, kind and price are stored on the order line and never read from the template again.
   - What is switched off can no longer be chosen, but stays readable on orders. Nothing that is used on an order is deleted.
